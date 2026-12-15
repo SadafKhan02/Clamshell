@@ -1,7 +1,27 @@
 import Image from "next/image";
-import { CheckCircle2, Factory, Truck, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 
 export function HeroShowcaseSection() {
+  const poleBackgrounds = [
+    { src: "/hero1.jpeg", heading: "PSC Pole Production" },
+    { src: "/hero2.jpeg", heading: "Concrete Pole Manufacturing" },
+    { src: "/hero3.jpeg", heading: "Pole Casting Operations" },
+    { src: "/hero4.jpeg", heading: "Infrastructure Manufacturing" },
+    { src: "/hero5.jpeg", heading: "Concrete Production Facility" },
+  ];
+  const [activePoleBackground, setActivePoleBackground] = useState(0);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const timer = window.setInterval(() => {
+      setActivePoleBackground((current) => (current + 1) % poleBackgrounds.length);
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [poleBackgrounds.length]);
+
   const metrics = [
     {
       metric: "1.8M+",
@@ -22,30 +42,6 @@ export function HeroShowcaseSection() {
       metric: "100%",
       label: "IS Standards Tested",
       desc: "NABL calibrated load test beds",
-    },
-  ];
-
-  const products = [
-    {
-      name: "PSCC Poles",
-      description:
-        "8m to 13m prestressed utility poles with working loads from 140kg to 400kg.",
-      feature: "IS:1678 Compliant",
-      icon: Zap,
-    },
-    {
-      name: "Rectangular Poles",
-      description:
-        "Space-efficient geometry with superior lateral flexural strength for highway feeders.",
-      feature: "Heavy Duty Design",
-      icon: Factory,
-    },
-    {
-      name: "Spun Poles & Piles",
-      description:
-        "Centrifugally compacted hollow concrete with zero voids for saline coastal corridors.",
-      feature: "Cyclone Resilient",
-      icon: Truck,
     },
   ];
 
@@ -114,40 +110,38 @@ export function HeroShowcaseSection() {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between bg-white p-6 sm:p-8 lg:col-span-7">
-              <div className="mb-4 flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-widest text-[#785135]">
-                  Flagship Manufacturing Segments
-                </h3>
-                <span className="text-xs font-medium text-[#D96B4F]">
-                  Tested &amp; Approved
-                </span>
+            <div className="relative isolate flex min-h-[18rem] flex-col justify-between overflow-hidden bg-transparent p-6 sm:min-h-[22rem] sm:p-8 lg:col-span-7">
+              <div className="absolute inset-0 z-0" aria-hidden="true">
+                {poleBackgrounds.map((image, index) => (
+                  <Image
+                    key={image.src}
+                    src={image.src}
+                    alt=""
+                    fill
+                    priority={index === 0}
+                    sizes="(max-width: 1023px) 100vw, 60vw"
+                    className={`object-cover transition-opacity duration-1000 motion-reduce:transition-none ${
+                      activePoleBackground === index ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                ))}
               </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                {products.map((product) => {
-                  const Icon = product.icon;
-
-                  return (
-                    <div
-                      key={product.name}
-                      className="group rounded-2xl border border-[#EDE3D7] bg-[#FAF7F2] p-4 transition-colors hover:border-[#D96B4F]"
-                    >
-                      <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-xl bg-[#FEF4F0] text-[#D96B4F] transition-transform group-hover:scale-105">
-                        <Icon className="h-5 w-5" />
-                      </div>
-                      <h4 className="text-sm font-bold text-[#1A1614] transition-colors group-hover:text-[#D96B4F]">
-                        {product.name}
-                      </h4>
-                      <p className="mt-1 line-clamp-3 text-xs text-[#573A29]">
-                        {product.description}
-                      </p>
-                      <span className="mt-3 inline-block text-[11px] font-bold text-[#785135]">
-                        {product.feature} →
-                      </span>
-                    </div>
-                  );
-                })}
+              <div className="absolute inset-0 z-0 bg-[#1A1614]/50" aria-hidden="true" />
+              <div className="relative z-10 flex flex-1 flex-col">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xs font-bold uppercase tracking-widest text-white">
+                    Flagship Manufacturing Segments
+                  </h3>
+                  <span className="shrink-0 text-xs font-medium text-[#F0A18A]">
+                    Tested &amp; Approved
+                  </span>
+                </div>
+                <h4
+                  key={poleBackgrounds[activePoleBackground]?.heading}
+                  className="mt-auto truncate pt-8 text-lg font-extrabold text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.75)] sm:text-xl"
+                >
+                  {poleBackgrounds[activePoleBackground]?.heading}
+                </h4>
               </div>
             </div>
           </div>
