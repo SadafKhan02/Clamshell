@@ -15,7 +15,6 @@ export function HeroSection() {
     "/hero2.jpeg",
     "/hero3.jpeg",
     "/hero4.jpeg",
-    "/hero5.jpeg",
   ];
   const [activeBackground, setActiveBackground] = useState(0);
   const [paused, setPaused] = useState(false);
@@ -76,7 +75,7 @@ export function HeroSection() {
             <span className="max-w-full">CLAMSHELL INFRASTRUCTURE PRIVATE LIMITED</span>
             <span className="hidden text-white/60 sm:inline">•</span>
             <span className="font-bold uppercase tracking-wider text-white">
-              Motto: SHAPE PERFECT
+             SHAPE PERFECT
             </span>
           </div>
         </div>
@@ -84,19 +83,19 @@ export function HeroSection() {
         {/* Hero Main Headline & Subtitle */}
         <div className="mx-auto mt-5 max-w-4xl text-center sm:mt-6">
           <h1 className="text-[clamp(2rem,8vw,3.75rem)] font-extrabold leading-[1.08] tracking-tight text-white [text-shadow:0_2px_12px_rgba(0,0,0,0.55)] sm:leading-[1.12]">
-            Building Reliable Infrastructure for a Connected Future
+           Powering Infrastructure. Strengthening Connections.
           </h1>
-
+          <h5 className="mt-4 text-lg font-bold text-white sm:text-xl md:text-2xl">
+            PSC POLES | RAIL POLES | WIRES | CABLES | CONDUCTORS
+          </h5>
           <p className="mx-auto mt-4 max-w-3xl text-base font-semibold leading-relaxed text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] sm:mt-5 sm:text-lg md:text-xl">
-            Clamshell Infrastructure Private Limited is engaged in PSC Pole
-            manufacturing and is expanding its product portfolio towards wire,
-            cable, and electrical infrastructure solutions.
+           Clamshell Infrastructure manufactures and supplies quality PSC poles and rail poles, along with wires, cables and conductors. 
           </p>
 
           {/* Action CTAs */}
           <div className="mt-6 flex flex-col items-stretch justify-center gap-3 sm:mt-8 sm:flex-row sm:items-center sm:gap-4">
             <Link
-              href="#products"
+              href="/product"
               className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 rounded-full bg-[#D96B4F] px-7 py-3.5 text-sm sm:text-base font-bold text-white shadow-md hover:bg-[#C4573B] hover:shadow-lg hover:shadow-[#D96B4F]/25 transition-all duration-200 active:scale-[0.98]"
             >
               <span>Explore Products</span>
