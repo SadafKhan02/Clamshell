@@ -38,11 +38,6 @@ export function HeroShowcaseSection() {
       label: "Transport Trucks",
       desc: "With hydraulic boom cranes",
     },
-    {
-      metric: "100%",
-      label: "IS Standards Tested",
-      desc: "NABL calibrated load test beds",
-    },
   ];
 
   return (
@@ -147,13 +142,13 @@ export function HeroShowcaseSection() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-4">
+        <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
           {metrics.map((item) => (
             <div
               key={item.label}
-              className="rounded-2xl border border-[#E3D7C8] bg-white p-5 shadow-xs transition-all duration-200 hover:border-[#D96B4F] hover:shadow-md"
+              className="group relative isolate overflow-hidden rounded-2xl border border-[#E3D7C8] bg-gradient-to-br from-white to-[#FFFAF6] p-5 shadow-sm transition-all duration-300 ease-out before:absolute before:inset-x-0 before:top-0 before:h-1 before:bg-gradient-to-r before:from-[#F0A18A] before:to-[#D96B4F] before:opacity-0 before:transition-opacity before:duration-300 hover:-translate-y-2 hover:border-[#D96B4F]/70 hover:shadow-xl hover:shadow-[#D96B4F]/15 hover:before:opacity-100"
             >
-              <div className="text-2xl font-extrabold text-[#D96B4F] sm:text-3xl">
+              <div className="text-2xl font-extrabold text-[#D96B4F] transition-transform duration-300 group-hover:scale-[1.04] group-hover:drop-shadow-sm sm:text-3xl">
                 {item.metric}
               </div>
               <div className="mt-1 text-xs font-bold uppercase tracking-wider text-[#1A1614]">
