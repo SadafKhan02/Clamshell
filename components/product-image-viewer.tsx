@@ -18,9 +18,46 @@ export function ProductImageViewer({
   unavailableMessage,
 }: ProductImageViewerProps) {
   const viewerRef = useRef<HTMLDivElement>(null);
+  const imageAreaRef = useRef<HTMLDivElement>(null);
+  const dragStartRef = useRef<{ pointerId: number; x: number; y: number; panX: number; panY: number } | null>(null);
   const [zoom, setZoom] = useState(1);
+  const [pan, setPan] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
+
+  function changeZoom(nextZoom: number) {
+    const boundedZoom = Math.max(1, Math.min(3, nextZoom));
+    setZoom(boundedZoom);
+    if (boundedZoom === 1) setPan({ x: 0, y: 0 });
+  }
+
+  function startPan(event: React.PointerEvent<HTMLDivElement>) {
+    if (zoom <= 1 || event.button !== 0) return;
+    event.currentTarget.setPointerCapture(event.pointerId);
+    dragStartRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY, panX: pan.x, panY: pan.y };
+    setIsDragging(true);
+  }
+
+  function movePan(event: React.PointerEvent<HTMLDivElement>) {
+    const drag = dragStartRef.current;
+    if (!drag || drag.pointerId !== event.pointerId) return;
+    const area = imageAreaRef.current;
+    if (!area) return;
+    const maxX = (area.clientWidth * (zoom - 1)) / 2;
+    const maxY = (area.clientHeight * (zoom - 1)) / 2;
+    setPan({
+      x: Math.max(-maxX, Math.min(maxX, drag.panX + event.clientX - drag.x)),
+      y: Math.max(-maxY, Math.min(maxY, drag.panY + event.clientY - drag.y)),
+    });
+  }
+
+  function stopPan(event: React.PointerEvent<HTMLDivElement>) {
+    if (dragStartRef.current?.pointerId !== event.pointerId) return;
+    dragStartRef.current = null;
+    setIsDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  }
 
   useEffect(() => {
     const syncFullscreenState = () => {
@@ -66,7 +103,7 @@ export function ProductImageViewer({
         <div className="flex items-center gap-1.5">
           <button
             type="button"
-            onClick={() => setZoom((value) => Math.max(1, value - 0.25))}
+            onClick={() => changeZoom(zoom - 0.25)}
             disabled={!src || zoom <= 1}
             aria-label="Zoom out"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E3D7C8] text-[#785135] transition-colors hover:bg-[#FEF4F0] disabled:cursor-not-allowed disabled:opacity-40"
@@ -78,7 +115,7 @@ export function ProductImageViewer({
           </span>
           <button
             type="button"
-            onClick={() => setZoom((value) => Math.min(3, value + 0.25))}
+            onClick={() => changeZoom(zoom + 0.25)}
             disabled={!src || zoom >= 3}
             aria-label="Zoom in"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E3D7C8] text-[#785135] transition-colors hover:bg-[#FEF4F0] disabled:cursor-not-allowed disabled:opacity-40"
@@ -87,7 +124,7 @@ export function ProductImageViewer({
           </button>
           <button
             type="button"
-            onClick={() => setZoom(1)}
+            onClick={() => changeZoom(1)}
             disabled={!src || zoom === 1}
             aria-label="Reset zoom"
             className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#E3D7C8] text-[#785135] transition-colors hover:bg-[#FEF4F0] disabled:cursor-not-allowed disabled:opacity-40"
@@ -105,7 +142,14 @@ export function ProductImageViewer({
         </div>
       </div>
 
-      <div className="relative flex aspect-[4/3] min-h-64 items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#FDFBF9,#F6F1EC)] p-5 sm:min-h-80 fullscreen:h-[calc(100vh-4rem)] fullscreen:aspect-auto">
+      <div
+        ref={imageAreaRef}
+        onPointerDown={startPan}
+        onPointerMove={movePan}
+        onPointerUp={stopPan}
+        onPointerCancel={stopPan}
+        className={`relative flex aspect-[4/3] min-h-64 items-center justify-center overflow-hidden bg-[linear-gradient(135deg,#FDFBF9,#F6F1EC)] p-5 sm:min-h-80 fullscreen:h-[calc(100vh-4rem)] fullscreen:aspect-auto ${zoom > 1 ? isDragging ? "cursor-grabbing touch-none" : "cursor-grab touch-none" : ""}`}
+      >
         {src ? (
           <Image
             src={src}
@@ -113,7 +157,9 @@ export function ProductImageViewer({
             fill
             sizes="(max-width: 1280px) 100vw, 1280px"
             className="object-contain p-4 transition-transform duration-200"
-            style={{ transform: `scale(${zoom})` }}
+            draggable={false}
+            onDragStart={(event) => event.preventDefault()}
+            style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
           />
         ) : (
           <div className="max-w-xl text-center">
@@ -130,6 +176,11 @@ export function ProductImageViewer({
           </div>
         )}
       </div>
+      {src && zoom > 1 && (
+        <p className="border-t border-[#E3D7C8] bg-white px-4 py-2 text-center text-xs text-[#6E635D]" aria-live="polite">
+          Drag the image to move around the drawing.
+        </p>
+      )}
       {fullscreenError && (
         <p className="border-t border-[#E3D7C8] bg-[#FEF4F0] px-4 py-2 text-sm text-[#983B23]" role="alert">
           {fullscreenError}

@@ -9,7 +9,7 @@ import { OperationsSection } from "@/components/operations-section";
 // import { LogisticsSection } from "@/components/logistics-section";
 
 
-import { QuoteCalculator } from "@/components/quote-calculator";
+import { CalculatorSuite } from "@/components/calculator-suite";
 // import { ClientsSection } from "@/components/clients-section";
 
 
@@ -41,7 +41,7 @@ export default function Home() {
 
 
       {/* 8. Technical Pole Configurator & RFQ Estimator (#quote-tool) */}
-      <QuoteCalculator />
+      <CalculatorSuite />
 
       {/* 9. Esteemed Clients, DISCOMs & Testimonials (#clients) */}
       {/* <ClientsSection /> */}

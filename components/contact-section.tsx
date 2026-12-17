@@ -261,12 +261,12 @@ export function ContactSection({
                     <option value="PSC Poles">PSC Poles</option>
                     <option value="Rail Poles">Rail Poles</option>
                     <option value="Custom Rail Pole">Custom Rail Pole</option>
-                    <option value="AB Cable">AB Cable</option>
                     <option value="Conductor">Conductor</option>
-                    <option value="Enamelled Flat Wire">Enamelled Flat Wire</option>
-                    <option value="DPC Strip">DPC Strip</option>
-                    <option value="Super Enamelled Wire">Super Enamelled Wire</option>
+                    <option value="AB Cable">Cable</option>
                     <option value="DPC Wire">DPC Wire</option>
+                    <option value="DPC Strip">DPC Strip</option>
+                    <option value="Super Enamelled Wire">Enamelled Wire</option>
+                    <option value="Enamelled Flat Wire">Enamelled Strip</option>
                   </select>
                 </div>
 

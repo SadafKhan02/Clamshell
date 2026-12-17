@@ -17,6 +17,10 @@ export async function POST(request: Request) {
     const pickupLocation = String(body.pickupLocation ?? "").trim();
     const preferredDate = String(body.preferredDate ?? "").trim();
     const message = String(body.message ?? "").trim();
+    const calculatorCategory = String(body.calculatorCategory ?? "").trim();
+    const projectName = String(body.projectName ?? body.project ?? "").trim();
+    const customerInputs = body.customerInputs && typeof body.customerInputs === "object" ? body.customerInputs : null;
+    const calculatedResults = body.calculatedResults && typeof body.calculatedResults === "object" ? body.calculatedResults : null;
 
     if (!name || !email || !phone || !product) {
       return NextResponse.json(
@@ -60,6 +64,10 @@ export async function POST(request: Request) {
       pickupLocation,
       preferredDate,
       message,
+      calculatorCategory,
+      projectName,
+      customerInputs,
+      calculatedResults,
     };
 
     const directory = path.join(process.cwd(), "data", "enquiries");

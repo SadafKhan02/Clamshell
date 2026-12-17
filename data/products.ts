@@ -138,6 +138,7 @@ function createPole(
   workingLoad: string,
   weight: string,
   ultimateLoad: string,
+  technicalDrawingImage?: string,
 ): ProductEntry {
   return {
     name,
@@ -147,6 +148,9 @@ function createPole(
     description: `${length} PSC Pole with ${workingLoad} working load.`,
     image,
     imageAlt: `${name} PSC pole product image`,
+    technicalDrawing: technicalDrawingImage
+      ? { image: technicalDrawingImage, views: [] }
+      : undefined,
     ctaLabel: "View Details",
     destinationUrl: `/product/${slug}`,
     publicationStatus: "published",
@@ -294,9 +298,9 @@ function createProposedWire(
 
 const pscProducts: ProductEntry[] = [
   createPole("8 m 140 kg W/L PSC Pole", "8m-140kg-wl-psc-pole", "/8m-140kg.png", "8 m", "140 kg", "335 kg", "350 kg"),
-  createPole("8 m 200 kg W/L PSC Pole", "8m-200kg-wl-psc-pole", "/8m-200kg.png", "8 m", "200 kg", "380 kg", "500 kg"),
-  createPole("9 m 300 kg W/L PSC Pole", "9m-300kg-wl-psc-pole", "/9m-300kg.png", "9 m", "300 kg", "596 kg", "600 kg"),
-  createPole("9 m 400 kg W/L PSC Pole", "9m-400kg-wl-psc-pole", "/9m-400kg.png", "9 m", "400 kg", "697 kg", "800 kg"),
+  createPole("8 m 200 kg W/L PSC Pole", "8m-200kg-wl-psc-pole", "/8m-200kg.png", "8 m", "200 kg", "380 kg", "500 kg", "/CLAMSHELL 8M 200KGS PSC POLE DRAWING.jpg.jpeg"),
+  createPole("9 m 300 kg W/L PSC Pole", "9m-300kg-wl-psc-pole", "/9m-300kg.png", "9 m", "300 kg", "596 kg", "600 kg", "/CLAMSHELL 9M 300KGS PSC POLE DRAWING.jpg.jpeg"),
+  createPole("9 m 400 kg W/L PSC Pole", "9m-400kg-wl-psc-pole", "/9m-400kg.png", "9 m", "400 kg", "697 kg", "800 kg", "/CLAMSHELL 9M 400KGS PSC POLE DRAWING.jpg.jpeg"),
 ];
 
 const railProducts: ProductEntry[] = [

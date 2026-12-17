@@ -49,18 +49,12 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
       {
         name: "Wires",
         children: [
-          { name: "DPC Wire", href: "/product/dpc-wire" },
-          { name: "Strip Wire", href: "/product/enamelled-flat-wire" },
-          {
-            name: "Super Enamelled Wire",
-            children: [
-              { name: "Super Enamelled Wire Details", href: "/product/category/super-enamelled-wire" },
-              { name: "Enamelled Flat Wire", href: "/product/enamelled-flat-wire" },
-              { name: "DPC Strip", href: "/product/dpc-strip" },
-            ],
-          },
           { name: "Conductor", href: "/product/conductor" },
           { name: "Cable", href: "/product/ab-cable" },
+          { name: "DPC Wire", href: "/product/dpc-wire" },
+          { name: "DPC Strip", href: "/product/dpc-strip" },
+          { name: "Enamelled Wire", href: "/product/category/super-enamelled-wire" },
+          { name: "Enamelled Strip", href: "/product/enamelled-flat-wire" },
         ],
       },
     ],

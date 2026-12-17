@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import { ArrowRight, Calculator } from "lucide-react";
+import { ArrowRight, Calculator, LoaderCircle } from "lucide-react";
 
 type QuoteCalculatorProps = {
   mode?: "pscc" | "rail";
@@ -14,6 +14,8 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
   const [voltage, setVoltage] = useState("11kv");
   const [quantity, setQuantity] = useState("500");
   const [stateDest, setStateDest] = useState("Telangana");
+  const [submitting, setSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState("");
 
   // Calculations
   const qtyNum = parseInt(quantity, 10) || 100;
@@ -61,36 +63,39 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
           ? "14 Nos x 4.0mm High Tensile Wire"
           : "12 Nos x 4.0mm High Tensile Wire";
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    const formData = new FormData(e.currentTarget);
-    const projectDetails = isRailPole
-      ? [
-          "Product: Rail Pole",
-          `Requested quantity: ${qtyNum} units`,
-          `Delivery state: ${stateDest}`,
-          "Technical specifications and calculations: to be confirmed by Clamshell.",
-        ]
-      : [
-          "Product: PSCC Pole",
-          `Voltage class: ${voltage}`,
-          `Pole length: ${poleHeight} m`,
-          `Working load: ${workingLoad} kg`,
-          `Requested quantity: ${qtyNum} poles`,
-          `Delivery state: ${stateDest}`,
-        ];
-    const body = [
-      ...projectDetails,
-      "",
-      `Name / organization: ${formData.get("name")}`,
-      `Phone: ${formData.get("phone")}`,
-      `Email: ${formData.get("email")}`,
-    ].join("\n");
-    const subject = isRailPole
-      ? "Rail Pole quote request"
-      : "PSCC Pole quote request";
-
-    window.location.href = `mailto:enquiry@clamshellinfra.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const formElement = e.currentTarget;
+    const formData = new FormData(formElement);
+    setSubmitting(true);
+    setSubmitMessage("");
+    const category = isRailPole ? "rail" : "psc";
+    const customerInputs = isRailPole
+      ? { quantity: qtyNum, state: stateDest }
+      : { voltage, poleHeight, workingLoad, quantity: qtyNum, state: stateDest };
+    try {
+      const response = await fetch("/api/enquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: formData.get("name"), company: formData.get("company"),
+          phone: formData.get("phone"), email: formData.get("email"),
+          product: isRailPole ? "Rail Pole Calculator" : "PSC Pole Calculator",
+          variant: isRailPole ? "Rail Pole" : `${poleHeight} m · ${workingLoad} kg working load`,
+          quantity: qtyNum, location: `${String(formData.get("city") ?? "")}${formData.get("city") ? ", " : ""}${stateDest}`,
+          projectName: formData.get("project"), message: String(formData.get("message") ?? ""),
+          calculatorCategory: category, customerInputs,
+          calculatedResults: isRailPole
+            ? { status: "Technical review required" }
+            : { estimatedWeightKgPerPole: weightPerPole, estimatedTotalWeightMT: totalWeightMt, estimatedTruckloads: trucksNeeded, plantingDepth, concreteGrade, wireCount },
+        }),
+      });
+      const result = await response.json();
+      setSubmitMessage(result.message ?? "Your enquiry could not be submitted. Please try again.");
+      if (response.ok && result.success) formElement.reset();
+    } catch {
+      setSubmitMessage("Your enquiry could not be submitted. Please try again.");
+    } finally { setSubmitting(false); }
   };
 
   return (
@@ -225,15 +230,32 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
                   {qtyNum.toLocaleString()} {isRailPole ? "Units" : "Poles"}
                 </span>
               </div>
-              <input
-                type="range"
-                min="50"
-                max="5000"
-                step="50"
-                value={quantity}
-                onChange={(e) => setQuantity(e.target.value)}
-                className="w-full accent-[#D96B4F] cursor-pointer"
-              />
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  aria-label="Decrease required quantity by 50"
+                  onClick={() => setQuantity(String(Math.max(50, qtyNum - 50)))}
+                  disabled={qtyNum <= 50}
+                  className="h-9 w-9 shrink-0 rounded-lg border border-[#E3D7C8] bg-white text-lg font-bold text-[#785135] hover:border-[#D96B4F] disabled:opacity-40"
+                >−</button>
+                <input
+                  type="range"
+                  min="50"
+                  max="5000"
+                  step="50"
+                  value={quantity}
+                  onChange={(e) => setQuantity(e.target.value)}
+                  className="w-full accent-[#D96B4F] cursor-pointer"
+                  aria-label="Required quantity scale"
+                />
+                <button
+                  type="button"
+                  aria-label="Increase required quantity by 50"
+                  onClick={() => setQuantity(String(Math.min(5000, qtyNum + 50)))}
+                  disabled={qtyNum >= 5000}
+                  className="h-9 w-9 shrink-0 rounded-lg border border-[#E3D7C8] bg-white text-lg font-bold text-[#785135] hover:border-[#D96B4F] disabled:opacity-40"
+                >+</button>
+              </div>
               <div className="flex justify-between text-[10px] text-[#6E635D] mt-1">
                 <span>50 units</span>
                 <span>1,500 units</span>
@@ -417,6 +439,20 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
                   className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
                 />
                 <input
+                  type="text"
+                  name="company"
+                  aria-label="Company or organization"
+                  placeholder="Company / Organization"
+                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
+                />
+                <input
+                  type="text"
+                  name="project"
+                  aria-label="Project name"
+                  placeholder="Project Name"
+                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
+                />
+                <input
                   type="tel"
                   name="phone"
                   required
@@ -433,21 +469,35 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
                 placeholder="Official Email Address"
                 className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
               />
+              <input
+                type="text"
+                name="city"
+                aria-label="Delivery city"
+                placeholder="Delivery City / District"
+                className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
+              />
+              <textarea
+                name="message"
+                aria-label="Additional technical requirements"
+                placeholder="Additional Technical Requirements"
+                className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
+                rows={2}
+              />
 
               <button
                 type="submit"
+                disabled={submitting}
                 className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96B4F] py-3.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#C4573B] transition-colors"
               >
                 <span>
-                  {isRailPole
+                  {submitting ? "Submitting enquiry…" : isRailPole
                     ? "Prepare Rail Pole Quote Request"
                     : "Prepare PSCC Pole Quote Request"}
                 </span>
-                <ArrowRight className="h-4 w-4" />
+                {submitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
               </button>
-              <p className="text-xs leading-5 text-[#6E635D]">
-                This opens your email app with the request details. Review and
-                send the email to submit your enquiry.
+              <p role="status" className="text-xs leading-5 text-[#6E635D]">
+                {submitMessage || "Your request and calculator summary will be sent securely to the enquiry service."}
               </p>
             </form>
           </div>
