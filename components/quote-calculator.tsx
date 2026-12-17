@@ -492,7 +492,7 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
                 <span>
                   {submitting ? "Submitting enquiry…" : isRailPole
                     ? "Prepare Rail Pole Quote Request"
-                    : "Prepare PSCC Pole Quote Request"}
+                    : "Prepare PSC Pole Quote Request"}
                 </span>
                 {submitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
               </button>

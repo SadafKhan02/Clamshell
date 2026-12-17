@@ -10,12 +10,19 @@ import {
   Clock,
   ShieldCheck,
   ArrowUp,
-  Zap,
 } from "lucide-react";
-import { productFamilies } from "@/data/products";
 
 export function Footer() {
-  const products = productFamilies.flatMap((family) => family.products);
+  const products = [
+    { name: "PSC Pole", href: "/product/category/pscc-poles" },
+    { name: "Rail Pole", href: "/product/category/rail-poles" },
+    { name: "Conductor", href: "/product/conductor" },
+    { name: "Cable", href: "/product/ab-cable" },
+    { name: "DPC Wire", href: "/product/dpc-wire" },
+    { name: "DPC Strip", href: "/product/dpc-strip" },
+    { name: "Enamelled Wire", href: "/product/category/super-enamelled-wire" },
+    { name: "Enamelled Strip", href: "/product/enamelled-flat-wire" },
+  ];
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -44,7 +51,7 @@ export function Footer() {
                   INFRASTRUCTURE PVT LTD
                 </div>
                 <div className="text-[10px] text-[#C8B4A2] font-semibold tracking-wider uppercase">
-                  MOTTO: &quot;SHAPE PERFECT&quot;
+                  SHAPE PERFECT
                 </div>
               </div>
             </div>
@@ -136,23 +143,15 @@ export function Footer() {
             </h4>
             <ul className="space-y-2 text-xs sm:text-sm text-[#C8B4A2]">
               {products.map((product) => (
-                <li key={product.slug}>
+                <li key={product.name}>
                   <Link
-                    href={product.destinationUrl}
+                    href={product.href}
                     className="hover:text-[#D96B4F] transition-colors"
                   >
                     {product.name}
                   </Link>
                 </li>
               ))}
-              <li>
-                <Link
-                  href="#quote-tool"
-                  className="hover:text-[#D96B4F] transition-colors font-semibold text-[#FAF7F2]"
-                >
-                  → Interactive Pole Configurator
-                </Link>
-              </li>
             </ul>
           </div>
 

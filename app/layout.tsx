@@ -13,7 +13,7 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Clamshell Infrastructure Private Limited | SHAPE PERFECT | PSCC Poles & Precast Solutions",
+  title: "Clamshell Infrastructure Private Limited | SHAPE PERFECT | PSC Poles & Precast Solutions",
   description:
     "Clamshell Infrastructure Private Limited manufactures PSC Poles and is planning a wire and cable manufacturing expansion.",
   keywords: [

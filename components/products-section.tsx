@@ -116,8 +116,8 @@ export function ProductsSection() {
         {/* Tab Selection Navigation */}
         <div className="mt-10 flex overflow-x-auto pb-2 scrollbar-none gap-2 border-b border-[#E3D7C8]">
           {[
-            { id: "pscc", name: "PSCC Poles (Utility)", icon: Zap },
-            { id: "rectangular", name: "Rectangular PSCC Poles", icon: Layers },
+            { id: "pscc", name: "PSC Poles (Utility)", icon: Zap },
+            { id: "rectangular", name: "Rectangular PSC Poles", icon: Layers },
             { id: "spun", name: "Spun Poles & Piles", icon: Sparkles },
             { id: "precast", name: "Precast Civil Infrastructure", icon: Cpu },
           ].map((tab) => {
@@ -159,10 +159,10 @@ export function ProductsSection() {
                     Utility Power Grid Infrastructure
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1614]">
-                    Pre-Stressed Cement Concrete (PSCC) Poles
+                    Pre-Stressed Concrete (PSC) Poles
                   </h3>
                   <p className="text-sm sm:text-base text-[#4A2D1A] leading-relaxed">
-                    Clamshell&apos;s PSCC poles are manufactured by pre-tensioning
+                    Clamshell&apos;s PSC poles are manufactured by pre-tensioning
                     high-tensile steel wire tendons inside heavy steel moulds,
                     followed by the controlled pouring of high-density M42-M50
                     concrete mix. The compressive stress induced into the
@@ -225,7 +225,7 @@ export function ProductsSection() {
                     href="#quote-tool"
                     className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96B4F] py-2.5 text-xs font-bold text-white hover:bg-[#C4573B] transition-colors"
                   >
-                    <span>Request Quotation for PSCC Poles</span>
+                    <span>Request Quotation for PSC Poles</span>
                     <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
                 </div>
@@ -235,7 +235,7 @@ export function ProductsSection() {
               <div className="pt-6 border-t border-[#E3D7C8]">
                 <h4 className="text-base font-bold text-[#1A1614] mb-4 flex items-center gap-2">
                   <span className="h-2 w-2 rounded-full bg-[#D96B4F]" />
-                  <span>Standard PSCC Utility Pole Dimension Specifications</span>
+                  <span>Standard PSC Utility Pole Dimension Specifications</span>
                 </h4>
 
                 <div className="overflow-x-auto rounded-2xl border border-[#E3D7C8]">
@@ -292,7 +292,7 @@ export function ProductsSection() {
                     Urban &amp; Highway Right-of-Way
                   </span>
                   <h3 className="text-2xl sm:text-3xl font-extrabold text-[#1A1614]">
-                    Rectangular Precast PSCC Poles
+                    Rectangular Precast PSC Poles
                   </h3>
                   <p className="text-sm sm:text-base text-[#4A2D1A] leading-relaxed">
                     Designed specifically for high-density road corridors,

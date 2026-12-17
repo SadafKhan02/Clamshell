@@ -30,7 +30,7 @@ export function AboutSection() {
           </h2>
           <p className="mt-4 text-base sm:text-lg text-[#573A29] leading-relaxed">
             Clamshell Infrastructure Private Limited is one of the nation&apos;s
-            foremost manufacturers of Pre-Stressed Cement Concrete (PSCC) poles,
+            foremost manufacturers of Pre-Stressed Concrete (PSC) poles,
             specialized rectangular poles, and spun concrete piles. With an annual
             production capability of over 1.8 million units across 6 modern
             plants, we are the preferred infrastructure partner for state power

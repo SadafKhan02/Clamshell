@@ -27,7 +27,7 @@ export function ProductFamiliesPage() {
     },
     {
       label: "Railway Infrastructure",
-      title: "Railway Poles",
+      title: "Rail Poles",
       description: "Discover listed Rail Pole variants for railway infrastructure requirements.",
       image: "/rail-hero.png",
       alt: "Rail pole infrastructure reference image",
@@ -59,7 +59,7 @@ export function ProductFamiliesPage() {
               <span className="block lg:whitespace-nowrap">through quality products.</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg font-bold leading-7 text-white [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] sm:text-xl">
-              PSC Poles, Railway Poles, and proposed Wire &amp; Cable products.
+              PSC Poles, Rail Poles, and proposed Wire &amp; Cable products.
             </p>
             <p className="mt-4 max-w-2xl text-sm leading-7 text-white/90 [text-shadow:0_2px_8px_rgba(0,0,0,0.8)] sm:text-base sm:leading-8">
               Explore Clamshell Infrastructure’s product portfolio for electrical and infrastructure applications. Wire &amp; Cable is a proposed manufacturing expansion.

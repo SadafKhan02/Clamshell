@@ -12,7 +12,7 @@ export default function TestimonialsPage() {
   const testimonials = [
     {
       quote:
-        "Clamshell Infrastructure is our premier vendor for large-volume PSCC pole dispatches. During severe storm relief operations in coastal districts, their ability to deliver 25,000 certified poles with truck-mounted boom cranes without a single broken unit saved weeks of critical restoration time.",
+        "Clamshell Infrastructure is our premier vendor for large-volume PSC pole dispatches. During severe storm relief operations in coastal districts, their ability to deliver 25,000 certified poles with truck-mounted boom cranes without a single broken unit saved weeks of critical restoration time.",
       author: "Chief General Manager (Procurement)",
       org: "State Power Distribution Corporation",
       rating: 5,

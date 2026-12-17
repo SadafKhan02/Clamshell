@@ -119,7 +119,7 @@ export function LogisticsSection() {
             </h4>
             <p className="text-xs sm:text-sm text-[#573A29] mt-2">
               Heavy multi-axle trailers customized with locking cradle bolsters
-              specifically designed for transporting 8m, 9m, 11m, and 13m PSCC
+              specifically designed for transporting 8m, 9m, 11m, and 13m PSC
               poles safely over long interstate highways.
             </p>
           </div>
