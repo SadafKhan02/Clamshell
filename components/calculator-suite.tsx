@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import {
-  Cable, Calculator, CheckCircle2, ClipboardList, Factory, Gauge,
-  Layers3, LoaderCircle, MapPin, Ruler, TrainFront, Zap,
+  Cable, Calculator, ClipboardList, Factory, Gauge,
+  Layers3, MapPin, Ruler, TrainFront, Zap,
 } from "lucide-react";
 import { QuoteCalculator } from "@/components/quote-calculator";
 import { WireTechnicalCalculator } from "@/components/wire-technical-calculator";
@@ -19,7 +19,7 @@ type Fields = Record<string, string>;
 const tabs: { id: Category; label: string; icon: typeof Calculator }[] = [
   { id: "psc", label: "PSC Pole", icon: Factory },
   { id: "rail", label: "Rail Pole", icon: TrainFront },
-  { id: "wire", label: "Wire", icon: Cable },
+  { id: "wire", label: "Wire & Cable", icon: Cable },
   { id: "cable", label: "Cable", icon: Layers3 },
   { id: "conductor", label: "Conductor", icon: Zap },
 ];
@@ -60,8 +60,6 @@ function Metric({ label, value, note }: { label: string; value: string; note?: s
 export function CalculatorSuite() {
   const [active, setActive] = useState<Category>("psc");
   const [values, setValues] = useState(defaults);
-  const [submitting, setSubmitting] = useState(false);
-  const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   const fields = active === "psc" ? null : values[active];
   const update = (key: string, value: string) => {
     if (!fields || active === "psc") return;
@@ -82,40 +80,8 @@ export function CalculatorSuite() {
     ? Math.ceil((active === "cable" ? cableLength : conductorLength) / drumLength) : 0;
   const totalLength = active === "cable" ? cableLength : conductorLength;
   const remainder = drums > 0 ? totalLength - (drums - 1) * drumLength : 0;
-  const unitLabel = useMemo(() => tabs.find(t => t.id === active)?.label ?? "", [active]);
-
   function choose(id: Category) {
     setActive(id);
-    setFeedback(null);
-  }
-  async function submit(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (active === "psc" || !fields) return;
-    const formElement = event.currentTarget;
-    const form = new FormData(formElement);
-    setSubmitting(true);
-    setFeedback(null);
-    const derived = active === "rail"
-      ? { unitWeightKg: railUnitKg, totalWeightKg: railTotalKg, totalWeightMt: railTotalKg / 1000, truckloads: null, status: "Calculated; transport assessment required" }
-      : active === "cable"
-        ? { routeLengthM: routeKm * 1000, totalLengthM: cableLength, estimatedDrums: drums || null, finalDrumLengthM: remainder || null, weight: "Technical review required" }
-        : active === "conductor"
-          ? { routeLengthM: routeKm * 1000, totalLengthM: conductorLength, conductorCount, estimatedDrums: drums || null, finalDrumLengthM: remainder || null, weightAndResistance: "Technical review required" }
-          : { areaAndWeight: "Technical review required: approved wire dimensions and material density are not configured" };
-    const payload = {
-      name: String(form.get("name") ?? ""), company: String(form.get("company") ?? ""), phone: String(form.get("phone") ?? ""), email: String(form.get("email") ?? ""),
-      product: `${unitLabel} Calculator`, variant: fields.product ?? fields.designation ?? fields.type ?? fields.size ?? "Custom specification",
-      quantity: String(fields.quantity ?? fields.routeKm ?? ""), location: `${String(form.get("city") || fields.city || "")}${String(form.get("state") || fields.state || "") ? `, ${String(form.get("state") || fields.state)}` : ""}`, preferredDate: fields.date ?? "",
-      projectName: String(form.get("project") ?? ""), message: [String(form.get("message") ?? ""), fields.requirements ? `Project requirements: ${fields.requirements}` : ""].filter(Boolean).join("\n"), calculatorCategory: active, customerInputs: fields, calculatedResults: derived,
-    };
-    try {
-      const response = await fetch("/api/enquiry", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload) });
-      const result = await response.json();
-      setFeedback({ ok: response.ok && result.success, text: result.message ?? "Enquiry submission failed. Please try again." });
-      if (response.ok && result.success) formElement.reset();
-    } catch {
-      setFeedback({ ok: false, text: "Your enquiry could not be submitted. Please try again." });
-    } finally { setSubmitting(false); }
   }
 
   return <div className="w-full scroll-mt-20">
@@ -180,11 +146,6 @@ export function CalculatorSuite() {
             {active === "rail" && <div className="mt-3 flex items-center gap-2 text-xs text-[#6E635D]"><MapPin className="h-4 w-4 text-[#D96B4F]" />Delivery: {fields.city ? `${fields.city}, ` : ""}{fields.state || "Not specified"} · Logistics assessment required</div>}
           </div>
         </div>
-        <form onSubmit={submit} className="mt-6 rounded-3xl border border-[#E3D7C8] bg-[#FAF7F2] p-5 sm:p-7">
-          <div className="mb-5"><span className="text-xs font-bold uppercase tracking-wider text-[#D96B4F]">Project enquiry</span><h3 className="mt-1 text-xl font-extrabold text-[#1A1614]">Request a technical quotation</h3></div>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4"><input className={inputClass} name="name" required aria-label="Contact person" placeholder="Contact person" /><input className={inputClass} name="company" aria-label="Company / organization" placeholder="Company / organization" /><input className={inputClass} name="phone" type="tel" required aria-label="Mobile number" placeholder="Mobile number" /><input className={inputClass} name="email" type="email" required aria-label="Official email" placeholder="Official email" /><input className={inputClass} name="state" aria-label="Delivery state" placeholder="Delivery state" /><input className={inputClass} name="city" aria-label="Delivery city" placeholder="Delivery city" /><input className={inputClass} name="project" aria-label="Project name" placeholder="Project name" /><input className={`${inputClass} sm:col-span-2`} name="message" aria-label="Additional technical requirements" placeholder="Additional technical requirements" /></div>
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center"><button type="submit" disabled={submitting} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#D96B4F] px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] disabled:cursor-wait disabled:opacity-60 sm:w-auto">{submitting ? <><LoaderCircle className="h-4 w-4 animate-spin" />Submitting enquiry…</> : "Submit quotation enquiry"}</button>{feedback && <p role="status" className={`flex items-center gap-2 text-sm ${feedback.ok ? "text-green-800" : "text-red-700"}`}>{feedback.ok && <CheckCircle2 className="h-4 w-4" />}{feedback.text}</p>}</div>
-        </form>
       </div>
     </section>}
   </div>;
