@@ -11,6 +11,7 @@ import { QuoteCalculator } from "@/components/quote-calculator";
 import { ProductHero } from "@/components/product-hero";
 import { ProductCard } from "@/components/product-card";
 import { ProductImageViewer } from "@/components/product-image-viewer";
+import { PscPoleProductPage } from "@/components/psc-pole-product-page";
 import {
   getRelatedProductCards,
   type ProductEntry,
@@ -24,6 +25,10 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "8m-200kg-wl-psc-pole") {
+    return <PscPoleProductPage />;
+  }
+
   const relatedProducts = getRelatedProductCards(
     product.routeSlug,
     product.category,

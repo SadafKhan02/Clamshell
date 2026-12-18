@@ -11,7 +11,7 @@ type QuoteCalculatorProps = {
 
 export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalculatorProps) {
   const isRailPole = mode === "rail";
-  const [poleHeight, setPoleHeight] = useState("9.0");
+  const [poleHeight, setPoleHeight] = useState("8.0");
   const [workingLoad, setWorkingLoad] = useState("200");
   const [voltage, setVoltage] = useState("11kv");
   const [quantity, setQuantity] = useState("500");
@@ -22,46 +22,15 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
   const heightNum = isRailPole ? 0 : parseFloat(poleHeight);
   const workingLoadNum = isRailPole ? 0 : parseInt(workingLoad, 10);
 
-  // Approximate weight per pole based on height and load
-  const weightPerPole = isRailPole
-    ? 0
-    : Math.round(heightNum * 70 + (workingLoadNum / 200) * 80);
-  const totalWeightMt = isRailPole
-    ? "0.0"
-    : ((weightPerPole * qtyNum) / 1000).toFixed(1);
-
-  // Poles per multi-axle trailer
-  const polesPerTruck = isRailPole
-    ? 0
-    : heightNum <= 8
-      ? 32
-      : heightNum <= 9.5
-        ? 26
-        : 18;
-  const trucksNeeded = isRailPole ? 0 : Math.ceil(qtyNum / polesPerTruck);
-
-  // Planting depth is roughly 1/6th of total height
-  const plantingDepth = isRailPole ? "0.00" : (heightNum / 6).toFixed(2);
-
-  // Concrete grade recommendation
-  const concreteGrade = isRailPole
-    ? ""
-    : workingLoadNum >= 350
-      ? "M55 (Self-Compacting High Density)"
-      : workingLoadNum >= 300
-        ? "M50 (High Durability Precast)"
-        : "M45 (High Performance Precast)";
-
-  // Prestressing wires recommendation
-  const wireCount = isRailPole
-    ? ""
-    : workingLoadNum >= 400
-      ? "18 Nos x 4.0mm High Tensile Wire"
-      : workingLoadNum >= 300
-        ? "16 Nos x 4.0mm High Tensile Wire"
-        : workingLoadNum >= 200
-          ? "14 Nos x 4.0mm High Tensile Wire"
-          : "12 Nos x 4.0mm High Tensile Wire";
+  const matchesDrawing = !isRailPole && heightNum === 8 && workingLoadNum === 200;
+  const weightPerPole = matchesDrawing ? 380 : null;
+  const theoreticalTotalWeightKg = weightPerPole === null ? null : weightPerPole * qtyNum;
+  const theoreticalTotalWeightMt = theoreticalTotalWeightKg === null ? null : (theoreticalTotalWeightKg / 1000).toFixed(3);
+  const plantingDepth = matchesDrawing ? "1.50" : null;
+  const concreteGrade = matchesDrawing ? "M-42" : null;
+  const reinforcement = matchesDrawing ? "12 tensioned + 2 untensioned wires, each 4 mm" : null;
+  const ultimateLoad = matchesDrawing ? 500 : null;
+  const factorOfSafety = matchesDrawing ? 2.5 : null;
 
   const whatsappMessage = isRailPole
     ? [
@@ -78,14 +47,18 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
         `Required quantity: ${qtyNum.toLocaleString()} poles`,
         `Delivery state: ${stateDest}`,
         "",
-        "*Calculator estimate*",
-        `Estimated weight per pole: ${weightPerPole} kg`,
-        `Estimated total weight: ${totalWeightMt} MT`,
-        `Planting depth: ${plantingDepth} m`,
-        `Estimated crane truck loads: ${trucksNeeded}`,
-        `Concrete: ${concreteGrade}`,
-        `Prestress tendons: ${wireCount}`,
-        "Preliminary calculator estimate; final specifications require technical confirmation.",
+        matchesDrawing ? "*Matched drawing specifications*" : "No matching approved drawing is configured for this selection; structural and logistics values need technical review.",
+        ...(matchesDrawing ? [
+          `Ultimate load: ${ultimateLoad} kg`,
+          `Factor of safety: ${factorOfSafety}`,
+          `Theoretical pole weight: ${weightPerPole} kg each`,
+          `Theoretical total pole weight: ${theoreticalTotalWeightKg?.toLocaleString()} kg (${theoreticalTotalWeightMt} MT)`,
+          `Planting depth: ${plantingDepth} m`,
+          `Concrete: ${concreteGrade}`,
+          `Reinforcement: ${reinforcement}`,
+          "Shipment gross weight and vehicle loads: not calculated.",
+        ] : []),
+        "Drawing values are product-specific; shipment gross weight is separate from theoretical pole weight.",
       ].join("\n");
 
   return (
@@ -111,7 +84,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
           <p className="mt-4 text-base sm:text-lg text-[#573A29]">
             {isRailPole
               ? "Share the project quantity and delivery state. Rail Pole dimensions, load data, standards, and engineering calculations must be confirmed by Clamshell for your project."
-              : "Select your transmission corridor parameters to instantly calculate IS:1678 design specifications, reinforcement requirements, and fleet trailer requirements."}
+              : "Review your pole request. Drawing-backed specifications are shown for the 8 m / 200 kg PSC Pole; other selections require technical confirmation."}
           </p>
         </div>}
 
@@ -330,14 +303,14 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
             <div className="flex items-center justify-between pb-4 border-b border-[#E3D7C8]">
               <div>
                 <span className="text-xs font-bold uppercase tracking-wider text-[#D96B4F]">
-                  Automated Calculation
+                  Drawing-based specification
                 </span>
                 <h3 className="text-xl font-extrabold text-[#1A1614]">
-                  Technical Bill of Materials (BoM)
+                  PSC Pole Project Summary
                 </h3>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#FEF4F0] text-[11px] font-bold text-[#D96B4F]">
-                IS:1678 / REC Standard
+              <span className={`px-3 py-1 rounded-full text-[11px] font-bold ${matchesDrawing ? "bg-[#EAF5EE] text-[#24633B]" : "bg-[#FEF4F0] text-[#983B23]"}`}>
+                {matchesDrawing ? "8 m / 200 kg drawing" : "Technical review required"}
               </span>
             </div>
 
@@ -345,49 +318,49 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
             <div className="grid grid-cols-2 gap-4">
               <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
                 <div className="text-xs font-medium text-[#6E635D]">
-                  Ultimate Transverse Load
+                  Working load
                 </div>
                 <div className="text-2xl font-black text-[#D96B4F] mt-1">
-                  {parseInt(workingLoad, 10) * 2.5} kg
+                  {matchesDrawing ? `${workingLoad} kg` : "Not verified"}
                 </div>
                 <div className="text-[10px] text-[#785135] mt-0.5">
-                  Factor of Safety = 2.5
+                  Selected: {poleHeight} m / {workingLoad} kg
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
                 <div className="text-xs font-medium text-[#6E635D]">
-                  Planting Excavation Depth
+                  Ultimate load
                 </div>
                 <div className="text-2xl font-black text-[#785135] mt-1">
-                  {plantingDepth} m
+                  {ultimateLoad === null ? "Not verified" : `${ultimateLoad} kg`}
                 </div>
                 <div className="text-[10px] text-[#6E635D] mt-0.5">
-                  Standard ground embedment
+                  Factor of safety: {factorOfSafety ?? "Not verified"}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
                 <div className="text-xs font-medium text-[#6E635D]">
-                  Estimated Weight
+                  Theoretical pole weight
                 </div>
                 <div className="text-2xl font-black text-[#1A1614] mt-1">
-                  {totalWeightMt} MT
+                  {weightPerPole === null ? "Not verified" : `${weightPerPole} kg each`}
                 </div>
                 <div className="text-[10px] text-[#6E635D] mt-0.5">
-                  ~{weightPerPole} kg per pole
+                  {theoreticalTotalWeightKg === null ? "No matching drawing data" : `Quantity total: ${theoreticalTotalWeightKg.toLocaleString()} kg (${theoreticalTotalWeightMt} MT)`}
                 </div>
               </div>
 
               <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
                 <div className="text-xs font-medium text-[#6E635D]">
-                  Crane Trucks Required
+                  Shipment gross weight
                 </div>
                 <div className="text-2xl font-black text-[#D96B4F] mt-1">
-                  {trucksNeeded} Loads
+                  Not calculated
                 </div>
                 <div className="text-[10px] text-[#785135] mt-0.5">
-                  Mechanized boom crane fleet
+                  Transport packing and vehicle loads are assessed separately.
                 </div>
               </div>
             </div>
@@ -395,23 +368,26 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
             {/* Technical Reinforcement Specs */}
             <div className="p-4 rounded-2xl bg-[#F6F1EC] border border-[#E3D7C8] space-y-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-[#6E635D]">Recommended Concrete:</span>
-                <span className="font-bold text-[#1A1614]">{concreteGrade}</span>
+                <span className="text-[#6E635D]">Concrete grade:</span>
+                <span className="font-bold text-[#1A1614]">{concreteGrade ?? "Technical review required"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6E635D]">Prestress Tendons:</span>
-                <span className="font-bold text-[#1A1614]">{wireCount}</span>
+                <span className="text-[#6E635D]">Reinforcement:</span>
+                <span className="text-right font-bold text-[#1A1614]">{reinforcement ?? "Technical review required"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6E635D]">Earthing Continuity:</span>
-                <span className="font-bold text-[#1A1614]">
-                  Continuous 4mm GI Wire Embedded
-                </span>
+                <span className="text-[#6E635D]">Prestress per tensioned wire:</span>
+                <span className="font-bold text-[#1A1614]">{matchesDrawing ? "1,760 kg" : "Not verified"}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#6E635D]">Target Destination:</span>
+                <span className="text-[#6E635D]">Planting depth:</span>
+                <span className="font-bold text-[#1A1614]">{plantingDepth ? `${plantingDepth} m` : "Not verified"}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#6E635D]">Project destination:</span>
                 <span className="font-bold text-[#D96B4F]">{stateDest}</span>
               </div>
+              {!matchesDrawing && <p className="rounded-lg bg-white p-3 text-[#6E635D]">No approved drawing data is loaded for this selection. The calculator does not estimate structural specifications or logistics for it.</p>}
             </div>
               </>
             )}
