@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, Download, Ruler, ShieldCheck } from "lucide-react";
+import { Download, Ruler, ShieldCheck } from "lucide-react";
 import { PscPoleDrawingViewer } from "@/components/psc-pole-drawing-viewer";
 import { PscPoleQuoteForm } from "@/components/psc-pole-quote-form";
 import { PscPoleSpecificationDownload } from "@/components/psc-pole-specification-download";
@@ -33,11 +33,10 @@ export function PscPoleProductPage() {
             </ol>
           </nav>
           <div className="flex flex-1 items-center py-10 sm:py-14">
-            <div className="max-w-3xl">
+            <div className="max-w-7xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm"><ShieldCheck className="h-4 w-4 text-[#F5D7CD]" /> Drawing referenced product specifications</p>
-              <h1 id="psc-overview-heading" className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:text-6xl">8 m / 200 kg W/L PSC Pole</h1>
-              <p className="mt-5 max-w-2xl text-lg leading-8 text-white/90">Prestressed Cement Concrete Pole designed for electrical distribution applications.</p>
-              <a href="#engineering-drawing" className="mt-7 inline-flex min-h-12 items-center gap-2 rounded-xl bg-[#D96B4F] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#C4573B]">Explore engineering drawing<ArrowDown className="h-4 w-4" /></a>
+              <h1 id="psc-overview-heading" className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:whitespace-nowrap lg:text-5xl xl:text-6xl">8 m / 200 kg W/L PSC Pole</h1>
+              <p className="mt-5 max-w-none text-lg leading-8 text-white/90 lg:whitespace-nowrap">Prestressed Cement Concrete Pole designed for electrical distribution applications.</p>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 pb-4 sm:grid-cols-4 sm:gap-4">
