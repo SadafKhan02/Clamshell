@@ -24,7 +24,7 @@ export function PscPoleProductPage() {
         <Image src={productPhoto} alt="" fill priority sizes="100vw" className="object-cover object-center" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#4A2D1A]/65 via-[#4A2D1A]/35 to-[#4A2D1A]/10" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#4A2D1A]/35 via-transparent to-transparent" />
-        <div className="relative mx-auto flex min-h-[44rem] max-w-7xl flex-col px-4 pb-6 pt-7 sm:min-h-[46rem] sm:px-6 lg:px-8">
+        <div className="relative mx-auto flex min-h-[38rem] max-w-7xl flex-col px-4 pb-4 pt-5 sm:min-h-[40rem] sm:px-6 lg:px-8">
           <nav aria-label="Breadcrumb" className="text-sm text-white/85">
             <ol className="flex flex-wrap items-center gap-2">
               <li><Link href="/" className="hover:text-white">Home</Link></li><li aria-hidden="true">/</li>
@@ -32,7 +32,7 @@ export function PscPoleProductPage() {
               <li aria-current="page" className="font-semibold text-white">8 m / 200 kg W/L</li>
             </ol>
           </nav>
-          <div className="flex flex-1 items-center py-10 sm:py-14">
+          <div className="flex flex-1 items-center py-6 sm:py-8">
             <div className="max-w-7xl">
               <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm"><ShieldCheck className="h-4 w-4 text-[#F5D7CD]" /> Drawing referenced product specifications</p>
               <h1 id="psc-overview-heading" className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:whitespace-nowrap lg:text-5xl xl:text-6xl">8 m / 200 kg W/L PSC Pole</h1>
@@ -47,7 +47,7 @@ export function PscPoleProductPage() {
               </article>
             ))}
           </div>
-          <p className="pb-4 text-right text-[11px] text-white/75">PSC pole stock photograph · Product-specific specifications are transcribed from the engineering drawing.</p>
+          <p className="pb-2 text-right text-[11px] text-white/75">PSC pole stock photograph · Product-specific specifications are transcribed from the engineering drawing.</p>
         </div>
       </section>
       <section id="engineering-drawing" aria-labelledby="drawing-heading" className="mx-auto max-w-7xl scroll-mt-8 px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
