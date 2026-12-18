@@ -1,21 +1,21 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, Calculator, LoaderCircle } from "lucide-react";
+import { useState } from "react";
+import { Calculator } from "lucide-react";
+import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
 
 type QuoteCalculatorProps = {
   mode?: "pscc" | "rail";
+  showHeader?: boolean;
 };
 
-export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
+export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalculatorProps) {
   const isRailPole = mode === "rail";
   const [poleHeight, setPoleHeight] = useState("9.0");
   const [workingLoad, setWorkingLoad] = useState("200");
   const [voltage, setVoltage] = useState("11kv");
   const [quantity, setQuantity] = useState("500");
   const [stateDest, setStateDest] = useState("Telangana");
-  const [submitting, setSubmitting] = useState(false);
-  const [submitMessage, setSubmitMessage] = useState("");
 
   // Calculations
   const qtyNum = parseInt(quantity, 10) || 100;
@@ -63,49 +63,38 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
           ? "14 Nos x 4.0mm High Tensile Wire"
           : "12 Nos x 4.0mm High Tensile Wire";
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const formElement = e.currentTarget;
-    const formData = new FormData(formElement);
-    setSubmitting(true);
-    setSubmitMessage("");
-    const category = isRailPole ? "rail" : "psc";
-    const customerInputs = isRailPole
-      ? { quantity: qtyNum, state: stateDest }
-      : { voltage, poleHeight, workingLoad, quantity: qtyNum, state: stateDest };
-    try {
-      const response = await fetch("/api/enquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: formData.get("name"), company: formData.get("company"),
-          phone: formData.get("phone"), email: formData.get("email"),
-          product: isRailPole ? "Rail Pole Calculator" : "PSC Pole Calculator",
-          variant: isRailPole ? "Rail Pole" : `${poleHeight} m · ${workingLoad} kg working load`,
-          quantity: qtyNum, location: `${String(formData.get("city") ?? "")}${formData.get("city") ? ", " : ""}${stateDest}`,
-          projectName: formData.get("project"), message: String(formData.get("message") ?? ""),
-          calculatorCategory: category, customerInputs,
-          calculatedResults: isRailPole
-            ? { status: "Technical review required" }
-            : { estimatedWeightKgPerPole: weightPerPole, estimatedTotalWeightMT: totalWeightMt, estimatedTruckloads: trucksNeeded, plantingDepth, concreteGrade, wireCount },
-        }),
-      });
-      const result = await response.json();
-      setSubmitMessage(result.message ?? "Your enquiry could not be submitted. Please try again.");
-      if (response.ok && result.success) formElement.reset();
-    } catch {
-      setSubmitMessage("Your enquiry could not be submitted. Please try again.");
-    } finally { setSubmitting(false); }
-  };
+  const whatsappMessage = isRailPole
+    ? [
+        "*Clamshell Infrastructure — Rail Pole Requirement*",
+        `Requested quantity: ${qtyNum.toLocaleString()} units`,
+        `Delivery state: ${stateDest}`,
+        "Engineering dimensions, weight, standards and logistics: please confirm with the Clamshell team.",
+      ].join("\n")
+    : [
+        "*Clamshell Infrastructure — PSC Pole Requirement*",
+        `Voltage class: ${voltage.toUpperCase()}`,
+        `Pole length: ${poleHeight} m`,
+        `Working load: ${workingLoad} kg`,
+        `Required quantity: ${qtyNum.toLocaleString()} poles`,
+        `Delivery state: ${stateDest}`,
+        "",
+        "*Calculator estimate*",
+        `Estimated weight per pole: ${weightPerPole} kg`,
+        `Estimated total weight: ${totalWeightMt} MT`,
+        `Planting depth: ${plantingDepth} m`,
+        `Estimated crane truck loads: ${trucksNeeded}`,
+        `Concrete: ${concreteGrade}`,
+        `Prestress tendons: ${wireCount}`,
+        "Preliminary calculator estimate; final specifications require technical confirmation.",
+      ].join("\n");
 
   return (
     <section
       id={isRailPole ? "rail-quote-tool" : "quote-tool"}
-      className="w-full py-20 sm:py-28 bg-[#FFFDFB] border-b border-[#E3D7C8] scroll-mt-16"
+      className={`w-full ${showHeader ? "py-20 sm:py-28" : "py-8 sm:py-10"} bg-[#FFFDFB] border-b border-[#E3D7C8] scroll-mt-16`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl">
+        {showHeader && <div className="max-w-3xl">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#FEF4F0] px-3.5 py-1 text-xs font-bold text-[#D96B4F]">
             <Calculator className="h-3.5 w-3.5" />
             <span>
@@ -124,10 +113,10 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
               ? "Share the project quantity and delivery state. Rail Pole dimensions, load data, standards, and engineering calculations must be confirmed by Clamshell for your project."
               : "Select your transmission corridor parameters to instantly calculate IS:1678 design specifications, reinforcement requirements, and fleet trailer requirements."}
           </p>
-        </div>
+        </div>}
 
         {/* Interactive Grid: Inputs (Left) and Results (Right) */}
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className={`${showHeader ? "mt-12" : ""} grid grid-cols-1 lg:grid-cols-12 gap-8 items-start`}>
           {/* Controls Column */}
           <div className="lg:col-span-6 rounded-3xl bg-[#FAF7F2] border border-[#E3D7C8] p-6 sm:p-8 space-y-6">
             <h3 className="text-lg font-bold text-[#1A1614] flex items-center gap-2">
@@ -427,79 +416,10 @@ export function QuoteCalculator({ mode = "pscc" }: QuoteCalculatorProps) {
               </>
             )}
 
-            {/* Quick Quotation Request Form Trigger */}
-            <form onSubmit={handleSubmit} className="space-y-3 pt-2">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <input
-                  type="text"
-                  name="name"
-                  required
-                  aria-label="Your name or organization"
-                  placeholder="Your Name / Organization"
-                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-                />
-                <input
-                  type="text"
-                  name="company"
-                  aria-label="Company or organization"
-                  placeholder="Company / Organization"
-                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-                />
-                <input
-                  type="text"
-                  name="project"
-                  aria-label="Project name"
-                  placeholder="Project Name"
-                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-                />
-                <input
-                  type="tel"
-                  name="phone"
-                  required
-                  aria-label="Phone number"
-                  placeholder="Official Phone / Mobile"
-                  className="p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-                />
-              </div>
-              <input
-                type="email"
-                name="email"
-                required
-                aria-label="Email address"
-                placeholder="Official Email Address"
-                className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-              />
-              <input
-                type="text"
-                name="city"
-                aria-label="Delivery city"
-                placeholder="Delivery City / District"
-                className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-              />
-              <textarea
-                name="message"
-                aria-label="Additional technical requirements"
-                placeholder="Additional Technical Requirements"
-                className="w-full p-3 rounded-xl border border-[#E3D7C8] text-xs focus:ring-2 focus:ring-[#D96B4F] focus:outline-none"
-                rows={2}
-              />
+            <div className="flex justify-end">
+              <WhatsAppShareButton message={whatsappMessage} />
+            </div>
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-[#D96B4F] py-3.5 text-xs sm:text-sm font-bold text-white shadow-md hover:bg-[#C4573B] transition-colors"
-              >
-                <span>
-                  {submitting ? "Submitting enquiry…" : isRailPole
-                    ? "Prepare Rail Pole Quote Request"
-                    : "Prepare PSC Pole Quote Request"}
-                </span>
-                {submitting ? <LoaderCircle className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />}
-              </button>
-              <p role="status" className="text-xs leading-5 text-[#6E635D]">
-                {submitMessage || "Your request and calculator summary will be sent securely to the enquiry service."}
-              </p>
-            </form>
           </div>
         </div>
       </div>

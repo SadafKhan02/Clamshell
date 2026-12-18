@@ -3,11 +3,12 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import {
-  Cable, Clipboard, Download, Info, Layers3, Printer, RotateCcw, Sparkles, Zap,
+  Cable, Clipboard, Download, Info, Layers3, Printer, RotateCcw, Zap,
 } from "lucide-react";
 import { calculateSmartWire, type SmartWireInputs } from "@/data/smart-wire-calculations";
 import { smartWireDefaults, smartWireFactoryConfig } from "@/data/smart-wire-config";
 import { wireMaterials } from "@/data/wire-materials";
+import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
 
 type Mode = "simple" | "technical";
 const quickDiameters = smartWireDefaults.diameterQuickSelectMm;
@@ -95,6 +96,14 @@ export function WireTechnicalCalculator() {
   const [feedback, setFeedback] = useState("");
   const result = useMemo(() => calculateSmartWire(inputs), [inputs]);
   const summary = useMemo(() => reportText(inputs, result), [inputs, result]);
+  const whatsappMessage = [
+    summary,
+    "",
+    "*Entered calculator details*",
+    ...Object.entries(inputs)
+      .filter(([, value]) => Array.isArray(value) ? value.some(item => item !== "") : value !== "")
+      .map(([key, value]) => `${key.replace(/([A-Z])/g, " $1").replace(/^./, letter => letter.toUpperCase())}: ${Array.isArray(value) ? value.filter(Boolean).join(", ") : value}`),
+  ].join("\n");
 
   function update<K extends keyof SmartWireInputs>(key: K, value: SmartWireInputs[K]) {
     setInputs(old => ({ ...old, [key]: value }));
@@ -161,11 +170,10 @@ export function WireTechnicalCalculator() {
   const vehicle = smartWireFactoryConfig.vehicleCategories.find(item => item.name === inputs.vehicleName);
   const selectedQuick = (index: number) => (quickDiameters as readonly number[]).includes(Number(inputs.diametersMm[index]));
 
-  return <section className="w-full border-b border-[#E3D7C8] bg-[#FFFDFB] py-12 sm:py-16 print:bg-white">
+  return <section className="w-full border-b border-[#E3D7C8] bg-[#FFFDFB] py-8 sm:py-10 print:bg-white">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-      <header className="mb-8 max-w-3xl"><span className="inline-flex items-center gap-2 rounded-full bg-[#EAF5EE] px-3.5 py-1 text-xs font-bold text-[#24633B]"><Sparkles className="h-3.5 w-3.5"/> SMART WIRE &amp; CABLE PLANNER</span><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#1A1614] sm:text-4xl">Smart Wire &amp; Cable Calculator</h2><p className="mt-3 text-base leading-7 text-[#573A29]">Find the right wire for your requirements. Calculate conductor area, electrical performance, cable weight and transportation requirements.</p></header>
-
       <div className="mb-6 flex flex-wrap items-center justify-end gap-2">
+        <WhatsAppShareButton message={whatsappMessage} />
         <button type="button" onClick={downloadPdf} className="inline-flex items-center gap-2 rounded-xl bg-[#2F7A49] px-3 py-2.5 text-xs font-bold text-white hover:bg-[#24633B]"><Download className="h-4 w-4"/>PDF report</button>
         <button type="button" onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-xl border border-[#D5E4D8] px-3 py-2.5 text-xs font-bold text-[#29543A] hover:bg-[#EFF7F1]"><Printer className="h-4 w-4"/>Print</button>
         <button type="button" onClick={copySpecs} className="inline-flex items-center gap-2 rounded-xl border border-[#D5E4D8] px-3 py-2.5 text-xs font-bold text-[#29543A] hover:bg-[#EFF7F1]"><Clipboard className="h-4 w-4"/>Copy specs</button>

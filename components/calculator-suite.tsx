@@ -3,30 +3,28 @@
 import { useState } from "react";
 import {
   Cable, Calculator, ClipboardList, Factory, Gauge,
-  Layers3, MapPin, Ruler, TrainFront, Zap,
+  MapPin, Ruler, TrainFront, Zap,
 } from "lucide-react";
 import { QuoteCalculator } from "@/components/quote-calculator";
 import { WireTechnicalCalculator } from "@/components/wire-technical-calculator";
+import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
 import {
-  abCableCatalogueRange,
   conductorCatalogueDesignations,
   railPoleCalculatorVariants,
   supportedConductorFamilies,
 } from "@/data/calculator-specifications";
 
-type Category = "psc" | "rail" | "wire" | "cable" | "conductor";
+type Category = "psc" | "rail" | "wire" | "conductor";
 type Fields = Record<string, string>;
 const tabs: { id: Category; label: string; icon: typeof Calculator }[] = [
   { id: "psc", label: "PSC Pole", icon: Factory },
   { id: "rail", label: "Rail Pole", icon: TrainFront },
   { id: "wire", label: "Wire & Cable", icon: Cable },
-  { id: "cable", label: "Cable", icon: Layers3 },
   { id: "conductor", label: "Conductor", icon: Zap },
 ];
 const defaults: Record<Exclude<Category, "psc">, Fields> = {
   rail: { product: "13 m Rail Pole · 60 kg/m", quantity: "100", state: "Telangana", city: "", date: "", requirements: "" },
   wire: { product: "Super Enamelled Wire", material: "Copper", diameter: "", width: "", thickness: "", length: "", quantity: "", insulation: "", state: "Telangana", city: "", requirements: "" },
-  cable: { size: "", phases: "3", messenger: "Messenger configuration to be confirmed", routeKm: "", runs: "1", application: "", state: "Telangana", drumLength: "", drumsKnown: "", voltage: "", load: "", powerFactor: "", installation: "" },
   conductor: { type: "ACSR", designation: "Mole", area: "10", routeKm: "", phases: "3", circuits: "1", perPhase: "1", drumLength: "", state: "Telangana", voltage: "", current: "", ambient: "", span: "", wind: "", maxTemp: "" },
 };
 const railProducts = Object.fromEntries(railPoleCalculatorVariants.map(item => [item.label, { length: item.lengthM, kgm: item.weightKgPerM }]));
@@ -71,34 +69,31 @@ export function CalculatorSuite() {
   const railUnitKg = rail ? rail.length * rail.kgm : 0;
   const railTotalKg = railUnitKg * railQty;
   const routeKm = Number(fields?.routeKm);
-  const routeRuns = Number(fields?.runs ?? fields?.circuits);
   const conductorCount = Number(fields?.phases) * Number(fields?.circuits) * Number(fields?.perPhase);
-  const cableLength = routeKm * 1000 * routeRuns;
   const conductorLength = routeKm * 1000 * conductorCount;
   const drumLength = Number(fields?.drumLength);
-  const drums = drumLength > 0 && (active === "cable" ? cableLength : conductorLength) > 0
-    ? Math.ceil((active === "cable" ? cableLength : conductorLength) / drumLength) : 0;
-  const totalLength = active === "cable" ? cableLength : conductorLength;
+  const drums = drumLength > 0 && conductorLength > 0
+    ? Math.ceil(conductorLength / drumLength) : 0;
+  const totalLength = conductorLength;
   const remainder = drums > 0 ? totalLength - (drums - 1) * drumLength : 0;
   function choose(id: Category) {
     setActive(id);
   }
 
   return <div className="w-full scroll-mt-20">
-    <nav aria-label="Product calculators" className="border-b border-[#E3D7C8] bg-[#FFFDFB] pt-10">
+    <nav aria-label="Product calculators" className="border-b border-[#E3D7C8] bg-[#FFFDFB] py-8 sm:py-10">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#785135]"><Calculator className="h-4 w-4 text-[#D96B4F]" /> Product calculators</div>
-        <div className="flex snap-x gap-2 overflow-x-auto pb-3" role="tablist">
-          {tabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="tab" aria-selected={active === id} onClick={() => choose(id)} className={`flex shrink-0 snap-start items-center gap-2 rounded-xl border px-4 py-3 text-sm font-bold transition-colors ${active === id ? "border-[#D96B4F] bg-[#D96B4F] text-white shadow-sm" : "border-[#E3D7C8] bg-white text-[#573A29] hover:border-[#D96B4F]"}`}><Icon className="h-4 w-4" />{label}{id !== "psc" && <span className="hidden text-[10px] opacity-75 sm:inline">CALCULATOR</span>}</button>)}
+        <h2 className="mb-5 text-3xl font-extrabold tracking-tight text-[#1A1614] sm:text-4xl">Plan your project with our calculators</h2>
+        <div className="flex flex-wrap gap-3" role="tablist">
+          {tabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" role="tab" aria-selected={active === id} onClick={() => choose(id)} className={`flex min-h-14 shrink-0 items-center gap-3 rounded-xl border px-5 py-4 text-base font-bold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] focus-visible:ring-offset-2 ${active === id ? "border-[#D96B4F] bg-[#D96B4F] text-white shadow-md" : "border-[#E3D7C8] bg-white text-[#573A29] hover:border-[#D96B4F] hover:bg-[#FEF4F0] hover:shadow-sm"}`}><Icon className="h-5 w-5" />{label}</button>)}
         </div>
       </div>
     </nav>
-    <div className={active === "psc" ? "block" : "hidden"}><QuoteCalculator /></div>
+    <div className={active === "psc" ? "block" : "hidden"}><QuoteCalculator showHeader={false} /></div>
     <div className={active === "wire" ? "block" : "hidden"}><WireTechnicalCalculator /></div>
-    {active !== "psc" && active !== "wire" && fields && <section className="animate-rise w-full border-b border-[#E3D7C8] bg-[#FFFDFB] py-14 sm:py-20" key={active}>
+    {active !== "psc" && active !== "wire" && fields && <section className="animate-rise w-full border-b border-[#E3D7C8] bg-[#FFFDFB] py-8 sm:py-10" key={active}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <header className="max-w-3xl"><div className="inline-flex items-center gap-2 rounded-full bg-[#FEF4F0] px-3.5 py-1 text-xs font-bold text-[#D96B4F]"><Calculator className="h-3.5 w-3.5" /> PROJECT QUANTITY & QUOTE PLANNER</div><h2 className="mt-3 text-3xl font-extrabold tracking-tight text-[#1A1614] sm:text-4xl">{active === "rail" ? "Rail Pole Calculator" : active === "cable" ? "Cable / AB Cable Calculator" : "Overhead Conductor Calculator"}</h2><p className="mt-4 text-base text-[#573A29]">Plan the requested project quantity and submit its specifications for a product quotation. Engineering values are shown only when supported by catalogue data.</p></header>
-        <div className="mt-9 grid items-start gap-6 lg:grid-cols-2">
+        <div className="grid items-start gap-6 lg:grid-cols-2">
           <div className="rounded-3xl border border-[#E3D7C8] bg-[#FAF7F2] p-5 sm:p-7">
             <h3 className="mb-6 flex items-center gap-2 text-lg font-bold text-[#1A1614]"><Ruler className="h-5 w-5 text-[#D96B4F]" />Project specifications</h3>
             <div className="space-y-5">
@@ -120,14 +115,6 @@ export function CalculatorSuite() {
                 <TextField label="Required delivery date" type="date" value={fields.date} onChange={v => update("date", v)} />
                 <TextField label="Custom specification / project requirements" value={fields.requirements} onChange={v => update("requirements", v)} placeholder="Custom requirements will receive technical review" />
               </>}
-              {active === "cable" && <>
-                <NumberField label="Required cable size" unit="sq. mm" value={fields.size} onChange={v => update("size", v)} min={String(abCableCatalogueRange.minimumAreaMm2)} max={String(abCableCatalogueRange.maximumAreaMm2)} required />
-                <div className="grid gap-4 sm:grid-cols-2"><NumberField label="Phase cores" value={fields.phases} onChange={v => update("phases", v)} min="1" step="1" /><TextField label="Neutral / messenger configuration" value={fields.messenger} onChange={v => update("messenger", v)} /></div>
-                <div className="grid gap-4 sm:grid-cols-2"><NumberField label="Route length" unit="km" value={fields.routeKm} onChange={v => update("routeKm", v)} /><NumberField label="Number of runs" value={fields.runs} onChange={v => update("runs", v)} min="1" step="1" /></div>
-                <div className="grid gap-4 sm:grid-cols-2"><TextField label="Installation application" value={fields.application} onChange={v => update("application", v)} placeholder="Distribution / service / other" /><SelectField label="Delivery state" value={fields.state} onChange={v => update("state", v)} options={["Telangana", "Andhra Pradesh", "Maharashtra", "Karnataka", "Tamil Nadu", "Odisha", "Other"]} /></div>
-                <div className="grid gap-4 sm:grid-cols-2"><NumberField label="Required drum length" unit="m" value={fields.drumLength} onChange={v => update("drumLength", v)} /><NumberField label="Known drum count" value={fields.drumsKnown} onChange={v => update("drumsKnown", v)} min="1" step="1" /></div>
-                <details className="rounded-xl border border-[#E3D7C8] bg-white p-4"><summary className="flex cursor-pointer items-center gap-2 text-sm font-bold text-[#573A29]"><Gauge className="h-4 w-4" />Optional electrical inputs</summary><div className="mt-4 grid gap-4 sm:grid-cols-2"><TextField label="Voltage rating" value={fields.voltage} onChange={v => update("voltage", v)} /><NumberField label="Load" unit="kW / kVA" value={fields.load} onChange={v => update("load", v)} /><NumberField label="Power factor" value={fields.powerFactor} onChange={v => update("powerFactor", v)} /><TextField label="Installation conditions" value={fields.installation} onChange={v => update("installation", v)} /></div><p className="mt-3 text-xs text-[#6E635D]">Ampacity, voltage drop and cable sizing need verified product and installation data. This planner does not recommend cable size.</p></details>
-              </>}
               {active === "conductor" && <>
                 <div className="grid gap-4 sm:grid-cols-2"><SelectField label="Conductor type" value={fields.type} onChange={v => update("type", v)} options={[...supportedConductorFamilies, "Other approved type"]} /><SelectField label="Catalogue designation" value={fields.designation} onChange={v => update("designation", v)} options={[...conductorCatalogueDesignations, "Custom / other"]} /></div>
                 <div className="grid gap-4 sm:grid-cols-2"><NumberField label="Nominal aluminium area" unit="sq. mm" value={fields.area} onChange={v => update("area", v)} /><NumberField label="Required line length" unit="km" value={fields.routeKm} onChange={v => update("routeKm", v)} /></div>
@@ -138,11 +125,24 @@ export function CalculatorSuite() {
             </div>
           </div>
           <div className="rounded-3xl border border-[#E3D7C8] bg-white p-5 shadow-sm sm:p-7">
-            <div className="flex items-start justify-between gap-4 border-b border-[#E3D7C8] pb-4"><div><span className="text-xs font-bold uppercase tracking-wider text-[#D96B4F]">Project summary</span><h3 className="mt-1 text-xl font-extrabold text-[#1A1614]">Bill of Materials Planner</h3></div><span className="shrink-0 rounded-full bg-[#FEF4F0] px-3 py-1 text-[10px] font-bold text-[#D96B4F]">{active === "rail" ? "CALCULATED" : active === "cable" || active === "conductor" ? "LENGTH ESTIMATE" : "TECHNICAL REVIEW"}</span></div>
+            <div className="flex items-start justify-between gap-4 border-b border-[#E3D7C8] pb-4"><div><span className="text-xs font-bold uppercase tracking-wider text-[#D96B4F]">Project summary</span><h3 className="mt-1 text-xl font-extrabold text-[#1A1614]">Bill of Materials Planner</h3></div><span className="shrink-0 rounded-full bg-[#FEF4F0] px-3 py-1 text-[10px] font-bold text-[#D96B4F]">{active === "rail" ? "CALCULATED" : active === "conductor" ? "LENGTH ESTIMATE" : "TECHNICAL REVIEW"}</span></div>
             <div className="mt-5 grid grid-cols-2 gap-3">
-              {active === "rail" ? <><Metric label="Selected product" value={fields.product} /><Metric label="Pole length" value={`${rail?.length ?? "—"} m`} /><Metric label="Weight per metre" value={`${rail?.kgm ?? "—"} kg/m`} /><Metric label="Weight per pole" value={`${railUnitKg.toLocaleString()} kg`} /><Metric label="Required quantity" value={`${Number.isFinite(railQty) && railQty > 0 ? railQty.toLocaleString() : "—"} poles`} /><Metric label="Total material weight" value={Number.isFinite(railQty) && railQty > 0 ? `${railTotalKg.toLocaleString()} kg` : "—"} note={Number.isFinite(railQty) && railQty > 0 ? `${(railTotalKg / 1000).toFixed(2)} MT` : "Enter a positive quantity"} /></> : <><Metric label="Product specification" value={active === "cable" ? (fields.size === "Select catalogue size" ? "Select size" : fields.size) : `${fields.type} · ${fields.designation}`} /><Metric label="Total route length" value={fields.routeKm ? `${routeKm.toLocaleString()} km` : "Not entered"} /><Metric label="Total material length" value={fields.routeKm ? `${totalLength.toLocaleString()} m` : "Not entered"} note={active === "conductor" ? `${conductorCount || 0} conductors across phases and circuits` : `${routeRuns || 0} cable runs`} /><Metric label="Estimated drums" value={drums ? `${drums}` : "Enter drum length"} note={drums ? `Final drum: ${remainder.toLocaleString()} m` : "Drum count not assumed"} /><Metric label="Estimated weight" value="Technical review" note="No verified product-specific kg/km data" /><Metric label="Electrical design" value="Technical review" note="No safety or sizing recommendation provided" /></>}
+              {active === "rail" ? <><Metric label="Selected product" value={fields.product} /><Metric label="Pole length" value={`${rail?.length ?? "—"} m`} /><Metric label="Weight per metre" value={`${rail?.kgm ?? "—"} kg/m`} /><Metric label="Weight per pole" value={`${railUnitKg.toLocaleString()} kg`} /><Metric label="Required quantity" value={`${Number.isFinite(railQty) && railQty > 0 ? railQty.toLocaleString() : "—"} poles`} /><Metric label="Total material weight" value={Number.isFinite(railQty) && railQty > 0 ? `${railTotalKg.toLocaleString()} kg` : "—"} note={Number.isFinite(railQty) && railQty > 0 ? `${(railTotalKg / 1000).toFixed(2)} MT` : "Enter a positive quantity"} /></> : <><Metric label="Product specification" value={`${fields.type} · ${fields.designation}`} /><Metric label="Total route length" value={fields.routeKm ? `${routeKm.toLocaleString()} km` : "Not entered"} /><Metric label="Total material length" value={fields.routeKm ? `${totalLength.toLocaleString()} m` : "Not entered"} note={`${conductorCount || 0} conductors across phases and circuits`} /><Metric label="Estimated drums" value={drums ? `${drums}` : "Enter drum length"} note={drums ? `Final drum: ${remainder.toLocaleString()} m` : "Drum count not assumed"} /><Metric label="Estimated weight" value="Technical review" note="No verified product-specific kg/km data" /><Metric label="Electrical design" value="Technical review" note="No safety or sizing recommendation provided" /></>}
             </div>
             <div className="mt-4 flex gap-3 rounded-2xl border border-[#E3D7C8] bg-[#F6F1EC] p-4 text-xs leading-5 text-[#4A2D1A]"><ClipboardList className="mt-0.5 h-4 w-4 shrink-0 text-[#D96B4F]" /><p><strong>Technical review required.</strong> Quantity estimates are preliminary and are not engineering approval, a product certification, or a commercial quotation. Custom or incomplete specifications will be confirmed by Clamshell.</p></div>
+            <div className="mt-4 flex justify-end">
+              <WhatsAppShareButton message={[
+                `*Clamshell Infrastructure — ${active === "rail" ? "Rail Pole" : "Conductor"} Requirement*`,
+                "*Calculator inputs*",
+                ...Object.entries(fields).filter(([, value]) => value !== "").map(([key, value]) => `${key.replace(/([A-Z])/g, " $1").replace(/^./, letter => letter.toUpperCase())}: ${value}`),
+                "",
+                "*Calculated summary*",
+                ...(active === "rail"
+                  ? [`Product: ${fields.product}`, `Pole length: ${rail?.length ?? "Not available"} m`, `Weight per metre: ${rail?.kgm ?? "Not available"} kg/m`, `Estimated weight per pole: ${railUnitKg.toLocaleString()} kg`, `Quantity: ${Number.isFinite(railQty) && railQty > 0 ? railQty.toLocaleString() : "Not entered"} poles`, `Estimated total material weight: ${Number.isFinite(railQty) && railQty > 0 ? `${railTotalKg.toLocaleString()} kg (${(railTotalKg / 1000).toFixed(2)} MT)` : "Not available"}`, `Delivery: ${fields.city ? `${fields.city}, ` : ""}${fields.state || "Not specified"}`]
+                  : [`Product: ${fields.type} · ${fields.designation}`, `Nominal aluminium area: ${fields.area} mm²`, `Route length: ${fields.routeKm || "Not entered"} km`, `Conductors across phases and circuits: ${conductorCount || 0}`, `Total conductor length: ${fields.routeKm ? `${totalLength.toLocaleString()} m` : "Not entered"}`, `Estimated drums: ${drums || "Not calculated"}`, `Final drum length: ${drums ? `${remainder.toLocaleString()} m` : "Not available"}`, "Weight and electrical design: technical review required"]),
+                "Preliminary estimate only. Final specifications require technical confirmation.",
+              ].join("\n")} />
+            </div>
             {active === "rail" && <div className="mt-3 flex items-center gap-2 text-xs text-[#6E635D]"><MapPin className="h-4 w-4 text-[#D96B4F]" />Delivery: {fields.city ? `${fields.city}, ` : ""}{fields.state || "Not specified"} · Logistics assessment required</div>}
           </div>
         </div>
