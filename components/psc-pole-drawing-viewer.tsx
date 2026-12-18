@@ -185,7 +185,7 @@ export function PscPoleDrawingViewer() {
           onPointerMove={onPointerMove}
           onPointerUp={onPointerUp}
           onPointerCancel={onPointerUp}
-          className={`relative aspect-[4/3] min-h-[28rem] overflow-hidden bg-[#F5F5F2] sm:min-h-[34rem] lg:min-h-[42rem] fullscreen:aspect-auto fullscreen:h-[calc(100vh-5rem)] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
+          className={`relative aspect-[2/3] overflow-hidden bg-[#F5F5F2] sm:aspect-[4/3] xl:min-h-[42rem] fullscreen:aspect-auto fullscreen:h-[calc(100vh-5rem)] ${zoom > 1 ? "cursor-grab active:cursor-grabbing" : "cursor-zoom-in"}`}
           style={{ touchAction: "none" }}
           aria-label="Interactive original engineering drawing. Drag to pan or use two fingers to zoom."
         >

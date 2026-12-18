@@ -181,11 +181,11 @@ export function WireTechnicalCalculator() {
         {feedback && <span role="status" className="text-xs text-[#29543A]">{feedback}</span>}
       </div>
 
-      <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
-        <div className="space-y-5">
+      <div className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)]">
+        <div className="min-w-0 space-y-5">
           <section className={panelClass} aria-labelledby="wire-input-heading">
             <h3 id="wire-input-heading" className="mb-5 flex items-center gap-2 text-lg font-bold text-[#1A1614]"><Cable className="h-5 w-5 text-[#2F7A49]"/>Wire and cable details</h3>
-            <div className="space-y-5">
+            <div className="min-w-0 space-y-5">
               <div><span className={labelClass}>Conductor material</span><div className="mt-2 grid grid-cols-2 gap-3">
                 {(["copper", "aluminium"] as const).map(material => <button key={material} type="button" aria-pressed={inputs.material === material} onClick={() => update("material", material)} className={`rounded-2xl border p-4 text-left transition-all ${inputs.material === material ? "border-[#2F7A49] bg-[#EFF7F1] ring-1 ring-[#2F7A49]" : "border-[#E3D7C8] bg-white hover:border-[#2F7A49]"}`}><svg viewBox="0 0 90 42" aria-hidden="true" className="mb-2 h-10 w-full"><circle cx="22" cy="21" r="14" fill={material === "copper" ? "#C97951" : "#AAB8C2"}/><circle cx="22" cy="21" r="7" fill={material === "copper" ? "#F4C8A2" : "#E9EFF2"}/><path d="M40 13h42M40 21h34M40 29h26" stroke={material === "copper" ? "#C97951" : "#8B9CA8"} strokeWidth="3" strokeLinecap="round"/></svg><span className="font-bold text-[#1A1614]">{wireMaterials[material].label}</span><span className="mt-1 block text-[11px] text-[#6E635D]">{wireMaterials[material].densityKgM3.toLocaleString()} kg/m³ · theoretical reference</span></button>)}
               </div></div>
@@ -233,7 +233,7 @@ export function WireTechnicalCalculator() {
           </>}
         </div>
 
-        <div className="space-y-5">
+        <div className="min-w-0 space-y-5">
           <section className={panelClass} aria-labelledby="wire-results-heading"><div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3D7C8] pb-4"><div><span className="text-xs font-bold uppercase tracking-wider text-[#2F7A49]">Live estimate</span><h3 id="wire-results-heading" className="mt-1 text-xl font-extrabold text-[#1A1614]">Your cable summary</h3></div><span className="rounded-full bg-[#EFF7F1] px-3 py-1 text-[10px] font-bold text-[#24633B]">THEORETICAL · REFERENCE DATA</span></div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2"><Metric label="Conductor area" value={fmt(result.totalMetalAreaMm2, 5) === "Not available" ? "Not available" : `${fmt(result.totalMetalAreaMm2, 5)} mm²`} note="Metallic area summed across physical cores."/><Metric label="Conductor weight" value={result.conductorWeightKg === null ? "Not available" : `${fmt(result.conductorWeightKg)} kg`} note={result.conductorWeightKg === null || inputs.tolerancePercent === "" ? "Theoretical metal weight; strand lay factor applied when entered." : `Estimated manufacturing range: ${fmt(result.conductorWeightMinKg)}–${fmt(result.conductorWeightMaxKg)} kg.`}/><Metric label="Electrical performance" value={result.resistanceAtTemperatureOhmKm[0] === null ? "Not available" : `${fmt(result.resistanceAtTemperatureOhmKm[0], 5)} Ω/km`} note={`At ${inputs.operatingTemperatureC || "20"} °C · current capacity ${result.currentCapacityA === null ? "unavailable" : `${result.currentCapacityA} A`}.`}/></div>
             {result.error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{result.error}</p>}
