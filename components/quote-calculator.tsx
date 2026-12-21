@@ -35,7 +35,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
   const whatsappMessage = isRailPole
     ? [
         "*Clamshell Infrastructure — Rail Pole Requirement*",
-        `Requested quantity: ${qtyNum.toLocaleString()} units`,
+        `Requested quantity: ${qtyNum.toLocaleString("en-IN")} units`,
         `Delivery state: ${stateDest}`,
         "Engineering dimensions, weight, standards and logistics: please confirm with the Clamshell team.",
       ].join("\n")
@@ -44,7 +44,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
         `Voltage class: ${voltage.toUpperCase()}`,
         `Pole length: ${poleHeight} m`,
         `Working load: ${workingLoad} kg`,
-        `Required quantity: ${qtyNum.toLocaleString()} poles`,
+        `Required quantity: ${qtyNum.toLocaleString("en-IN")} poles`,
         `Delivery state: ${stateDest}`,
         "",
         matchesDrawing ? "*Matched drawing specifications*" : "No matching approved drawing is configured for this selection; structural and logistics values need technical review.",
@@ -52,7 +52,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
           `Ultimate load: ${ultimateLoad} kg`,
           `Factor of safety: ${factorOfSafety}`,
           `Theoretical pole weight: ${weightPerPole} kg each`,
-          `Theoretical total pole weight: ${theoreticalTotalWeightKg?.toLocaleString()} kg (${theoreticalTotalWeightMt} MT)`,
+          `Theoretical total pole weight: ${theoreticalTotalWeightKg?.toLocaleString("en-IN")} kg (${theoreticalTotalWeightMt} MT)`,
           `Planting depth: ${plantingDepth} m`,
           `Concrete: ${concreteGrade}`,
           `Reinforcement: ${reinforcement}`,
@@ -189,7 +189,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
                     : "4. Required Quantity (Units)"}
                 </label>
                 <span className="text-sm font-extrabold text-[#D96B4F]">
-                  {qtyNum.toLocaleString()} {isRailPole ? "Units" : "Poles"}
+                  {qtyNum.toLocaleString("en-IN")} {isRailPole ? "Units" : "Poles"}
                 </span>
               </div>
               <div className="flex items-center gap-3">
@@ -276,7 +276,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
                       Requested Quantity
                     </div>
                     <div className="text-2xl font-black text-[#D96B4F] mt-1">
-                      {qtyNum.toLocaleString()} units
+                      {qtyNum.toLocaleString("en-IN")} units
                     </div>
                   </div>
                   <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
@@ -348,7 +348,7 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
                   {weightPerPole === null ? "Not verified" : `${weightPerPole} kg each`}
                 </div>
                 <div className="text-[10px] text-[#6E635D] mt-0.5">
-                  {theoreticalTotalWeightKg === null ? "No matching drawing data" : `Quantity total: ${theoreticalTotalWeightKg.toLocaleString()} kg (${theoreticalTotalWeightMt} MT)`}
+                  {theoreticalTotalWeightKg === null ? "No matching drawing data" : `Quantity total: ${theoreticalTotalWeightKg.toLocaleString("en-IN")} kg (${theoreticalTotalWeightMt} MT)`}
                 </div>
               </div>
 

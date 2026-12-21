@@ -397,10 +397,10 @@ function TransportCalculator() {
           <dl className="mt-6 space-y-4">
             <Estimate label="Product category" value={`${category}${variant ? ` · ${variant}` : ""}`} />
             <Estimate label="Planned route" value={`${pickup || "Pickup not entered"} → ${delivery || "Delivery not entered"}`} />
-            <Estimate label="Total material weight" value={totalWeight === null ? "Enter valid quantity and weight" : `${totalWeight.toLocaleString()} kg`} />
+            <Estimate label="Total material weight" value={totalWeight === null ? "Enter valid quantity and weight" : `${totalWeight.toLocaleString("en-IN")} kg`} />
             <Estimate label="Transport requirement" value={estimatedLoads === null ? "Needs input" : `${estimatedLoads} illustrative ${estimatedLoads === 1 ? "load" : "loads"}`} />
-            <Estimate label="Vehicle planning assumption" value={`${selectedVehicle.name} · ${selectedVehicle.planningCapacityKg.toLocaleString()} kg`} />
-            <Estimate label="Route distance" value={distance && Number(distance) >= 0 ? `${Number(distance).toLocaleString()} km` : "Enter distance"} />
+            <Estimate label="Vehicle planning assumption" value={`${selectedVehicle.name} · ${selectedVehicle.planningCapacityKg.toLocaleString("en-IN")} kg`} />
+            <Estimate label="Route distance" value={distance && Number(distance) >= 0 ? `${Number(distance).toLocaleString("en-IN")} km` : "Enter distance"} />
             <Estimate label="Transportation cost" value="Not estimated — no approved rate configured" />
           </dl>
           <p className="mt-5 text-xs leading-5 text-white/65">This calculator is illustrative only. It does not confirm vehicle limits, capacity, availability, pricing, or shipment suitability.</p>
