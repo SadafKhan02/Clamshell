@@ -8,6 +8,7 @@ import {
   ShieldCheck,
   Zap,
 } from "lucide-react";
+import { RailPoleIcon } from "@/components/rail-pole-icon";
 import type { ProductFamilyId } from "@/data/products";
 
 type ProductHeroProps = {
@@ -26,7 +27,7 @@ type ProductHeroProps = {
 
 const wireIcons = [Cable, Zap, ShieldCheck];
 const poleIcons = [ShieldCheck, Ruler, Layers3];
-const railIcons = [Layers3, ShieldCheck, Ruler];
+const railIcons = [RailPoleIcon, ShieldCheck, Ruler];
 
 export function ProductHero({
   categoryLabel,

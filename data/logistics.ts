@@ -26,7 +26,7 @@ export const logisticsContent = {
   ],
   services: [
     { icon: "truck", title: "PSC Pole Transportation", description: "Discuss transport arrangements for PSC Poles, including pole length, order quantity, route, and delivery access.", href: "/product/category/pscc-poles" },
-    { icon: "train", title: "Rail Pole Transportation", description: "Coordinate a project-specific transport enquiry for Rail Poles and associated handling needs.", href: "/product/category/rail-poles" },
+    { icon: "railPole", title: "Rail Pole Transportation", description: "Coordinate a project-specific transport enquiry for Rail Poles and associated handling needs.", href: "/product/category/rail-poles" },
     { icon: "cable", title: "Wire & Cable Logistics", description: "Discuss possible transport planning for proposed wire and cable categories. Service availability requires confirmation.", href: "/product/category/wire-cable", status: "Proposed service" },
     { icon: "boxes", title: "Bulk Material Transportation", description: "Share load details, quantity, pickup and delivery points for a bulk movement review.", href: "#logistics-enquiry" },
     { icon: "lift", title: "Loading & Unloading Coordination", description: "Coordinate site access, material handling requirements, and loading or unloading arrangements.", href: "#logistics-enquiry" },

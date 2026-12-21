@@ -3,9 +3,10 @@
 import { useState } from "react";
 import {
   Cable, Calculator, ClipboardList, Factory, Gauge,
-  MapPin, Ruler, TrainFront, Zap,
+  MapPin, Ruler, Zap,
 } from "lucide-react";
 import { QuoteCalculator } from "@/components/quote-calculator";
+import { RailPoleIcon } from "@/components/rail-pole-icon";
 import { WireTechnicalCalculator } from "@/components/wire-technical-calculator";
 import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
 import {
@@ -18,7 +19,7 @@ type Category = "psc" | "rail" | "wire" | "conductor";
 type Fields = Record<string, string>;
 const tabs: { id: Category; label: string; icon: typeof Calculator }[] = [
   { id: "psc", label: "PSC Pole", icon: Factory },
-  { id: "rail", label: "Rail Pole", icon: TrainFront },
+  { id: "rail", label: "Rail Pole", icon: RailPoleIcon },
   { id: "wire", label: "Wire & Cable", icon: Cable },
   { id: "conductor", label: "Conductor", icon: Zap },
 ];

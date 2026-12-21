@@ -28,6 +28,7 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
+import { RailPoleIcon } from "@/components/rail-pole-icon";
 import { logisticsContent, logisticsImageNotice } from "@/data/logistics";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -37,6 +38,7 @@ const iconMap: Record<string, LucideIcon> = {
   users: Users,
   truck: Truck,
   train: TrainFront,
+  railPole: RailPoleIcon,
   cable: Cable,
   boxes: Boxes,
   lift: Forklift,
