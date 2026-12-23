@@ -21,7 +21,7 @@ export function AboutSection() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
-        <div className="max-w-3xl">
+        <div className="w-full">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#FEF4F0] px-3.5 py-1 text-xs font-bold text-[#D96B4F]">
             <span>ABOUT CLAMSHELL INFRASTRUCTURE</span>
           </div>

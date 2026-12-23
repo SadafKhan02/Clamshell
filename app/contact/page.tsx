@@ -33,8 +33,11 @@ export default function ContactPage({ searchParams }: ContactPageProps) {
 
 async function ContactPageContent({ searchParams }: ContactPageProps) {
   const { product } = await searchParams;
+  const requestedProduct = Array.isArray(product) ? product[0] : product;
   const initialProduct =
-    product === "custom-rail-pole" ? "Custom Rail Pole" : undefined;
+    requestedProduct === "custom-rail-pole"
+      ? "Custom Rail Pole"
+      : requestedProduct;
 
   return <ContactSection initialProduct={initialProduct} />;
 }

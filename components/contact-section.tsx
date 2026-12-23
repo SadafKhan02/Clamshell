@@ -19,15 +19,18 @@ export function ContactSection({
 }) {
   const [formData, setFormData] = useState(() => {
     const params = typeof window === "undefined" ? null : new URLSearchParams(window.location.search);
+    const requestedProduct = params?.get("product");
     return {
       name: "",
       company: "",
       phone: "",
       email: "",
       product:
-        params?.get("product") === "custom-rail-pole"
+        requestedProduct === "custom-rail-pole"
           ? "Custom Rail Pole"
-          : params?.get("product") ?? initialProduct,
+          : requestedProduct === "PSC Poles (Utility)"
+            ? "PSC Poles"
+            : requestedProduct ?? initialProduct,
       variant: params?.get("variant") ?? "",
       quantity: "",
       location: "",
@@ -262,11 +265,11 @@ export function ContactSection({
                     <option value="Rail Poles">Rail Poles</option>
                     <option value="Custom Rail Pole">Custom Rail Pole</option>
                     <option value="Conductor">Conductor</option>
-                    <option value="AB Cable">Cable</option>
+                    <option value="AB Cable">AB Cable</option>
                     <option value="DPC Wire">DPC Wire</option>
                     <option value="DPC Strip">DPC Strip</option>
-                    <option value="Super Enamelled Wire">Enamelled Wire</option>
-                    <option value="Enamelled Flat Wire">Enamelled Strip</option>
+                    <option value="Super Enamelled Wire">Super Enamelled Wire</option>
+                    <option value="Enamelled Flat Wire">Enamelled Flat Wire</option>
                   </select>
                 </div>
 
