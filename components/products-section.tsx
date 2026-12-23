@@ -530,7 +530,7 @@ export function ProductsSection() {
           </Link>
         </div>
 
-        <div className="mt-10 md:hidden">
+        <div className="mt-6 md:hidden">
           <label
             htmlFor="mobile-product-select"
             className="mb-2 block text-xs font-bold uppercase tracking-wider text-[#785135]"
@@ -559,7 +559,7 @@ export function ProductsSection() {
         <div
           role="tablist"
           aria-label="Clamshell products"
-          className="mt-10 hidden gap-2 overflow-x-auto border-b border-[#E3D7C8] pb-2 [scrollbar-width:thin] md:flex lg:flex-wrap lg:overflow-visible"
+          className="mt-6 hidden grid-cols-4 gap-x-3 gap-y-7 overflow-visible px-1 pt-6 pb-2 md:grid xl:grid-cols-8"
         >
           {productTabs.map((tab, index) => {
             const Icon = tabIcons[index];
@@ -578,17 +578,25 @@ export function ProductsSection() {
                 tabIndex={isCurrent ? 0 : -1}
                 onClick={() => setActiveTab(tab)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={`inline-flex min-h-12 shrink-0 items-center gap-2 rounded-t-2xl border-x border-t px-4 py-3 text-sm font-bold whitespace-nowrap transition-colors duration-200 sm:px-5 ${
+                className={`relative flex h-[84px] w-full min-w-0 flex-col items-center justify-end rounded-2xl border px-2 pt-7 pb-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] ${
                   isCurrent
-                    ? "border-[#E3D7C8] border-t-2 border-t-[#D96B4F] bg-white text-[#D96B4F] shadow-sm"
-                    : "border-transparent text-[#6E635D] hover:border-[#E3D7C8] hover:bg-white/60 hover:text-[#1A1614]"
+                    ? "border-[#D96B4F] bg-[#FEF4F0] text-[#D96B4F] shadow-sm"
+                    : "border-[#E3D7C8] bg-white text-[#1A1614] hover:border-[#D6B6A8] hover:bg-[#FFFCFA]"
                 }`}
               >
-                <Icon
-                  className={`h-4 w-4 shrink-0 ${isCurrent ? "text-[#D96B4F]" : "text-[#785135]"}`}
-                  aria-hidden="true"
-                />
-                <span>{tab.label}</span>
+                <span
+                  className={`absolute top-[-22px] left-1/2 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white shadow-sm transition-colors ${
+                    isCurrent ? "bg-[#D96B4F]" : "bg-[#F5EDE6]"
+                  }`}
+                >
+                  <Icon
+                    className={`h-5 w-5 ${isCurrent ? "text-white" : "text-[#785135]"}`}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="flex h-8 w-full items-center justify-center text-center text-xs font-bold leading-tight">
+                  {tab.label}
+                </span>
               </button>
             );
           })}

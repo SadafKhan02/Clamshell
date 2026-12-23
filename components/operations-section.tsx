@@ -470,7 +470,7 @@ export function OperationsSection() {
         <div
           role="tablist"
           aria-label="Select a product manufacturing process"
-          className="mt-4 hidden w-full gap-2 md:grid md:grid-cols-4 xl:grid-cols-7"
+          className="mt-6 hidden grid-cols-4 gap-x-3 gap-y-7 overflow-visible px-1 pt-6 pb-2 md:grid xl:grid-cols-7"
         >
           {manufacturingProducts.map((product, index) => {
             const Icon = productIcons[index];
@@ -489,18 +489,23 @@ export function OperationsSection() {
                 tabIndex={isSelected ? 0 : -1}
                 onClick={() => setActiveProductIndex(index)}
                 onKeyDown={(event) => handleTabKeyDown(event, index)}
-                className={
-                  "flex min-h-12 w-[145px] shrink-0 flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-1 text-center transition-all duration-200 md:w-auto " +
-                  (isSelected
-                    ? "border-[#D96B4F] bg-[#785135] text-white shadow-sm"
-                    : "border-[#E3D7C8] bg-white text-[#573A29] hover:border-[#D96B4F] hover:bg-[#FEF4F0]")
-                }
+                className={`relative flex h-[84px] w-full min-w-0 flex-col items-center justify-end rounded-2xl border px-2 pt-7 pb-3 text-center transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] ${
+                  isSelected
+                    ? "border-[#D96B4F] bg-[#FEF4F0] text-[#D96B4F] shadow-sm"
+                    : "border-[#E3D7C8] bg-white text-[#1A1614] hover:border-[#D6B6A8] hover:bg-[#FFFCFA]"
+                }`}
               >
-                <Icon
-                  className={"h-4 w-4 " + (isSelected ? "text-[#F7C2B2]" : "text-[#D96B4F]")}
-                  aria-hidden="true"
-                />
-                <span className="text-[11px] font-bold leading-tight sm:text-xs">
+                <span
+                  className={`absolute top-[-22px] left-1/2 z-10 flex h-11 w-11 -translate-x-1/2 items-center justify-center rounded-full border-4 border-white shadow-sm transition-colors ${
+                    isSelected ? "bg-[#D96B4F]" : "bg-[#F5EDE6]"
+                  }`}
+                >
+                  <Icon
+                    className={"h-5 w-5 " + (isSelected ? "text-white" : "text-[#785135]")}
+                    aria-hidden="true"
+                  />
+                </span>
+                <span className="flex h-8 w-full items-center justify-center text-center text-xs font-bold leading-tight">
                   {product.name}
                 </span>
               </button>
