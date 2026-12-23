@@ -9,9 +9,15 @@ import { calculateSmartWire, type SmartWireInputs } from "@/data/smart-wire-calc
 import { smartWireDefaults, smartWireFactoryConfig } from "@/data/smart-wire-config";
 import { wireMaterials } from "@/data/wire-materials";
 import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
+import {
+  calculatePricing,
+  formatRupees,
+  PricingControls,
+  PricingSummary,
+} from "@/components/calculator-pricing";
 
 type Mode = "simple" | "technical";
-const quickDiameters = smartWireDefaults.diameterQuickSelectMm;
+const conductorAreasMm2 = [10, 16, 25, 35, 50, 70, 95] as const;
 const configuredCoreOptions = smartWireFactoryConfig.supportedCoreConfigurations.filter(count => count >= 2);
 const fieldClass = "mt-1 w-full rounded-xl border border-[#E3D7C8] bg-white px-3.5 py-3 text-sm text-[#1A1614] outline-none focus:ring-2 focus:ring-[#D96B4F]";
 const labelClass = "block text-xs font-bold uppercase tracking-wide text-[#785135]";
@@ -39,11 +45,17 @@ function fmt(value: number | null | undefined, digits = 3) {
   return value === null || value === undefined || !Number.isFinite(value) ? "Not available" : value.toLocaleString("en-IN", { maximumFractionDigits: digits });
 }
 
-function reportText(inputs: SmartWireInputs, result: ReturnType<typeof calculateSmartWire>) {
+function reportText(
+  inputs: SmartWireInputs,
+  result: ReturnType<typeof calculateSmartWire>,
+  pricePerMeter: string,
+  gstRate: string,
+) {
   const physicalCoreCount = result.physicalCoreCount;
+  const pricing = calculatePricing(result.lengthM ?? 0, pricePerMeter, gstRate);
   const coreLines = Array.from({ length: physicalCoreCount }, (_, index) => {
     const sourceIndex = inputs.coreSizing === "same" ? 0 : index;
-    return `Core ${index + 1}: ${inputs.construction === "solid" ? `${inputs.diametersMm[sourceIndex] || "not entered"} mm bare diameter` : `${inputs.strandCounts[sourceIndex] || "not entered"} strands × ${inputs.strandDiametersMm[sourceIndex] || "not entered"} mm; area override ${inputs.areaOverridesMm2[sourceIndex] || "none"} mm²`} | Area ${fmt(result.coreAreasMm2[index], 5)} mm² | R20 ${fmt(result.coreResistanceOhmKm20C[index], 5)} Ω/km`;
+    return `Core ${index + 1}: ${inputs.construction === "solid" ? `${inputs.areaOverridesMm2[sourceIndex] || "not entered"} sq mm selected area` : `${inputs.strandCounts[sourceIndex] || "not entered"} strands × ${inputs.strandDiametersMm[sourceIndex] || "not entered"} mm; area override ${inputs.areaOverridesMm2[sourceIndex] || "none"} mm²`} | Area ${fmt(result.coreAreasMm2[index], 5)} mm² | R20 ${fmt(result.coreResistanceOhmKm20C[index], 5)} Ω/km`;
   }).join("\n");
   return [
     "CLAMSHELL INFRASTRUCTURE — SMART WIRE & CABLE ESTIMATE",
@@ -51,6 +63,10 @@ function reportText(inputs: SmartWireInputs, result: ReturnType<typeof calculate
     `Product: ${inputs.productMode === "single" ? "Single-core" : `${inputs.coreCount}-core`} ${inputs.construction}`,
     coreLines,
     `Required cable length: ${fmt(result.lengthM)} m`,
+    `Price per metre: ${pricePerMeter || "not entered"} INR`,
+    pricing ? `Price subtotal: ${formatRupees(pricing.subtotal)}` : "Price subtotal: not calculated",
+    pricing ? `GST (${gstRate}%): ${formatRupees(pricing.gstAmount)}` : `GST: ${gstRate ? `${gstRate}% selected` : "not selected"}`,
+    pricing ? `Total including GST: ${formatRupees(pricing.total)}` : "Pricing total: not calculated",
     `Total metallic area across cores: ${fmt(result.totalMetalAreaMm2, 5)} mm²`,
     `Theoretical conductor metal weight: ${fmt(result.conductorWeightKg)} kg`,
     `Conductor weight range with entered manufacturing tolerance: ${fmt(result.conductorWeightMinKg)} to ${fmt(result.conductorWeightMaxKg)} kg`,
@@ -94,8 +110,10 @@ export function WireTechnicalCalculator() {
   const [inputs, setInputs] = useState<SmartWireInputs>(initial);
   const [mode] = useState<Mode>("simple");
   const [feedback, setFeedback] = useState("");
+  const [pricePerMeter, setPricePerMeter] = useState("");
+  const [gstRate, setGstRate] = useState("");
   const result = useMemo(() => calculateSmartWire(inputs), [inputs]);
-  const summary = useMemo(() => reportText(inputs, result), [inputs, result]);
+  const summary = useMemo(() => reportText(inputs, result, pricePerMeter, gstRate), [inputs, result, pricePerMeter, gstRate]);
   const whatsappMessage = [
     summary,
     "",
@@ -114,15 +132,6 @@ export function WireTechnicalCalculator() {
     const configuredDensity = smartWireFactoryConfig.insulationDensityKgM3[value];
     setInputs(old => ({ ...old, insulationType: value, insulationDensityKgM3: configuredDensity === undefined ? old.insulationDensityKgM3 : String(configuredDensity) }));
     setFeedback("");
-  }
-
-  function selectFactoryArea(index: number, area: number) {
-    const resistance = smartWireFactoryConfig.verifiedResistanceOhmKm[inputs.material]?.find(row => row.areaMm2 === area)?.ohmKm;
-    const areas = [...inputs.areaOverridesMm2];
-    const resistances = [...inputs.resistanceOverridesOhmKm];
-    areas[index] = String(area);
-    resistances[index] = resistance === undefined ? "" : String(resistance);
-    setInputs(old => ({ ...old, areaOverridesMm2: areas, resistanceOverridesOhmKm: resistances }));
   }
 
   function selectStrandConfiguration(index: number, configuration: (typeof smartWireFactoryConfig.strandConfigurations)[number]) {
@@ -168,7 +177,7 @@ export function WireTechnicalCalculator() {
   const coreRows = Array.from({ length: result.physicalCoreCount }, (_, index) => index);
   const inputCoreRows = [0];
   const vehicle = smartWireFactoryConfig.vehicleCategories.find(item => item.name === inputs.vehicleName);
-  const selectedQuick = (index: number) => (quickDiameters as readonly number[]).includes(Number(inputs.diametersMm[index]));
+  const selectedArea = (index: number) => conductorAreasMm2.some(area => area === Number(inputs.areaOverridesMm2[index]));
 
   return <section className="w-full border-b border-[#E3D7C8] bg-[#FFFDFB] py-8 sm:py-10 print:bg-white">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -186,9 +195,7 @@ export function WireTechnicalCalculator() {
           <section className={panelClass} aria-labelledby="wire-input-heading">
             <h3 id="wire-input-heading" className="mb-5 flex items-center gap-2 text-lg font-bold text-[#1A1614]"><Cable className="h-5 w-5 text-[#2F7A49]"/>Wire and cable details</h3>
             <div className="min-w-0 space-y-5">
-              <div><span className={labelClass}>Conductor material</span><div className="mt-2 grid grid-cols-2 gap-3">
-                {(["copper", "aluminium"] as const).map(material => <button key={material} type="button" aria-pressed={inputs.material === material} onClick={() => update("material", material)} className={`rounded-2xl border p-4 text-left transition-all ${inputs.material === material ? "border-[#2F7A49] bg-[#EFF7F1] ring-1 ring-[#2F7A49]" : "border-[#E3D7C8] bg-white hover:border-[#2F7A49]"}`}><svg viewBox="0 0 90 42" aria-hidden="true" className="mb-2 h-10 w-full"><circle cx="22" cy="21" r="14" fill={material === "copper" ? "#C97951" : "#AAB8C2"}/><circle cx="22" cy="21" r="7" fill={material === "copper" ? "#F4C8A2" : "#E9EFF2"}/><path d="M40 13h42M40 21h34M40 29h26" stroke={material === "copper" ? "#C97951" : "#8B9CA8"} strokeWidth="3" strokeLinecap="round"/></svg><span className="font-bold text-[#1A1614]">{wireMaterials[material].label}</span><span className="mt-1 block text-[11px] text-[#6E635D]">{wireMaterials[material].densityKgM3.toLocaleString()} kg/m³ · theoretical reference</span></button>)}
-              </div></div>
+              <p className="rounded-xl border border-[#E3D7C8] bg-[#FAF7F2] p-3 text-xs leading-5 text-[#6E635D]">Material selection has been removed. The existing default reference profile is retained for theoretical calculations; confirm material-specific properties with factory data.</p>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="block"><span className={labelClass}>Product type</span><select className={fieldClass} value={inputs.productMode} onChange={event => setProductMode(event.target.value as SmartWireInputs["productMode"])}><option value="single">Single-core cable</option><option value="multi">Multi-core cable</option></select></label>
@@ -202,13 +209,19 @@ export function WireTechnicalCalculator() {
                 return <div key={index} className="rounded-2xl border border-[#E3D7C8] bg-[#FAF7F2] p-4">
                   {inputs.productMode === "multi" && <h4 className="mb-3 text-sm font-bold text-[#1A1614]">All cores use the same conductor size</h4>}
                   {mode === "technical" && <div className="mb-4"><span className={labelClass}>Conductor construction</span><div className="mt-2 flex gap-2">{(["solid", "stranded"] as const).map(type => <button key={type} type="button" aria-pressed={inputs.construction === type} onClick={() => update("construction", type)} className={`rounded-lg border px-3 py-2 text-xs font-semibold capitalize ${inputs.construction === type ? "border-[#2F7A49] bg-[#EFF7F1] text-[#24633B]" : "border-[#E3D7C8] bg-white"}`}>{type}</button>)}</div></div>}
-                  {inputs.construction === "solid" ? <div className="grid gap-3 sm:grid-cols-[1fr_150px]"><label className="block"><span className={labelClass}>Conductor Diameter (mm)</span><select className={fieldClass} value={selectedQuick(inputIndex) ? String(inputs.diametersMm[inputIndex]) : "custom"} onChange={event => { if (event.target.value !== "custom") updateCoreArray("diametersMm", inputIndex, event.target.value); }}><option value="custom">Custom decimal…</option>{quickDiameters.map(diameter => <option key={diameter} value={diameter}>{diameter} mm</option>)}</select><span className="mt-1 block text-[11px] text-[#6E635D]">Bare metallic diameter, excluding insulation.</span></label><NumericField label="Custom diameter" value={inputs.diametersMm[inputIndex] ?? ""} min={String(smartWireDefaults.diameterRangeMm.min)} max={String(smartWireDefaults.diameterRangeMm.max)} step="0.01" onChange={value => updateCoreArray("diametersMm", inputIndex, value)}/></div> : <div className="grid gap-3 sm:grid-cols-2"><NumericField label="Number of strands" value={inputs.strandCounts[inputIndex] ?? ""} min="1" step="1" onChange={value => updateCoreArray("strandCounts", inputIndex, value)}/><NumericField label="Individual strand diameter" unit="mm" value={inputs.strandDiametersMm[inputIndex] ?? ""} min="0.01" max="10" step="0.01" onChange={value => updateCoreArray("strandDiametersMm", inputIndex, value)}/></div>}
+                  {inputs.construction === "solid" ? <label className="block"><span className={labelClass}>Conductor area (sq mm)</span><select className={fieldClass} value={selectedArea(inputIndex) ? inputs.areaOverridesMm2[inputIndex] : ""} onChange={event => { updateCoreArray("areaOverridesMm2", inputIndex, event.target.value); updateCoreArray("diametersMm", inputIndex, ""); updateCoreArray("resistanceOverridesOhmKm", inputIndex, ""); }}><option value="">Select conductor area</option>{conductorAreasMm2.map(area => <option key={area} value={area}>{area} sq mm</option>)}</select><span className="mt-1 block text-[11px] text-[#6E635D]">Requested cross-sectional area options; verify against the product specification.</span></label> : <div className="grid gap-3 sm:grid-cols-2"><NumericField label="Number of strands" value={inputs.strandCounts[inputIndex] ?? ""} min="1" step="1" onChange={value => updateCoreArray("strandCounts", inputIndex, value)}/><NumericField label="Individual strand diameter" unit="mm" value={inputs.strandDiametersMm[inputIndex] ?? ""} min="0.01" max="10" step="0.01" onChange={value => updateCoreArray("strandDiametersMm", inputIndex, value)}/></div>}
                   {mode === "technical" && <div className="mt-4 grid gap-3 sm:grid-cols-2"><NumericField label="Factory-calibrated metallic area" unit="mm²" value={inputs.areaOverridesMm2[inputIndex] ?? ""} min="0.000001" step="any" help="Optional override for compacted or irregular conductors, from verified factory data." onChange={value => updateCoreArray("areaOverridesMm2", inputIndex, value)}/><NumericField label="Factory resistance reference" unit="Ω/km" value={inputs.resistanceOverridesOhmKm[inputIndex] ?? ""} min="0.000001" step="any" help="Optional verified resistance reference; leave blank for a theoretical material estimate." onChange={value => updateCoreArray("resistanceOverridesOhmKm", inputIndex, value)}/>{inputs.construction === "stranded" && <NumericField label="Lay factor" value={inputs.layFactors[inputIndex] ?? "1"} min="1" step="0.001" help="Use a factory-calibrated strand lay factor. Blank uses 1.00 and excludes lay allowance." onChange={value => updateCoreArray("layFactors", inputIndex, value)}/>}</div>}
-                  {mode === "technical" && smartWireFactoryConfig.supportedNominalAreasMm2.length > 0 && <div className="mt-3"><span className={labelClass}>Factory-approved nominal area</span><div className="mt-2 flex flex-wrap gap-2">{smartWireFactoryConfig.supportedNominalAreasMm2.map(area => <button key={area} type="button" onClick={() => selectFactoryArea(inputIndex, area)} className="rounded-lg border border-[#D5E4D8] bg-white px-3 py-2 text-xs font-semibold text-[#29543A] hover:bg-[#EFF7F1]">{area} mm²</button>)}</div></div>}
                   {mode === "technical" && inputs.construction === "stranded" && smartWireFactoryConfig.strandConfigurations.length > 0 && <div className="mt-3"><span className={labelClass}>Configured strand construction</span><div className="mt-2 flex flex-wrap gap-2">{smartWireFactoryConfig.strandConfigurations.map(configuration => <button key={configuration.label} type="button" onClick={() => selectStrandConfiguration(inputIndex, configuration)} className="rounded-lg border border-[#D5E4D8] bg-white px-3 py-2 text-xs font-semibold text-[#29543A] hover:bg-[#EFF7F1]">{configuration.label}</button>)}</div></div>}
                 </div>;
               })}</div>
               <div className="grid gap-4 sm:grid-cols-2"><NumericField label="Required cable length" unit={inputs.lengthUnit} value={inputs.length} min="0.000001" onChange={value => update("length", value)}/><label className="block"><span className={labelClass}>Length unit</span><select className={fieldClass} value={inputs.lengthUnit} onChange={event => update("lengthUnit", event.target.value as SmartWireInputs["lengthUnit"])}><option value="m">Meters</option><option value="km">Kilometers</option></select></label></div>
+              <PricingControls
+                unitLabel="m"
+                unitRate={pricePerMeter}
+                onUnitRateChange={setPricePerMeter}
+                gstRate={gstRate}
+                onGstRateChange={setGstRate}
+              />
               {mode === "technical" && <>
                 <div className="grid gap-4 sm:grid-cols-2"><NumericField label="Operating conductor temperature" unit="°C" value={inputs.operatingTemperatureC} min="-273.14" step="0.1" onChange={value => update("operatingTemperatureC", value)}/><NumericField label="Manufacturing weight tolerance" unit="%" value={inputs.tolerancePercent} min="0" max="100" step="0.1" help="Optional factory-confirmed tolerance. The nominal theoretical weight remains shown separately." onChange={value => update("tolerancePercent", value)}/></div>
                 <p className="rounded-xl border border-[#E3D7C8] bg-[#FAF7F2] p-3 text-xs leading-5 text-[#6E635D]">Reference dimensions are not standard product sizes. The factory nominal area catalogue is not configured, so no diameter is represented as an approved catalogue size.</p>
@@ -236,8 +249,9 @@ export function WireTechnicalCalculator() {
         <div className="min-w-0 space-y-5">
           <section className={panelClass} aria-labelledby="wire-results-heading"><div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3D7C8] pb-4"><div><span className="text-xs font-bold uppercase tracking-wider text-[#2F7A49]">Live estimate</span><h3 id="wire-results-heading" className="mt-1 text-xl font-extrabold text-[#1A1614]">Your cable summary</h3></div><span className="rounded-full bg-[#EFF7F1] px-3 py-1 text-[10px] font-bold text-[#24633B]">THEORETICAL · REFERENCE DATA</span></div>
             <div className="mt-5 grid gap-3 sm:grid-cols-2"><Metric label="Conductor area" value={fmt(result.totalMetalAreaMm2, 5) === "Not available" ? "Not available" : `${fmt(result.totalMetalAreaMm2, 5)} mm²`} note="Metallic area summed across physical cores."/><Metric label="Conductor weight" value={result.conductorWeightKg === null ? "Not available" : `${fmt(result.conductorWeightKg)} kg`} note={result.conductorWeightKg === null || inputs.tolerancePercent === "" ? "Theoretical metal weight; strand lay factor applied when entered." : `Estimated manufacturing range: ${fmt(result.conductorWeightMinKg)}–${fmt(result.conductorWeightMaxKg)} kg.`}/><Metric label="Electrical performance" value={result.resistanceAtTemperatureOhmKm[0] === null ? "Not available" : `${fmt(result.resistanceAtTemperatureOhmKm[0], 5)} Ω/km`} note={`At ${inputs.operatingTemperatureC || "20"} °C · current capacity ${result.currentCapacityA === null ? "unavailable" : `${result.currentCapacityA} A`}.`}/></div>
+            <div className="mt-4"><PricingSummary quantity={result.lengthM ?? 0} unitLabel="m" unitRate={pricePerMeter} gstRate={gstRate}/></div>
             {result.error && <p role="alert" className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-800">{result.error}</p>}
-<div className="mt-5 overflow-x-auto rounded-2xl border border-[#E3D7C8]"><table className="w-full min-w-[34rem] text-left text-xs"><caption className="px-4 py-3 text-left font-bold text-[#1A1614]">Per-conductor specification breakdown</caption><thead className="bg-[#FAF7F2] text-[#785135]"><tr><th className="p-3">Core</th><th className="p-3">Diameter</th><th className="p-3">Area</th><th className="p-3">Resistance at 20°C</th></tr></thead><tbody>{coreRows.map(index => <tr key={index} className="border-t border-[#E3D7C8]"><th className="p-3 font-semibold">{index + 1}</th><td className="p-3">{inputs.construction === "solid" ? `${inputs.diametersMm[0] || "—"} mm` : `${inputs.strandCounts[0] || "—"} × ${inputs.strandDiametersMm[0] || "—"} mm strands`}</td><td className="p-3">{result.coreAreasMm2[index] === null ? "—" : `${fmt(result.coreAreasMm2[index], 5)} mm²`}</td><td className="p-3">{result.coreResistanceOhmKm20C[index] === null ? "—" : `${fmt(result.coreResistanceOhmKm20C[index], 5)} Ω/km`}</td></tr>)}</tbody></table></div>
+<div className="mt-5 overflow-x-auto rounded-2xl border border-[#E3D7C8]"><table className="w-full min-w-[34rem] text-left text-xs"><caption className="px-4 py-3 text-left font-bold text-[#1A1614]">Per-conductor specification breakdown</caption><thead className="bg-[#FAF7F2] text-[#785135]"><tr><th className="p-3">Core</th><th className="p-3">Selected size</th><th className="p-3">Calculated area</th><th className="p-3">Resistance at 20°C</th></tr></thead><tbody>{coreRows.map(index => <tr key={index} className="border-t border-[#E3D7C8]"><th className="p-3 font-semibold">{index + 1}</th><td className="p-3">{inputs.construction === "solid" ? `${inputs.areaOverridesMm2[0] || "—"} sq mm` : `${inputs.strandCounts[0] || "—"} × ${inputs.strandDiametersMm[0] || "—"} mm strands`}</td><td className="p-3">{result.coreAreasMm2[index] === null ? "—" : `${fmt(result.coreAreasMm2[index], 5)} mm²`}</td><td className="p-3">{result.coreResistanceOhmKm20C[index] === null ? "—" : `${fmt(result.coreResistanceOhmKm20C[index], 5)} Ω/km`}</td></tr>)}</tbody></table></div>
           </section>
 
           {mode === "technical" && <section className={panelClass}><h3 className="text-lg font-bold text-[#1A1614]">Factory catalogue and standards references</h3><p className="mt-2 text-xs leading-5 text-[#6E635D]">These references identify data that should be configured after factory and engineering verification. They are not certification claims.</p><ul className="mt-3 space-y-2 text-xs leading-5 text-[#573A29]">{smartWireDefaults.referenceStandards.map(item => <li key={item} className="rounded-lg bg-[#FAF7F2] p-3">{item}</li>)}</ul><p className="mt-3 text-xs text-[#6E635D]">Configured nominal areas: {smartWireFactoryConfig.supportedNominalAreasMm2.length ? smartWireFactoryConfig.supportedNominalAreasMm2.join(", ") + " mm²" : "No factory-approved nominal area data configured."}</p></section>}
@@ -248,7 +262,7 @@ export function WireTechnicalCalculator() {
       </div>
 
       <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D5E4D8] bg-white p-4"><p className="text-sm text-[#573A29]">Need help with a non-standard conductor or cable build?</p><Link href="/contact?product=Wire%20%26%20Cable" className="inline-flex items-center gap-2 rounded-xl border border-[#2F7A49] px-4 py-2.5 text-sm font-bold text-[#24633B] hover:bg-[#EFF7F1]">Contact technical support</Link></div>
-      <p className="mt-4 text-xs leading-5 text-[#6E635D]">Copper and aluminium density/resistivity values are theoretical references. No current rating, product certification, insulation construction or transport category is claimed without verified product and installation data.</p>
+      <p className="mt-4 text-xs leading-5 text-[#6E635D]">Material density and resistivity values are theoretical references. No current rating, product certification, insulation construction or transport category is claimed without verified product and installation data.</p>
     </div>
   </section>;
 }

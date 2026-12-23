@@ -40,15 +40,25 @@ export function PscPoleProductPage() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3 pb-4 sm:grid-cols-4 sm:gap-4">
-            {[["Overall length", "8,000", "mm"], ["Working load", "200", "kg"], ["Ultimate load", "500", "kg"], ["Theoretical weight", "380", "kg"]].map(([label, value, unit]) => (
+            {[["Overall length", "8m", ""], ["Working load", "200", "kg"], ["Ultimate load", "500", "kg"], ["Theoretical weight", "380", "kg"]].map(([label, value, unit]) => (
               <article key={label} className="rounded-2xl border border-white/45 bg-white/95 p-4 text-[#1A1614] shadow-lg backdrop-blur sm:p-5">
                 <p className="text-xs font-semibold text-[#6E635D]">{label}</p>
-                <p className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{value}<span className="ml-1 text-sm font-bold text-[#6E635D]">{unit}</span></p>
+                <p className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{value}{unit && <span className="ml-1 text-sm font-bold text-[#6E635D]">{unit}</span>}</p>
               </article>
             ))}
           </div>
           <p className="pb-2 text-right text-[11px] text-white/75">PSC pole stock photograph · Product-specific specifications are transcribed from the engineering drawing.</p>
         </div>
+      </section>
+      <section aria-labelledby="product-image-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Product image</p>
+          <h2 id="product-image-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">8 m / 200 kg W/L PSC Pole</h2>
+          <p className="mt-3 text-sm leading-6 text-[#6E635D]">Product photograph for visual reference; technical dimensions are shown in the engineering drawing below.</p>
+        </div>
+        <figure className="relative mx-auto mt-7 aspect-[4/3] max-w-4xl overflow-hidden rounded-3xl border border-[#E3D7C8] bg-white shadow-sm">
+          <Image src={productPhoto} alt="8 m / 200 kg working-load PSC pole product photograph" fill sizes="(max-width: 896px) 100vw, 896px" className="object-contain p-3 sm:p-6" />
+        </figure>
       </section>
       <section id="engineering-drawing" aria-labelledby="drawing-heading" className="mx-auto max-w-7xl scroll-mt-8 px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
@@ -80,7 +90,7 @@ export function PscPoleProductPage() {
       <section aria-labelledby="dimensions-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
         <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Section geometry</p><h2 id="dimensions-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Pole Dimensions &amp; Structural Geometry</h2><p className="mt-3 text-sm leading-6 text-[#6E635D]">Cross-section dimensions and setting depth are read from the original drawing. No intermediate dimensions are inferred.</p></div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[["Top section", "145 × 90 mm", "Plan at Top"], ["Bottom section", "290 × 90 mm", "Plan at Bottom"], ["Planting depth", "1,500 mm", "Elevation"], ["Load point from top", "600 mm", "Elevation"]].map(([label, value, view]) => <article key={label} className={featureCard}><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF4F0] text-[#D96B4F]"><Ruler className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold text-[#6E635D]">{label}</p><p className="mt-1 text-xl font-black text-[#1A1614]">{value}</p><p className="mt-2 text-xs text-[#6E635D]">See {view} on the source sheet.</p></article>)}
+          {[["Top section", "145 × 90 mm", "Plan at Top"], ["Bottom section", "290 × 90 mm", "Plan at Meed"], ["Planting depth", "1,500 mm", "Details"], ["Load point from top", "600 mm", "Details"]].map(([label, value, view]) => <article key={label} className={featureCard}><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF4F0] text-[#D96B4F]"><Ruler className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold text-[#6E635D]">{label}</p><p className="mt-1 text-xl font-black text-[#1A1614]">{value}</p><p className="mt-2 text-xs text-[#6E635D]">See {view} on the source sheet.</p></article>)}
         </div>
         <div className="mt-5 rounded-2xl border border-[#E3D7C8] bg-[#FAF7F2] p-5 text-sm leading-6 text-[#4A2D1A]"><strong>Derived projection:</strong> approximately 6,500 mm above ground (8,000 mm overall length minus 1,500 mm planting depth). This is a simple subtraction, not a separate drawing dimension.</div>
       </section>
@@ -89,7 +99,7 @@ export function PscPoleProductPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Internal structure</p><h2 id="reinforcement-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Internal Reinforcement Structure</h2><p className="mt-3 text-sm leading-6 text-[#6E635D]">The drawing distinguishes tensioned and untensioned wires. It does not depict all 14 wires as tensioned.</p></div>
           <div className="mt-7 grid gap-4 md:grid-cols-3">
-            <article className={featureCard}><p className="text-xs font-bold uppercase tracking-wide text-[#D96B4F]">Tensioned reinforcement</p><p className="mt-3 text-3xl font-black">12 × 4 mm</p><p className="mt-2 text-sm leading-6 text-[#6E635D]">Prestress applied to each wire: 1,760 kg. The drawing marks these as filled circles / O.</p></article>
+            <article className={featureCard}><p className="text-xs font-bold uppercase tracking-wide text-[#D96B4F]">Tensioned reinforcement</p><p className="mt-3 text-3xl font-black">12 × 4 mm / HT Wire</p><p className="mt-2 text-sm leading-6 text-[#6E635D]">Prestress applied to each wire: 1,760 kg. The drawing marks these as filled circles / O.</p></article>
             <article className={featureCard}><p className="text-xs font-bold uppercase tracking-wide text-[#785135]">Untensioned reinforcement</p><p className="mt-3 text-3xl font-black">2 × 4 mm</p><p className="mt-2 text-sm leading-6 text-[#6E635D]">The drawing marks these separately with X symbols.</p></article>
             <article className={featureCard}><p className="text-xs font-bold uppercase tracking-wide text-[#785135]">Earth wire</p><p className="mt-3 text-3xl font-black">8 SWG · 1 no.</p><p className="mt-2 text-sm leading-6 text-[#6E635D]">The plus sign indicates a possible earth wire position on the source drawing.</p></article>
           </div>

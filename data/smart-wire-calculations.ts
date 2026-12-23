@@ -129,7 +129,7 @@ export function calculateSmartWire(inputs: SmartWireInputs): SmartWireResults {
     }
 
     if (area === null || area <= 0) {
-      if (inputs.construction === "solid" && inputs.diametersMm[sourceIndex]?.trim() === "" && inputs.areaOverridesMm2[sourceIndex]?.trim() === "") errors.push(`Core ${index + 1}: enter a bare conductor diameter or calibrated area.`);
+      if (inputs.construction === "solid" && inputs.diametersMm[sourceIndex]?.trim() === "" && inputs.areaOverridesMm2[sourceIndex]?.trim() === "") errors.push(`Core ${index + 1}: enter a conductor area or validated conductor geometry.`);
       totalMetalAreaMm2 = null;
       conductorWeightKg = null;
       coreAreasMm2.push(null);

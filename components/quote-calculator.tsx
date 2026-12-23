@@ -3,6 +3,12 @@
 import { useState } from "react";
 import { Calculator } from "lucide-react";
 import { WhatsAppShareButton } from "@/components/whatsapp-share-button";
+import {
+  calculatePricing,
+  formatRupees,
+  PricingControls,
+  PricingSummary,
+} from "@/components/calculator-pricing";
 
 type QuoteCalculatorProps = {
   mode?: "pscc" | "rail";
@@ -15,12 +21,14 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
   const [workingLoad, setWorkingLoad] = useState("200");
   const [voltage, setVoltage] = useState("11kv");
   const [quantity, setQuantity] = useState("500");
-  const [stateDest, setStateDest] = useState("Telangana");
+  const [unitRate, setUnitRate] = useState("");
+  const [gstRate, setGstRate] = useState("");
 
   // Calculations
   const qtyNum = parseInt(quantity, 10) || 100;
   const heightNum = isRailPole ? 0 : parseFloat(poleHeight);
   const workingLoadNum = isRailPole ? 0 : parseInt(workingLoad, 10);
+  const pscRatePerPole = 150 + Math.max(0, heightNum - 8) * 50;
 
   const matchesDrawing = !isRailPole && heightNum === 8 && workingLoadNum === 200;
   const weightPerPole = matchesDrawing ? 380 : null;
@@ -31,12 +39,17 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
   const reinforcement = matchesDrawing ? "12 tensioned + 2 untensioned wires, each 4 mm" : null;
   const ultimateLoad = matchesDrawing ? 500 : null;
   const factorOfSafety = matchesDrawing ? 2.5 : null;
+  const appliedUnitRate = isRailPole ? unitRate : String(pscRatePerPole);
+  const appliedGstRate = isRailPole ? gstRate : "15";
+  const pricing = calculatePricing(qtyNum, appliedUnitRate, appliedGstRate);
 
   const whatsappMessage = isRailPole
     ? [
         "*Clamshell Infrastructure — Rail Pole Requirement*",
         `Requested quantity: ${qtyNum.toLocaleString("en-IN")} units`,
-        `Delivery state: ${stateDest}`,
+        ...(pricing
+          ? [`Price subtotal: ${formatRupees(pricing.subtotal)}`, `GST (${gstRate}%): ${formatRupees(pricing.gstAmount)}`, `Total including GST: ${formatRupees(pricing.total)}`]
+          : ["Pricing estimate: enter a rate and GST selection to calculate."]),
         "Engineering dimensions, weight, standards and logistics: please confirm with the Clamshell team.",
       ].join("\n")
     : [
@@ -45,7 +58,9 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
         `Pole length: ${poleHeight} m`,
         `Working load: ${workingLoad} kg`,
         `Required quantity: ${qtyNum.toLocaleString("en-IN")} poles`,
-        `Delivery state: ${stateDest}`,
+        ...(pricing
+          ? [`Price per pole: ${formatRupees(pscRatePerPole)}`, `Price subtotal: ${formatRupees(pricing.subtotal)}`, `GST (${appliedGstRate}%): ${formatRupees(pricing.gstAmount)}`, `Total including GST: ${formatRupees(pricing.total)}`]
+          : ["Pricing estimate: enter a rate and GST selection to calculate."]),
         "",
         matchesDrawing ? "*Matched drawing specifications*" : "No matching approved drawing is configured for this selection; structural and logistics values need technical review.",
         ...(matchesDrawing ? [
@@ -226,30 +241,25 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
               </div>
             </div>
 
-            {/* Delivery Destination State */}
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-wider text-[#785135] mb-2">
-                {isRailPole
-                  ? "2. Project Delivery State"
-                  : "5. Project Delivery State"}
-              </label>
-              <select
-                value={stateDest}
-                onChange={(e) => setStateDest(e.target.value)}
-                className="w-full p-3 rounded-xl bg-white border border-[#E3D7C8] text-xs font-semibold text-[#1A1614] focus:outline-none focus:ring-2 focus:ring-[#D96B4F]"
-              >
-                <option value="Telangana">Telangana (Hyd / Warangal / Nizamabad)</option>
-                <option value="Andhra Pradesh">Andhra Pradesh (Vizag / Vijayawada / Tirupati)</option>
-                <option value="Maharashtra">Maharashtra (Nagpur / Pune / Mumbai)</option>
-                <option value="Karnataka">Karnataka (Bengaluru / Hubballi / Mysuru)</option>
-                <option value="Tamil Nadu">Tamil Nadu (Chennai / Coimbatore / Madurai)</option>
-                <option value="Odisha">Odisha (Bhubaneswar / Cuttack / Balasore)</option>
-                <option value="Chhattisgarh">Chhattisgarh (Raipur / Bilaspur)</option>
-                <option value="Madhya Pradesh">Madhya Pradesh (Bhopal / Indore / Jabalpur)</option>
-                <option value="Gujarat">Gujarat (Ahmedabad / Surat / Vadodara)</option>
-                <option value="Other">Other States Across India</option>
-              </select>
-            </div>
+            {isRailPole ? (
+              <PricingControls
+                unitLabel="pole"
+                unitRate={unitRate}
+                onUnitRateChange={setUnitRate}
+                gstRate={gstRate}
+                onGstRateChange={setGstRate}
+              />
+            ) : (
+              <div className="rounded-2xl border border-[#E3D7C8] bg-white p-4">
+                <h4 className="text-sm font-bold text-[#1A1614]">Fixed pole pricing</h4>
+                <p className="mt-2 text-sm leading-5 text-[#6E635D]">
+                  ₹150 for 8 m, plus ₹50 per additional metre. GST is fixed at 15%; price is based on pole length.
+                </p>
+                <p className="mt-2 text-sm font-bold text-[#D96B4F]">
+                  Selected rate: {formatRupees(pscRatePerPole)} per pole
+                </p>
+              </div>
+            )}
           </div>
 
           {/* Results Column */}
@@ -270,21 +280,13 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
                   </span>
                 </div>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 gap-4">
                   <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
                     <div className="text-xs font-medium text-[#6E635D]">
                       Requested Quantity
                     </div>
                     <div className="text-2xl font-black text-[#D96B4F] mt-1">
                       {qtyNum.toLocaleString("en-IN")} units
-                    </div>
-                  </div>
-                  <div className="p-4 rounded-2xl bg-[#FAF7F2] border border-[#E3D7C8]">
-                    <div className="text-xs font-medium text-[#6E635D]">
-                      Delivery State
-                    </div>
-                    <div className="text-2xl font-black text-[#785135] mt-1">
-                      {stateDest}
                     </div>
                   </div>
                 </div>
@@ -383,14 +385,17 @@ export function QuoteCalculator({ mode = "pscc", showHeader = true }: QuoteCalcu
                 <span className="text-[#6E635D]">Planting depth:</span>
                 <span className="font-bold text-[#1A1614]">{plantingDepth ? `${plantingDepth} m` : "Not verified"}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#6E635D]">Project destination:</span>
-                <span className="font-bold text-[#D96B4F]">{stateDest}</span>
-              </div>
               {!matchesDrawing && <p className="rounded-lg bg-white p-3 text-[#6E635D]">No approved drawing data is loaded for this selection. The calculator does not estimate structural specifications or logistics for it.</p>}
             </div>
               </>
             )}
+
+            <PricingSummary
+              quantity={qtyNum}
+              unitLabel="pole"
+              unitRate={appliedUnitRate}
+              gstRate={appliedGstRate}
+            />
 
             <div className="flex justify-end">
               <WhatsAppShareButton message={whatsappMessage} />

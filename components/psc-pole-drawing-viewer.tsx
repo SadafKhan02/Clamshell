@@ -9,11 +9,11 @@ const sourceWidth = 2319;
 const sourceHeight = 3405;
 
 const views = [
-  { id: "elevation", label: "Elevation", region: { x: 35, y: 120, width: 995, height: 3220 } },
+  { id: "elevation", label: "Details", region: { x: 35, y: 120, width: 995, height: 3220 } },
   { id: "side", label: "Side View", region: { x: 575, y: 120, width: 500, height: 3220 } },
   { id: "top", label: "Plan at Top", region: { x: 1110, y: 180, width: 750, height: 500 } },
   { id: "aa", label: "Plan at A-A", region: { x: 1060, y: 720, width: 800, height: 560 } },
-  { id: "bottom", label: "Plan at Bottom", region: { x: 1000, y: 1300, width: 930, height: 580 } },
+  { id: "bottom", label: "Plan at Meed", region: { x: 1000, y: 1300, width: 930, height: 580 } },
   { id: "complete", label: "Complete Drawing", region: { x: 0, y: 0, width: sourceWidth, height: sourceHeight } },
 ] as const;
 
