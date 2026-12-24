@@ -1,12 +1,48 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Download, Ruler, ShieldCheck } from "lucide-react";
-import { PscPoleDrawingViewer } from "@/components/psc-pole-drawing-viewer";
+import { Download, Ruler } from "lucide-react";
+import {
+  PscPoleDrawingViewer,
+  type PscPoleDrawingView,
+  type PscPoleProductImage,
+} from "@/components/psc-pole-drawing-viewer";
+import { PscPoleProductHero } from "@/components/psc-pole-product-hero";
 import { PscPoleQuoteForm } from "@/components/psc-pole-quote-form";
 import { PscPoleSpecificationDownload } from "@/components/psc-pole-specification-download";
+import type { ProductEntry } from "@/data/products";
 
 const drawingSrc = "/CLAMSHELL%208M%20200KGS%20PSC%20POLE%20DRAWING.jpg.jpeg";
-const productPhoto = "/8m-200kg.png";
+const drawingWidth = 2319;
+const drawingHeight = 3405;
+const drawingViews = [
+  { id: "elevation", label: "Details", region: { x: 35, y: 120, width: 995, height: 3220 } },
+  { id: "side", label: "Side View", region: { x: 0, y: 120, width: 1000, height: 1500 }, zoomFactor: 1.55 },
+  { id: "top", label: "Plan at Top", region: { x: 1110, y: 180, width: 750, height: 500 } },
+  { id: "aa", label: "Plan at A-A", region: { x: 1060, y: 720, width: 800, height: 560 } },
+  { id: "bottom", label: "Plan at Bottom", region: { x: 1000, y: 1300, width: 930, height: 580 } },
+  { id: "technical-details", label: "Technical Details", region: { x: 800, y: 1800, width: 1600, height: 1500 }, zoomFactor: 1.25 },
+  {
+    id: "complete",
+    label: "Complete Drawing",
+    region: { x: 0, y: 0, width: drawingWidth, height: drawingHeight },
+  },
+] satisfies readonly [PscPoleDrawingView, ...PscPoleDrawingView[]];
+const productImages: PscPoleProductImage[] = [
+  {
+    src: "/8m-200kg.png",
+    alt: "Finished 8 metre, 200 kilogram working-load PSC poles in product stock.",
+    caption: "8 m / 200 kg PSC pole stock",
+  },
+  {
+    src: "/8m-140kg.png",
+    alt: "Finished 8 metre PSC poles arranged in outdoor product stock.",
+    caption: "8 m PSC pole product stock",
+  },
+  {
+    src: "/9m-300kg.png",
+    alt: "Finished 9 metre PSC poles arranged at the production site.",
+    caption: "9 m / 300 kg PSC pole stock",
+  },
+];
 
 const specifications = [
   { group: "General dimensions", rows: [["Overall length", "8,000 mm"], ["Top section", "145 × 90 mm"], ["Bottom section", "290 × 90 mm"], ["Planting depth", "1,500 mm"], ["Load application point", "600 mm from top"]] },
@@ -17,55 +53,50 @@ const specifications = [
 
 const featureCard = "rounded-2xl border border-[#E3D7C8] bg-white p-5 shadow-sm";
 
-export function PscPoleProductPage() {
+function getPoleSpecification(product: ProductEntry, label: string) {
+  const specification = product.details.specifications.find(
+    item => item.label.toLowerCase() === label.toLowerCase(),
+  );
+  if (!specification) {
+    throw new Error(`Missing ${label} specification for ${product.routeSlug}.`);
+  }
+  return specification.value;
+}
+
+export function PscPoleProductPage({ product }: { product: ProductEntry }) {
+  const length = getPoleSpecification(product, "Length");
+  const workingLoad = getPoleSpecification(product, "Working load");
+  const ultimateLoad = getPoleSpecification(product, "Ultimate load");
+  const theoreticalWeight = getPoleSpecification(product, "Theoretical pole weight");
+
   return (
     <main className="bg-[#FDFBF9] text-[#1A1614]">
-      <section aria-labelledby="psc-overview-heading" className="relative isolate overflow-hidden bg-[#4A2D1A] text-white">
-        <Image src={productPhoto} alt="" fill priority sizes="100vw" className="object-cover object-center" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#4A2D1A]/65 via-[#4A2D1A]/35 to-[#4A2D1A]/10" />
-        <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#4A2D1A]/35 via-transparent to-transparent" />
-        <div className="relative mx-auto flex min-h-[38rem] max-w-7xl flex-col px-4 pb-4 pt-5 sm:min-h-[40rem] sm:px-6 lg:px-8">
-          <nav aria-label="Breadcrumb" className="text-sm text-white/85">
-            <ol className="flex flex-wrap items-center gap-2">
-              <li><Link href="/" className="hover:text-white">Home</Link></li><li aria-hidden="true">/</li>
-              <li><Link href="/product/category/pscc-poles" className="hover:text-white">PSC Poles</Link></li><li aria-hidden="true">/</li>
-              <li aria-current="page" className="font-semibold text-white">8 m / 200 kg W/L</li>
-            </ol>
-          </nav>
-          <div className="flex flex-1 items-center py-6 sm:py-8">
-            <div className="max-w-7xl">
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wide text-white backdrop-blur-sm"><ShieldCheck className="h-4 w-4 text-[#F5D7CD]" /> Drawing referenced product specifications</p>
-              <h1 id="psc-overview-heading" className="mt-5 text-4xl font-extrabold leading-tight tracking-tight text-white sm:text-5xl lg:whitespace-nowrap lg:text-5xl xl:text-6xl">8 m / 200 kg W/L PSC Pole</h1>
-              <p className="mt-5 max-w-none text-lg leading-8 text-white/90 lg:whitespace-nowrap">Prestressed Cement Concrete Pole designed for electrical distribution applications.</p>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-3 pb-4 sm:grid-cols-4 sm:gap-4">
-            {[["Overall length", "8m", ""], ["Working load", "200", "kg"], ["Ultimate load", "500", "kg"], ["Theoretical weight", "380", "kg"]].map(([label, value, unit]) => (
-              <article key={label} className="rounded-2xl border border-white/45 bg-white/95 p-4 text-[#1A1614] shadow-lg backdrop-blur sm:p-5">
-                <p className="text-xs font-semibold text-[#6E635D]">{label}</p>
-                <p className="mt-2 text-2xl font-black tracking-tight sm:text-3xl">{value}{unit && <span className="ml-1 text-sm font-bold text-[#6E635D]">{unit}</span>}</p>
-              </article>
-            ))}
-          </div>
-          <p className="pb-2 text-right text-[11px] text-white/75">PSC pole stock photograph · Product-specific specifications are transcribed from the engineering drawing.</p>
-        </div>
-      </section>
-      <section aria-labelledby="product-image-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Product image</p>
-          <h2 id="product-image-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">8 m / 200 kg W/L PSC Pole</h2>
-          <p className="mt-3 text-sm leading-6 text-[#6E635D]">Product photograph for visual reference; technical dimensions are shown in the engineering drawing below.</p>
-        </div>
-        <figure className="relative mx-auto mt-7 aspect-[4/3] max-w-4xl overflow-hidden rounded-3xl border border-[#E3D7C8] bg-white shadow-sm">
-          <Image src={productPhoto} alt="8 m / 200 kg working-load PSC pole product photograph" fill sizes="(max-width: 896px) 100vw, 896px" className="object-contain p-3 sm:p-6" />
-        </figure>
-      </section>
+      <PscPoleProductHero
+        categoryLabel={product.details.categoryLabel}
+        categoryHref={product.category === "poles" ? "/product/category/pscc-poles" : "/product/category/wires"}
+        breadcrumbLabel={`${length} / ${workingLoad} W/L`}
+        length={length}
+        workingLoad={workingLoad}
+        ultimateLoad={ultimateLoad}
+        theoreticalWeight={theoreticalWeight}
+        image={product.image}
+        imageAlt={product.imageAlt}
+      />
       <section id="engineering-drawing" aria-labelledby="drawing-heading" className="mx-auto max-w-7xl scroll-mt-8 px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
         <div className="mb-7 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Primary technical reference</p><h2 id="drawing-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Interactive Engineering Drawing</h2><p className="mt-3 text-sm leading-6 text-[#6E635D]">Navigate the original sheet by view, zoom and pan to inspect its dimensions and reinforcement notes.</p></div>
           <a href={drawingSrc} download="clamshell-8m-200kg-psc-pole-original-drawing.jpg.jpeg" className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-xl border border-[#D96B4F] px-4 py-2.5 text-sm font-bold text-[#983B23] transition hover:bg-[#FEF4F0]"><Download className="h-4 w-4" />Original drawing</a>
         </div>
-        <PscPoleDrawingViewer />
+        <PscPoleDrawingViewer
+          drawingSrc={drawingSrc}
+          drawingTitle="Original 8 m / 200 kg reinforcement drawing"
+          drawingAlt="Original reinforcement details and technical guarantee particulars for the 8 metre, 200 kilogram working load PSC pole."
+          downloadFilename="clamshell-8m-200kg-psc-pole-original-drawing.jpg.jpeg"
+          sourceWidth={drawingWidth}
+          sourceHeight={drawingHeight}
+          views={drawingViews}
+          productImages={productImages}
+        />
       </section>
 
       <section aria-labelledby="technical-dashboard-heading" className="border-y border-[#E3D7C8] bg-[#F6F3EE] py-14 sm:py-18">
@@ -90,7 +121,7 @@ export function PscPoleProductPage() {
       <section aria-labelledby="dimensions-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
         <div className="max-w-3xl"><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Section geometry</p><h2 id="dimensions-heading" className="mt-2 text-3xl font-extrabold tracking-tight sm:text-4xl">Pole Dimensions &amp; Structural Geometry</h2><p className="mt-3 text-sm leading-6 text-[#6E635D]">Cross-section dimensions and setting depth are read from the original drawing. No intermediate dimensions are inferred.</p></div>
         <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {[["Top section", "145 × 90 mm", "Plan at Top"], ["Bottom section", "290 × 90 mm", "Plan at Meed"], ["Planting depth", "1,500 mm", "Details"], ["Load point from top", "600 mm", "Details"]].map(([label, value, view]) => <article key={label} className={featureCard}><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF4F0] text-[#D96B4F]"><Ruler className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold text-[#6E635D]">{label}</p><p className="mt-1 text-xl font-black text-[#1A1614]">{value}</p><p className="mt-2 text-xs text-[#6E635D]">See {view} on the source sheet.</p></article>)}
+          {[["Top section", "145 × 90 mm", "Plan at Top"], ["Bottom section", "290 × 90 mm", "Plan at Bottom"], ["Planting depth", "1,500 mm", "Details"], ["Load point from top", "600 mm", "Details"]].map(([label, value, view]) => <article key={label} className={featureCard}><div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FEF4F0] text-[#D96B4F]"><Ruler className="h-5 w-5" /></div><p className="mt-4 text-xs font-semibold text-[#6E635D]">{label}</p><p className="mt-1 text-xl font-black text-[#1A1614]">{value}</p><p className="mt-2 text-xs text-[#6E635D]">See {view} on the source sheet.</p></article>)}
         </div>
         <div className="mt-5 rounded-2xl border border-[#E3D7C8] bg-[#FAF7F2] p-5 text-sm leading-6 text-[#4A2D1A]"><strong>Derived projection:</strong> approximately 6,500 mm above ground (8,000 mm overall length minus 1,500 mm planting depth). This is a simple subtraction, not a separate drawing dimension.</div>
       </section>
@@ -125,13 +156,6 @@ export function PscPoleProductPage() {
             {[["/hero1.jpeg", "PSC pole production line"], ["/hero4.jpeg", "Production site and material handling area"], ["/hero5.jpeg", "Finished PSC pole stock"]].map(([src, alt]) => <figure key={src} className="overflow-hidden rounded-2xl border border-[#E3D7C8] bg-white"><div className="relative aspect-[4/3]"><Image src={src} alt={alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover" /></div><figcaption className="px-4 py-3 text-xs font-semibold text-[#4A2D1A]">{alt}</figcaption></figure>)}
           </div>
           <p className="mt-5 text-xs leading-5 text-[#6E635D]">These general production photographs do not document the manufacture or inspection of an individual 8 m / 200 kg pole.</p>
-        </div>
-      </section>
-
-      <section aria-labelledby="downloads-heading" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-18 lg:px-8">
-        <div className="flex flex-col justify-between gap-5 rounded-3xl border border-[#E3D7C8] bg-white p-6 shadow-sm sm:flex-row sm:items-center sm:p-8">
-          <div><p className="text-xs font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Product files</p><h2 id="downloads-heading" className="mt-2 text-2xl font-extrabold sm:text-3xl">Technical Downloads</h2><p className="mt-2 text-sm text-[#6E635D]">Original drawing and a specification summary based on that drawing.</p></div>
-          <div className="flex flex-wrap gap-3"><a href={drawingSrc} download="clamshell-8m-200kg-psc-pole-original-drawing.jpg.jpeg" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-[#E3D7C8] px-4 py-3 text-sm font-bold text-[#4A2D1A] hover:bg-[#FAF7F2]"><Download className="h-4 w-4" />Original drawing</a><PscPoleSpecificationDownload /></div>
         </div>
       </section>
 
