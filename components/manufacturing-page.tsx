@@ -291,6 +291,7 @@ function ManufacturingProductSection({
                 alt={product.imageAlt}
                 fill
                 sizes="(max-width: 1024px) 100vw, 45vw"
+                unoptimized={product.id === "psc-poles" || product.id === "dpc-wire"}
                 className="object-cover object-center"
               />
             </div>
@@ -651,6 +652,7 @@ export function ManufacturingPage() {
                   alt={product.imageAlt}
                   fill
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                  unoptimized={product.id === "psc-poles" || product.id === "dpc-wire"}
                   className="object-cover transition duration-500 group-hover:scale-[1.04]"
                 />
                 <span className="absolute left-3 top-3 rounded-full border border-white/30 bg-[#1A1614]/65 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-white backdrop-blur">
