@@ -155,27 +155,20 @@ const productionTimeline = [
 
 function useStageProgress() {
   const stageRefs = useRef<(HTMLElement | null)[]>([]);
-  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [visibleStages, setVisibleStages] = useState<Set<number>>(new Set());
   const [activeStage, setActiveStage] = useState(0);
-  const [observerReady, setObserverReady] = useState(false);
 
   useEffect(() => {
     const targets = stageRefs.current.filter(
       (stage): stage is HTMLElement => stage !== null,
     );
-    if (!targets.length || !("IntersectionObserver" in window)) {
-      setVisibleStages(new Set(stages.map((_, index) => index)));
-      return;
-    }
+    if (!targets.length || !("IntersectionObserver" in window)) return;
 
     const observer = new IntersectionObserver(
       entries => {
         for (const entry of entries) {
           const index = Number(entry.target.getAttribute("data-stage-index"));
-          if (entry.isIntersecting) {
-            setVisibleStages(current => new Set(current).add(index));
-            if (entry.intersectionRatio >= 0.32) setActiveStage(index);
+          if (entry.isIntersecting && entry.intersectionRatio >= 0.32) {
+            setActiveStage(current => current === index ? current : index);
           }
         }
       },
@@ -183,61 +176,17 @@ function useStageProgress() {
     );
 
     targets.forEach(stage => observer.observe(stage));
-    setObserverReady(true);
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    let frame = 0;
-    const updateParallax = () => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const viewportCenter = window.innerHeight / 2;
-        imageRefs.current.forEach(image => {
-          const article = image?.parentElement?.parentElement;
-          if (!image || !article) return;
-          const bounds = article.getBoundingClientRect();
-          if (bounds.bottom < 0 || bounds.top > window.innerHeight) return;
-          const stageCenter = bounds.top + bounds.height / 2;
-          const offset = Math.max(
-            -14,
-            Math.min(14, (viewportCenter - stageCenter) * 0.035),
-          );
-          image.style.transform = `translate3d(0, ${offset}px, 0)`;
-        });
-      });
-    };
-
-    updateParallax();
-    window.addEventListener("scroll", updateParallax, { passive: true });
-    window.addEventListener("resize", updateParallax);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener("scroll", updateParallax);
-      window.removeEventListener("resize", updateParallax);
-    };
-  }, []);
-
-  return {
-    stageRefs,
-    imageRefs,
-    visibleStages,
-    activeStage,
-    setActiveStage,
-    observerReady,
-  };
+  return { stageRefs, activeStage, setActiveStage };
 }
 
 export function PscPoleManufacturingSection() {
   const {
     stageRefs,
-    imageRefs,
-    visibleStages,
     activeStage,
     setActiveStage,
-    observerReady,
   } = useStageProgress();
   const progress = activeStage / (stages.length - 1);
 
@@ -255,7 +204,7 @@ export function PscPoleManufacturingSection() {
     <section
       id="psc-manufacturing"
       aria-labelledby="psc-manufacturing-stages-heading"
-      className="overflow-hidden bg-[#FDFBF9] text-[#1A1614]"
+      className="bg-[#FDFBF9] text-[#1A1614]"
     >
       <div
         id="psc-manufacturing-stages"
@@ -283,7 +232,6 @@ export function PscPoleManufacturingSection() {
         <div className="space-y-12 sm:space-y-16">
           {stages.map((stage, index) => {
             const reversed = index % 2 === 1;
-            const revealed = visibleStages.has(index);
             return (
               <article
                 key={stage.number}
@@ -293,23 +241,16 @@ export function PscPoleManufacturingSection() {
                 }}
                 data-stage-index={index}
                 aria-labelledby={`psc-stage-title-${stage.number}`}
-                className={`group grid items-center gap-7 rounded-[1.75rem] border border-[#E3D7C8] bg-white p-3 shadow-[0_12px_42px_rgba(74,45,26,0.06)] transition-[transform,box-shadow,border-color] duration-700 ease-out hover:-translate-y-1 hover:border-[#D9B19F] hover:shadow-[0_24px_58px_rgba(74,45,26,0.12)] motion-reduce:scale-100 motion-reduce:transition-none sm:gap-10 sm:p-5 lg:grid-cols-2 lg:gap-14 lg:p-6 ${observerReady && !revealed ? "scale-90" : "scale-100"}`}
+                className={`psc-stage-view group grid items-center gap-7 rounded-[1.75rem] border border-[#E3D7C8] bg-white p-3 shadow-[0_12px_42px_rgba(74,45,26,0.06)] transition-[transform,box-shadow,border-color] duration-700 ease-out hover:-translate-y-1 hover:border-[#D9B19F] hover:shadow-[0_24px_58px_rgba(74,45,26,0.12)] motion-reduce:transition-none sm:gap-10 sm:p-5 lg:grid-cols-2 lg:gap-14 lg:p-6`}
               >
                 <figure className={`relative isolate aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#2C2522] ${reversed ? "lg:order-2" : ""}`}>
-                  <div
-                    ref={element => {
-                      imageRefs.current[index] = element;
-                    }}
-                    className="absolute inset-0 will-change-transform"
-                  >
-                    <Image
-                      src={stage.image}
-                      alt={stage.imageAlt}
-                      fill
-                      sizes="(max-width: 1023px) 100vw, 50vw"
-                      className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.045] motion-reduce:transform-none motion-reduce:transition-none"
-                    />
-                  </div>
+                  <Image
+                    src={stage.image}
+                    alt={stage.imageAlt}
+                    fill
+                    sizes="(max-width: 1023px) 100vw, 50vw"
+                    className="psc-scroll-zoom object-cover motion-reduce:transform-none"
+                  />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#1A1614]/75 via-transparent to-[#1A1614]/5" />
                   <div className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-full border border-white/30 bg-[#1A1614]/65 px-3 py-1.5 text-xs font-bold tracking-[0.12em] text-white backdrop-blur-sm sm:left-6 sm:top-6">
                     STAGE {stage.number}
