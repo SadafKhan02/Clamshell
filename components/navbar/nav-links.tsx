@@ -89,7 +89,22 @@ export function NavLinks({
   const handleLinkClick = (e: React.MouseEvent, href?: string) => {
     if (!href) return;
 
-    if (href.startsWith("#")) {
+    if (href.includes("#")) {
+      const [path, hash] = href.split("#");
+      const targetId = hash;
+
+      if (
+        (!path || path === pathname) &&
+        typeof window !== "undefined"
+      ) {
+        const element = document.getElementById(targetId);
+        if (element) {
+          e.preventDefault();
+          element.scrollIntoView({ behavior: "smooth" });
+          window.history.pushState(null, "", `${path || pathname}#${targetId}`);
+        }
+      }
+    } else if (href.startsWith("#")) {
       const targetId = href.slice(1);
       const element = document.getElementById(targetId);
       if (element) {

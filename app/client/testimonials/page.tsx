@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Star, Quote, ShieldCheck, ArrowRight } from "lucide-react";
+import Image from "next/image";
+import { Star, Quote, ShieldCheck, ArrowRight, Award, Clock3 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Testimonials | Clamshell Infrastructure Private Limited",
@@ -34,113 +35,138 @@ export default function TestimonialsPage() {
   ];
 
   return (
-    <div className="w-full py-16 sm:py-24 bg-[#FFFDFB]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Navigation Breadcrumb */}
-        <div className="mb-6">
-          <Link
-            href="/"
-            className="inline-flex items-center text-xs font-semibold text-[#785135] hover:text-[#D96B4F] transition-colors"
-          >
-            ← Back to Home
-          </Link>
-        </div>
+    <div className="w-full overflow-hidden bg-[#FAF8F5] text-[#192B29]">
+      <style>{`
+        .testimonial-page .testimonial-card { position: relative; overflow: hidden; }
+        .testimonial-page .testimonial-card::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(120deg, transparent 20%, rgba(239,172,141,.09) 50%, transparent 80%);
+          transform: translateX(-100%);
+          transition: transform .8s ease;
+          pointer-events: none;
+        }
+        .testimonial-page .testimonial-card:hover::after { transform: translateX(100%); }
+        @media (prefers-reduced-motion: reduce) {
+          .testimonial-page * { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+      `}</style>
 
-        {/* Header */}
-        <div className="max-w-3xl">
-          <div className="inline-flex items-center gap-2 rounded-full bg-[#FEF4F0] px-3.5 py-1 text-xs font-bold text-[#D96B4F]">
-            <span>OUR ESTEEMED CLIENTS &amp; PARTNERS</span>
-          </div>
-          <h1 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#1A1614] leading-tight">
-            Client Testimonials
-          </h1>
-          <p className="mt-4 text-base sm:text-lg text-[#573A29] leading-relaxed">
-            Verified feedback and performance reviews from engineering authorities, procurement directors,
-            and state power distribution utilities across India.
-          </p>
-        </div>
-
-        {/* Testimonials Grid */}
-        <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
-          {testimonials.map((t, idx) => (
-            <div
-              key={idx}
-              className="p-8 rounded-3xl bg-[#FAF7F2] border border-[#E3D7C8] shadow-xs flex flex-col justify-between space-y-6 hover:border-[#D96B4F] hover:shadow-md transition-all duration-200"
+      <section className="relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[580px]">
+        <Image
+          src="/images/about/hero-industrial.webp"
+          alt="Industrial manufacturing facility"
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,25,30,.90)_0%,rgba(11,25,30,.60)_58%,rgba(11,25,30,.28)_100%)]" />
+        <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-4 sm:px-8 lg:px-[64px]">
+          <div className="max-w-[760px] text-white">
+            <Link
+              href="/"
+              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#EFAC8D] transition-colors hover:text-white"
             >
-              <div className="space-y-4">
-                <div className="flex items-center gap-1 text-[#D96B4F]">
+              HOME <span className="mx-2 text-white/50">/</span> CLIENTS
+            </Link>
+            <div className="mt-3 h-px w-16 bg-[#EFAC8D] shadow-[0_0_12px_rgba(239,172,141,.55)]" />
+            <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">
+              OUR ESTEEMED CLIENTS &amp; PARTNERS
+            </p>
+            <h1 className="mt-3 text-[38px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[48px] lg:text-[58px]">
+              Client Testimonials
+            </h1>
+            <p className="mt-4 max-w-[680px] text-sm leading-7 text-white/82 sm:text-base">
+              Verified feedback and performance reviews from engineering authorities, procurement directors,
+              and state power distribution utilities across India.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="testimonial-page mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-[64px] lg:py-14">
+        <article className="testimonial-card relative flex flex-col justify-between rounded-[13px] border border-[#C86B47]/45 bg-[#192D32] p-6 text-white shadow-[0_16px_38px_rgba(11,25,30,.14)] sm:p-8">
+          <Quote className="h-12 w-12 text-[#EFAC8D]" strokeWidth={1.35} aria-hidden="true" />
+          <div className="mt-4 flex items-center gap-1 text-[#EFAC8D]" aria-label={`${testimonials[0].rating} out of 5 stars`}>
+            {[...Array(testimonials[0].rating)].map((_, i) => (
+              <Star key={i} className="h-4 w-4 fill-[#EFAC8D]" aria-hidden="true" />
+            ))}
+          </div>
+          <p className="mt-5 max-w-[1120px] text-lg leading-[1.75] italic text-white/92 sm:text-xl">
+            &quot;{testimonials[0].quote}&quot;
+          </p>
+          <div className="mt-6 border-t border-white/12 pt-5">
+            <div className="text-sm font-bold text-white">{testimonials[0].author}</div>
+            <div className="mt-1 text-xs font-semibold text-[#EFAC8D]">{testimonials[0].org}</div>
+          </div>
+        </article>
+
+        <div className="mt-5 grid gap-5 md:grid-cols-2">
+          {testimonials.slice(1).map((t) => (
+            <article
+              key={t.author}
+              className="testimonial-card flex min-h-[330px] flex-col justify-between rounded-[12px] border border-[#C86B47]/28 bg-white p-6 shadow-[0_10px_28px_rgba(16,31,36,.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C86B47]/70 sm:p-7"
+            >
+              <div>
+                <div className="flex items-center gap-1 text-[#C86B47]" aria-label={`${t.rating} out of 5 stars`}>
                   {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[#D96B4F]" />
+                    <Star key={i} className="h-4 w-4 fill-[#C86B47]" aria-hidden="true" />
                   ))}
                 </div>
-                <Quote className="h-8 w-8 text-[#E3D7C8]" />
-                <p className="text-xs sm:text-sm text-[#4A2D1A] italic leading-relaxed">
+                <Quote className="mt-5 h-8 w-8 text-[#C86B47]/55" strokeWidth={1.5} aria-hidden="true" />
+                <p className="mt-4 text-sm leading-7 text-[#53625D] sm:text-[15px]">
                   &quot;{t.quote}&quot;
                 </p>
               </div>
+              <div className="mt-6 border-t border-[#E7E8E3] pt-4">
+                <div className="text-sm font-bold text-[#192B29]">{t.author}</div>
+                <div className="mt-1 text-xs font-semibold text-[#C86B47]">{t.org}</div>
+              </div>
+            </article>
+          ))}
+        </div>
 
-              <div className="pt-4 border-t border-[#E3D7C8]">
-                <div className="font-bold text-sm text-[#1A1614]">
-                  {t.author}
-                </div>
-                <div className="text-xs font-semibold text-[#785135] mt-0.5">
-                  {t.org}
-                </div>
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-[12px] border border-[#C86B47]/20 bg-[#192D32] text-white sm:grid-cols-3">
+          {[
+            { icon: ShieldCheck, number: "99.8%", title: "Zero-Breakage Delivery Rate", supporting: "Crane-assisted safe unloading" },
+            { icon: Award, number: "100%", title: "IS:1678 / IS:2905 Tested", supporting: "NABL lab calibration standard" },
+            { icon: Clock3, number: "24/7", title: "Disaster Restoration Desk", supporting: "Rapid emergency dispatch capability" },
+          ].map(({ icon: Icon, number, title, supporting }, index) => (
+            <div
+              key={number}
+              className={`flex min-h-[118px] items-center gap-4 px-5 py-5 ${
+                index > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0" : ""
+              }`}
+            >
+              <Icon className="h-9 w-9 shrink-0 text-[#EFAC8D]" strokeWidth={1.5} aria-hidden="true" />
+              <div>
+                <div className="text-[28px] font-extrabold text-[#EFAC8D]">{number}</div>
+                <div className="mt-1 text-xs font-bold text-white">{title}</div>
+                <div className="mt-1 text-[11px] text-[#C3D0D1]">{supporting}</div>
               </div>
             </div>
           ))}
         </div>
 
-        {/* Reliability & Quality Metrics */}
-        <div className="mt-16 p-8 rounded-3xl bg-white border border-[#E3D7C8] shadow-sm">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
-            <div>
-              <div className="text-3xl font-extrabold text-[#D96B4F]">99.8%</div>
-              <div className="text-xs sm:text-sm font-semibold text-[#1A1614] mt-1">
-                Zero-Breakage Delivery Rate
-              </div>
-              <div className="text-xs text-[#785135] mt-0.5">
-                Crane-assisted safe unloading
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl font-extrabold text-[#D96B4F]">100%</div>
-              <div className="text-xs sm:text-sm font-semibold text-[#1A1614] mt-1">
-                IS:1678 / IS:2905 Tested
-              </div>
-              <div className="text-xs text-[#785135] mt-0.5">
-                NABL lab calibration standard
-              </div>
-            </div>
-            <div>
-              <div className="text-3xl font-extrabold text-[#D96B4F]">24/7</div>
-              <div className="text-xs sm:text-sm font-semibold text-[#1A1614] mt-1">
-                Disaster Restoration Desk
-              </div>
-              <div className="text-xs text-[#785135] mt-0.5">
-                Rapid emergency dispatch capability
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CTA Banner */}
-        <div className="mt-12 p-8 rounded-3xl bg-[#331E11] text-white flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-l-4 border-[#C86B47] bg-[#101F24] p-6 text-white sm:p-7 lg:flex-row lg:items-center">
           <div>
-            <h3 className="text-xl sm:text-2xl font-bold">Request References &amp; Test Certificates</h3>
-            <p className="text-xs sm:text-sm text-[#EDE3D7] mt-1">
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#EFAC8D]">DOCUMENTATION DESK</p>
+            <h2 className="mt-2 text-xl font-bold sm:text-2xl">Request References &amp; Test Certificates</h2>
+            <p className="mt-2 text-xs leading-6 text-[#C3D0D1] sm:text-sm">
               Our engineering team can supply utility test certifications and third-party NABL reports.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#D96B4F] px-6 py-3 text-sm font-bold text-white hover:bg-[#C4573B] transition-colors shrink-0"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#EFAC8D,#C86B47)] px-6 py-3.5 text-sm font-bold text-[#101F24] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Contact Us</span>
-            <ArrowRight className="h-4 w-4" />
+            <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

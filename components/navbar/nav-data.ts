@@ -30,9 +30,9 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
   {
     name: "About Us",
     dropdown: [
-      { name: "Overview", href: "/about/overview" },
-      { name: "History", href: "/about/history" },
-      { name: "Mission", href: "/about/mission" },
+      { name: "Overview", href: "/about#overview" },
+      { name: "History", href: "/about#history" },
+      { name: "Mission", href: "/about#mission" },
     ],
   },
   {
