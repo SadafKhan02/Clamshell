@@ -65,6 +65,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
       { name: "Manufacturing", href: "/operations/manufacture" },
       {
         name: "Quality",
+        href: "/operations/quality",
         children: [
           { name: "Quality Overview", href: "/operations/quality#overview" },
           { name: "Pole Testing", href: "/operations/quality#pole-testing" },

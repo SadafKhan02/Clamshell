@@ -144,36 +144,76 @@ export function NavLinks({
     return (
       <li key={path}>
         {hasChildren ? (
-          <button
-            type="button"
-            onClick={() =>
-              setMobileExpanded((previous) => ({
-                ...previous,
-                [path]: !isExpanded,
-              }))
-            }
-            role="menuitem"
-            aria-haspopup="menu"
-            aria-expanded={isExpanded}
-            aria-controls={submenuId}
-            className={`
-              flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]
-              ${
+          item.href ? (
+            <div
+              className={`flex w-full items-center rounded-lg ${
                 itemIsActive
-                  ? "bg-[#FEF4F0] text-[#D96B4F] font-semibold"
-                  : "text-[#573A29] hover:bg-[#FEF4F0] hover:text-[#D96B4F]"
-              }
-            `}
-          >
-            <span>{item.name}</span>
-            <ChevronDown
-              className={`h-4 w-4 transition-transform duration-200 ${
-                isExpanded ? "rotate-180 text-[#D96B4F]" : "text-[#785135]"
+                  ? "bg-[#FEF4F0] text-[#D96B4F]"
+                  : "text-[#573A29]"
               }`}
-              aria-hidden="true"
-            />
-          </button>
+            >
+              <Link
+                href={item.href}
+                role="menuitem"
+                onClick={(event) => handleLinkClick(event, item.href)}
+                className="flex-1 px-3 py-2.5 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]"
+              >
+                {item.name}
+              </Link>
+              <button
+                type="button"
+                onClick={() =>
+                  setMobileExpanded((previous) => ({
+                    ...previous,
+                    [path]: !isExpanded,
+                  }))
+                }
+                aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.name} menu`}
+                aria-haspopup="menu"
+                aria-expanded={isExpanded}
+                aria-controls={submenuId}
+                className="inline-flex h-10 w-10 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]"
+              >
+                <ChevronDown
+                  className={`h-4 w-4 transition-transform duration-200 ${
+                    isExpanded ? "rotate-180 text-[#D96B4F]" : "text-[#785135]"
+                  }`}
+                  aria-hidden="true"
+                />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() =>
+                setMobileExpanded((previous) => ({
+                  ...previous,
+                  [path]: !isExpanded,
+                }))
+              }
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded={isExpanded}
+              aria-controls={submenuId}
+              className={`
+                flex w-full items-center justify-between rounded-lg px-3 py-2.5 text-sm font-medium transition-colors
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]
+                ${
+                  itemIsActive
+                    ? "bg-[#FEF4F0] text-[#D96B4F] font-semibold"
+                    : "text-[#573A29] hover:bg-[#FEF4F0] hover:text-[#D96B4F]"
+                }
+              `}
+            >
+              <span>{item.name}</span>
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-200 ${
+                  isExpanded ? "rotate-180 text-[#D96B4F]" : "text-[#785135]"
+                }`}
+                aria-hidden="true"
+              />
+            </button>
+          )
         ) : item.href ? (
           <Link
             href={item.href}
@@ -244,27 +284,65 @@ export function NavLinks({
         }
       >
         {hasChildren ? (
-          <button
-            type="button"
-            onFocus={() => setActiveNestedDropdown(path)}
-            onClick={() => setActiveNestedDropdown(isOpen ? null : path)}
-            role="menuitem"
-            aria-haspopup="menu"
-            aria-expanded={isOpen}
-            aria-controls={submenuId}
-            className={`
-              flex w-full items-center justify-between gap-5 rounded-xl px-3.5 py-2 text-left text-xs font-medium transition-colors xl:text-sm
-              focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]
-              ${
-                itemIsActive
-                  ? "bg-[#FEF4F0] text-[#D96B4F] font-bold"
-                  : "text-[#4A2D1A] hover:bg-[#FEF4F0] hover:text-[#D96B4F]"
-              }
-            `}
-          >
-            <span>{item.name}</span>
-            <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
-          </button>
+          item.href ? (
+            <div
+              className={`
+                flex w-full items-center rounded-xl
+                ${
+                  itemIsActive
+                    ? "bg-[#FEF4F0] text-[#D96B4F]"
+                    : "text-[#4A2D1A]"
+                }
+              `}
+            >
+              <Link
+                href={item.href}
+                role="menuitem"
+                onClick={(event) => {
+                  setActiveDropdown(null);
+                  setActiveNestedDropdown(null);
+                  handleLinkClick(event, item.href);
+                }}
+                className="min-w-0 flex-1 rounded-l-xl px-3.5 py-2 text-xs font-medium transition-colors hover:text-[#D96B4F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] xl:text-sm"
+              >
+                {item.name}
+              </Link>
+              <button
+                type="button"
+                onFocus={() => setActiveNestedDropdown(path)}
+                onClick={() => setActiveNestedDropdown(isOpen ? null : path)}
+                aria-label={`${isOpen ? "Collapse" : "Expand"} ${item.name} submenu`}
+                aria-haspopup="menu"
+                aria-expanded={isOpen}
+                aria-controls={submenuId}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-r-xl hover:bg-[#FEF4F0] hover:text-[#D96B4F] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]"
+              >
+                <ChevronRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onFocus={() => setActiveNestedDropdown(path)}
+              onClick={() => setActiveNestedDropdown(isOpen ? null : path)}
+              role="menuitem"
+              aria-haspopup="menu"
+              aria-expanded={isOpen}
+              aria-controls={submenuId}
+              className={`
+                flex w-full items-center justify-between gap-5 rounded-xl px-3.5 py-2 text-left text-xs font-medium transition-colors xl:text-sm
+                focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F]
+                ${
+                  itemIsActive
+                    ? "bg-[#FEF4F0] text-[#D96B4F] font-bold"
+                    : "text-[#4A2D1A] hover:bg-[#FEF4F0] hover:text-[#D96B4F]"
+                }
+              `}
+            >
+              <span>{item.name}</span>
+              <ChevronRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </button>
+          )
         ) : item.href ? (
           <Link
             href={item.href}

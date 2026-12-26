@@ -135,7 +135,7 @@ export function QualityPage() {
             <div className="mt-3 h-px w-20 bg-[#EFAC8D] shadow-[0_0_12px_rgba(239,172,141,.7)]" />
             <h1 className="mt-5 text-[38px] font-bold leading-[1.05] tracking-[-0.035em] sm:text-[58px] lg:text-[72px]">
               Beyond Manufacturing.
-              <br /><span className="text-[#EFAC8D]">Engineered for Excellence.</span>
+              <br /><span className="text-white">Engineered for Excellence.</span>
             </h1>
             <p className="mt-5 text-sm leading-7 text-white/82 sm:text-base">Material inspection. Mechanical performance. Electrical quality.</p>
             <button type="button" onClick={() => navigateTo("overview")} className="mt-6 inline-flex items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#EFAC8D,#C86B47)] px-6 py-3.5 text-sm font-bold text-[#10242E]">
