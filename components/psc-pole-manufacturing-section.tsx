@@ -293,7 +293,7 @@ export function PscPoleManufacturingSection() {
                 }}
                 data-stage-index={index}
                 aria-labelledby={`psc-stage-title-${stage.number}`}
-                className={`group grid items-center gap-7 rounded-[1.75rem] border border-[#E3D7C8] bg-white p-3 shadow-[0_12px_42px_rgba(74,45,26,0.06)] transition-[opacity,transform,box-shadow,border-color] duration-700 ease-out hover:-translate-y-1 hover:border-[#D9B19F] hover:shadow-[0_24px_58px_rgba(74,45,26,0.12)] motion-reduce:transform-none motion-reduce:opacity-100 motion-reduce:transition-none sm:gap-10 sm:p-5 lg:grid-cols-2 lg:gap-14 lg:p-6 ${observerReady && !revealed ? `opacity-0 ${reversed ? "translate-x-8" : "-translate-x-8"}` : "translate-x-0 opacity-100"}`}
+                className={`group grid items-center gap-7 rounded-[1.75rem] border border-[#E3D7C8] bg-white p-3 shadow-[0_12px_42px_rgba(74,45,26,0.06)] transition-[transform,box-shadow,border-color] duration-700 ease-out hover:-translate-y-1 hover:border-[#D9B19F] hover:shadow-[0_24px_58px_rgba(74,45,26,0.12)] motion-reduce:scale-100 motion-reduce:transition-none sm:gap-10 sm:p-5 lg:grid-cols-2 lg:gap-14 lg:p-6 ${observerReady && !revealed ? "scale-90" : "scale-100"}`}
               >
                 <figure className={`relative isolate aspect-[4/3] overflow-hidden rounded-[1.25rem] bg-[#2C2522] ${reversed ? "lg:order-2" : ""}`}>
                   <div
