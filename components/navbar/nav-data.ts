@@ -66,10 +66,10 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
       {
         name: "Quality",
         children: [
-          { name: "Quality Overview", href: "/operations/quality" },
-          { name: "Pole Testing", href: "/operations/quality/pole_testing" },
-          { name: "Rail Testing", href: "/operations/quality/rail_testing" },
-          { name: "Wire Testing", href: "/operations/quality/wire_testing" },
+          { name: "Quality Overview", href: "/operations/quality#overview" },
+          { name: "Pole Testing", href: "/operations/quality#pole-testing" },
+          { name: "Rail Testing", href: "/operations/quality#rail-testing" },
+          { name: "Wire Testing", href: "/operations/quality#wire-testing" },
         ],
       },
     ],
