@@ -30,9 +30,9 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
   {
     name: "About Us",
     dropdown: [
-      { name: "Overview", href: "/about/overview" },
-      { name: "History", href: "/about/history" },
-      { name: "Mission", href: "/about/mission" },
+      { name: "Overview", href: "/about#overview" },
+      { name: "History", href: "/about#history" },
+      { name: "Mission", href: "/about#mission" },
     ],
   },
   {
@@ -65,11 +65,12 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
       { name: "Manufacturing", href: "/operations/manufacture" },
       {
         name: "Quality",
+        href: "/operations/quality",
         children: [
-          { name: "Quality Overview", href: "/operations/quality" },
-          { name: "Pole Testing", href: "/operations/quality/pole_testing" },
-          { name: "Rail Testing", href: "/operations/quality/rail_testing" },
-          { name: "Wire Testing", href: "/operations/quality/wire_testing" },
+          { name: "Quality Overview", href: "/operations/quality#overview" },
+          { name: "Pole Testing", href: "/operations/quality#pole-testing" },
+          { name: "Rail Testing", href: "/operations/quality#rail-testing" },
+          { name: "Wire Testing", href: "/operations/quality#wire-testing" },
         ],
       },
     ],
