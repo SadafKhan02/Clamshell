@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ProductCard } from "@/components/product-card";
 import { ProductHero } from "@/components/product-hero";
 import { ConductorSpecificationTable } from "@/components/conductor-specification-table";
+import { PscPoleManufacturingSection } from "@/components/psc-pole-manufacturing-section";
 import {
   getCatalogueCardProducts,
   products,
@@ -104,6 +105,9 @@ export function ProductCategoryPage({
           )}
         </div>
       </section>
+      {cataloguePage.routeSlug === "pscc-poles" && (
+        <PscPoleManufacturingSection />
+      )}
       {conductorRows && cableSpecifications && (
         <section
           aria-labelledby="conductor-cable-specifications-heading"
