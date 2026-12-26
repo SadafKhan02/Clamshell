@@ -3,17 +3,25 @@
 import { useState, type FormEvent } from "react";
 import { ArrowRight, LoaderCircle } from "lucide-react";
 
-const productSpecs = {
-  overallLength: "8,000 mm",
-  workingLoad: "200 kg",
-  ultimateLoad: "500 kg",
-  theoreticalWeight: "380 kg",
-  concreteGrade: "M-42",
-  tensionedWires: "12 × 4 mm",
-  untensionedWires: "2 × 4 mm",
+type PscPoleQuoteFormProps = {
+  quoteId: string;
+  quoteTitle: string;
+  variant: string;
+  productSpecs: Record<string, string>;
+  specificationSummary: [string, string][];
+  introduction: string;
+  note: string;
 };
 
-export function PscPoleQuoteForm() {
+export function PscPoleQuoteForm({
+  quoteId,
+  quoteTitle,
+  variant,
+  productSpecs,
+  specificationSummary,
+  introduction,
+  note,
+}: PscPoleQuoteFormProps) {
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState("");
 
@@ -34,10 +42,10 @@ export function PscPoleQuoteForm() {
           phone: formData.get("phone"),
           email: formData.get("email"),
           product: "PSC Pole",
-          variant: "8 m / 200 kg W/L PSC Pole",
+          variant,
           quantity: formData.get("quantity"),
           location: formData.get("location"),
-          projectName: "8 m / 200 kg W/L PSC Pole quotation",
+          projectName: `${variant} quotation`,
           message: formData.get("requirements"),
           calculatorCategory: "psc-product-detail",
           customerInputs: {
@@ -65,15 +73,16 @@ export function PscPoleQuoteForm() {
   const labelClass = "grid gap-1.5 text-xs font-bold uppercase tracking-wide text-[#785135]";
 
   return (
-    <section id="quote-8m-200kg" className="border-t border-[#E3D7C8] bg-[#4A2D1A] py-14 text-white sm:py-18">
+    <section id={quoteId} className="border-t border-[#E3D7C8] bg-[#4A2D1A] py-14 text-white sm:py-18">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-8">
         <div className="max-w-xl">
           <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#F5D7CD]">Product enquiry</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Request a Quote for 8 m / 200 kg PSC Pole</h2>
-          <p className="mt-4 text-sm leading-6 text-white/75">Share the order quantity and delivery location. The reference specifications below will be included with your enquiry.</p>
+          <h2 className="mt-3 text-3xl font-extrabold tracking-tight sm:text-4xl">Request a Quote for {quoteTitle}</h2>
+          <p className="mt-4 text-sm leading-6 text-white/75">{introduction}</p>
           <dl className="mt-6 grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-white/15 bg-white/5 p-5 text-sm">
-            {[["Length", productSpecs.overallLength], ["Working load", productSpecs.workingLoad], ["Ultimate load", productSpecs.ultimateLoad], ["Theoretical weight", productSpecs.theoreticalWeight], ["Concrete", productSpecs.concreteGrade], ["Reinforcement", "12 tensioned + 2 untensioned wires"]].map(([label, value]) => <div key={label}><dt className="text-xs text-white/60">{label}</dt><dd className="mt-1 font-bold">{value}</dd></div>)}
+            {specificationSummary.map(([label, value]) => <div key={label}><dt className="text-xs text-white/60">{label}</dt><dd className="mt-1 font-bold">{value}</dd></div>)}
           </dl>
+          {note && <p className="mt-4 text-xs leading-5 text-white/65">{note}</p>}
         </div>
 
         <form onSubmit={submit} className="grid content-start gap-4 rounded-3xl border border-white/15 bg-white p-5 text-[#1A1614] shadow-xl sm:grid-cols-2 sm:p-7">

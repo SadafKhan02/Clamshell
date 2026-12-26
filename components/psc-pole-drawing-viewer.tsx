@@ -22,6 +22,8 @@ export type PscPoleProductImage = {
   src: string;
   alt: string;
   caption: string;
+  width?: number;
+  height?: number;
 };
 
 type Point = { x: number; y: number };
@@ -76,13 +78,13 @@ export function PscPoleDrawingViewer({
   views,
   productImages,
 }: {
-  drawingSrc: string;
+  drawingSrc?: string;
   drawingTitle: string;
   drawingAlt: string;
   downloadFilename: string;
-  sourceWidth: number;
-  sourceHeight: number;
-  views: readonly [PscPoleDrawingView, ...PscPoleDrawingView[]];
+  sourceWidth?: number;
+  sourceHeight?: number;
+  views: readonly PscPoleDrawingView[];
   productImages: readonly PscPoleProductImage[];
 }) {
   const completeView = views.find(view => view.id === "complete") ?? views[0];
@@ -91,36 +93,37 @@ export function PscPoleDrawingViewer({
   const pointerPoints = useRef(new Map<number, Point>());
   const dragStart = useRef<{ point: Point; pan: Point } | null>(null);
   const pinchStart = useRef<{ distance: number; zoom: number } | null>(null);
-  const selectedViewRef = useRef<string>(completeView.id);
+  const selectedViewRef = useRef<string>(completeView?.id ?? "");
   const [canvasSize, setCanvasSize] = useState({ width: 0, height: 0 });
-  const [selectedView, setSelectedView] = useState<string>(completeView.id);
+  const [selectedView, setSelectedView] = useState<string>(completeView?.id ?? "");
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState<Point>({ x: 0, y: 0 });
   const [fullscreen, setFullscreen] = useState(false);
   const [fullscreenError, setFullscreenError] = useState("");
   const [isInteracting, setIsInteracting] = useState(false);
-  const [activeContentType, setActiveContentType] = useState<"drawing" | "product">("drawing");
-  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(null);
+  const [activeContentType, setActiveContentType] = useState<"drawing" | "product">(drawingSrc ? "drawing" : "product");
+  const [activePhotoIndex, setActivePhotoIndex] = useState<number | null>(drawingSrc ? null : productImages.length ? 0 : null);
   const [productImageSizes, setProductImageSizes] = useState<Record<string, ImageSize>>({});
   const activePhoto = activePhotoIndex === null ? undefined : productImages[activePhotoIndex];
-  const activeSource = activeContentType === "drawing" ? drawingSrc : activePhoto?.src ?? drawingSrc;
+  const activeSource = activeContentType === "drawing" && drawingSrc ? drawingSrc : activePhoto?.src ?? drawingSrc ?? "";
   const activeAlt = activeContentType === "drawing" ? drawingAlt : activePhoto?.alt ?? drawingAlt;
-  const activeImageSize = activeContentType === "drawing"
-    ? { width: sourceWidth, height: sourceHeight }
-    : productImageSizes[activeSource] ?? { width: sourceWidth, height: sourceHeight };
+  const activeImageSize = activeContentType === "drawing" && drawingSrc
+    ? { width: sourceWidth ?? 1, height: sourceHeight ?? 1 }
+    : productImageSizes[activeSource] ?? { width: activePhoto?.width ?? 1, height: activePhoto?.height ?? 1 };
   const activeTitle = activeContentType === "drawing" ? drawingTitle : activePhoto?.caption ?? "Product image";
-  const activeDownloadName = activeContentType === "drawing"
+  const activeDownloadName = activeContentType === "drawing" && drawingSrc
     ? downloadFilename
     : activePhoto?.src.split("/").pop() ?? "product-image";
   const maxCanvasHeight = "900px";
 
   const fitView = useCallback((view: PscPoleDrawingView, size = canvasSize) => {
+    if (!drawingSrc) return;
     selectedViewRef.current = view.id;
     setSelectedView(view.id);
-    const transform = getViewTransform(view, size, { width: sourceWidth, height: sourceHeight });
+    const transform = getViewTransform(view, size, { width: sourceWidth ?? 1, height: sourceHeight ?? 1 });
     setZoom(transform.zoom);
     setPan(transform.pan);
-  }, [canvasSize, sourceHeight, sourceWidth]);
+  }, [canvasSize, drawingSrc, sourceHeight, sourceWidth]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -129,15 +132,15 @@ export function PscPoleDrawingViewer({
       const size = { width: entry.contentRect.width, height: entry.contentRect.height };
       setCanvasSize(size);
       const view = views.find(item => item.id === selectedViewRef.current);
-      if (activeContentType === "drawing" && view) {
-        const transform = getViewTransform(view, size, { width: sourceWidth, height: sourceHeight });
+      if (activeContentType === "drawing" && drawingSrc && view) {
+        const transform = getViewTransform(view, size, { width: sourceWidth ?? 1, height: sourceHeight ?? 1 });
         setZoom(transform.zoom);
         setPan(transform.pan);
       }
     });
     observer.observe(canvas);
     return () => observer.disconnect();
-  }, [activeContentType, sourceHeight, sourceWidth, views]);
+  }, [activeContentType, drawingSrc, sourceHeight, sourceWidth, views]);
 
   useEffect(() => {
     const sync = () => setFullscreen(document.fullscreenElement === viewerRef.current);
@@ -216,12 +219,13 @@ export function PscPoleDrawingViewer({
   }
 
   function selectDrawingView(view: PscPoleDrawingView) {
+    if (!drawingSrc) return;
     setActiveContentType("drawing");
     fitView(view);
   }
 
   function resetZoom() {
-    if (activeContentType === "drawing") {
+    if (activeContentType === "drawing" && completeView) {
       fitView(completeView);
       return;
     }
@@ -240,7 +244,7 @@ export function PscPoleDrawingViewer({
             <div className="min-w-0">
               <p className="truncate text-sm font-bold text-[#1A1614]">{activeTitle}</p>
               <p className="mt-1 text-xs text-[#6E635D]">
-                {activeContentType === "drawing" ? "Original drawing" : "Product image"}: {activeImageSize.width} × {activeImageSize.height} px
+                {activeContentType === "drawing" && drawingSrc ? "Original drawing" : "Product image"}: {activeImageSize.width} × {activeImageSize.height} px
               </p>
             </div>
             <div className="flex shrink-0 flex-wrap items-center gap-1">
@@ -249,7 +253,7 @@ export function PscPoleDrawingViewer({
               <button type="button" onClick={() => updateZoom(zoom * 1.25)} disabled={zoom >= 24} aria-label="Zoom in" className={controlClass}><Plus className="h-4 w-4" /></button>
               <button type="button" onClick={resetZoom} aria-label="Reset zoom" className={controlClass}><RotateCcw className="h-4 w-4" /></button>
               <button type="button" onClick={toggleFullscreen} aria-label={fullscreen ? "Exit fullscreen" : "View fullscreen"} className="inline-flex h-9 w-9 items-center justify-center rounded-lg bg-[#D96B4F] text-white hover:bg-[#C4573B]"><Expand className="h-4 w-4" /></button>
-              <a href={activeSource} download={activeDownloadName} aria-label={activeContentType === "drawing" ? "Download original drawing" : "Download selected product image"} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E3D7C8] px-2.5 text-xs font-bold text-[#4A2D1A] hover:bg-[#FAF7F2]"><Download className="h-4 w-4" /><span className="hidden sm:inline">Download</span></a>
+              {activeSource && <a href={activeSource} download={activeDownloadName} aria-label={activeContentType === "drawing" && drawingSrc ? "Download original drawing" : "Download selected product image"} className="inline-flex h-9 items-center justify-center gap-2 rounded-lg border border-[#E3D7C8] px-2.5 text-xs font-bold text-[#4A2D1A] hover:bg-[#FAF7F2]"><Download className="h-4 w-4" /><span className="hidden sm:inline">Download</span></a>}
             </div>
           </div>
 
@@ -268,41 +272,53 @@ export function PscPoleDrawingViewer({
                 : `${Math.min(canvasSize.width * activeImageSize.height / activeImageSize.width, 900)}px`,
               maxHeight: fullscreen ? undefined : maxCanvasHeight,
             }}
-            aria-label={`Interactive ${activeContentType === "drawing" ? "engineering drawing" : "product photograph"}. Drag to pan or use two fingers to zoom.`}
+            aria-label={`Interactive ${activeContentType === "drawing" && drawingSrc ? "engineering drawing" : "product photograph"}. Drag to pan or use two fingers to zoom.`}
           >
-            <Image
-              key={activeSource}
-              src={activeSource}
-              alt={activeAlt}
-              fill
-              unoptimized={activeContentType === "drawing"}
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              draggable={false}
-              onLoad={event => {
-                if (activeContentType !== "product") return;
-                const { naturalWidth, naturalHeight } = event.currentTarget;
-                setProductImageSizes(current => {
-                  if (current[activeSource]?.width === naturalWidth && current[activeSource]?.height === naturalHeight) return current;
-                  return { ...current, [activeSource]: { width: naturalWidth, height: naturalHeight } };
-                });
-              }}
-              className="select-none object-contain"
-              style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "center", transition: isInteracting ? "none" : "transform 180ms ease-out" }}
-            />
+            {activeSource ? (
+              <Image
+                key={activeSource}
+                src={activeSource}
+                alt={activeAlt}
+                fill
+                unoptimized={activeContentType === "drawing" && Boolean(drawingSrc)}
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                draggable={false}
+                onLoad={event => {
+                  if (activeContentType !== "product") return;
+                  const { naturalWidth, naturalHeight } = event.currentTarget;
+                  setProductImageSizes(current => {
+                    if (current[activeSource]?.width === naturalWidth && current[activeSource]?.height === naturalHeight) return current;
+                    return { ...current, [activeSource]: { width: naturalWidth, height: naturalHeight } };
+                  });
+                }}
+                className="select-none object-contain"
+                style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})`, transformOrigin: "center", transition: isInteracting ? "none" : "transform 180ms ease-out" }}
+              />
+            ) : (
+              <div className="flex h-full items-center justify-center px-6 text-center text-sm text-[#6E635D]">
+                No product image is available.
+              </div>
+            )}
           </div>
         </section>
 
         <aside className="min-w-0 space-y-5">
           <section aria-labelledby="drawing-views-heading" className="rounded-2xl border border-[#E3D7C8] bg-[#FAF7F2] p-3 sm:p-4">
             <h3 id="drawing-views-heading" className="text-sm font-bold text-[#1A1614]">Drawing Views</h3>
-            <p className="mt-1 text-xs leading-5 text-[#6E635D]">Select a region from the original sheet.</p>
-            <div className="mt-3 grid grid-cols-2 gap-1.5">
-              {views.filter(view => view.id !== completeView.id).map(view => (
-                <button key={view.id} type="button" aria-pressed={activeContentType === "drawing" && selectedView === view.id} onClick={() => selectDrawingView(view)} className={`min-h-9 rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${activeContentType === "drawing" && selectedView === view.id ? "border-[#D96B4F] bg-[#FEF4F0] text-[#983B23]" : "border-[#E3D7C8] bg-white text-[#4A2D1A] hover:border-[#D96B4F]"}`}>
-                  {view.label}
-                </button>
-              ))}
-            </div>
+            {drawingSrc ? (
+              <>
+                <p className="mt-1 text-xs leading-5 text-[#6E635D]">Select a region from the original sheet.</p>
+                <div className="mt-3 grid grid-cols-2 gap-1.5">
+                  {views.filter(view => view.id !== completeView?.id).map(view => (
+                    <button key={view.id} type="button" aria-pressed={activeContentType === "drawing" && selectedView === view.id} onClick={() => selectDrawingView(view)} className={`min-h-9 rounded-lg border px-2.5 py-1.5 text-left text-xs font-semibold transition-colors ${activeContentType === "drawing" && selectedView === view.id ? "border-[#D96B4F] bg-[#FEF4F0] text-[#983B23]" : "border-[#E3D7C8] bg-white text-[#4A2D1A] hover:border-[#D96B4F]"}`}>
+                    {view.label}
+                    </button>
+                  ))}
+                </div>
+              </>
+            ) : (
+              <p className="mt-1 text-xs leading-5 text-[#6E635D]">The original engineering drawing and its views are unavailable.</p>
+            )}
           </section>
 
           <section aria-labelledby="actual-product-images-heading" className="rounded-2xl border border-[#E3D7C8] bg-white p-3 sm:p-4">

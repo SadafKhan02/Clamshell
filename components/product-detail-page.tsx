@@ -25,7 +25,7 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
-  if (product.routeSlug === "8m-200kg-wl-psc-pole") {
+  if (product.details.categoryLabel === "PSC Poles") {
     return <PscPoleProductPage product={product} />;
   }
 
