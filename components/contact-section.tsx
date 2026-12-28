@@ -84,31 +84,31 @@ export function ContactSection({
   };
 
   return (
-    <div id="contact" className="contact-page w-full overflow-hidden scroll-mt-16 bg-[#FAF8F5] text-[#192B29]">
+    <div id="contact" className="contact-page w-full overflow-hidden scroll-mt-16 bg-[#FBF7F2] text-[#1A1614]">
       <style>{`
         .contact-page .contact-input,
         .contact-page .contact-select,
         .contact-page .contact-textarea {
           width: 100%;
           height: 50px;
-          border: 1px solid #DDE1DC;
+          border: 1px solid #E3D7C8;
           border-radius: 8px;
-          background: #FAF8F5;
+          background: #FBF7F2;
           padding: 0 14px;
           font-size: 13px;
-          color: #192B29;
+          color: #1A1614;
           outline: none;
           transition: border-color .22s ease, box-shadow .22s ease, background .22s ease;
         }
         .contact-page .contact-textarea { height: 112px; resize: vertical; padding-top: 12px; }
         .contact-page .contact-input::placeholder,
-        .contact-page .contact-textarea::placeholder { color: #8A918C; }
+        .contact-page .contact-textarea::placeholder { color: #6E635D; }
         .contact-page .contact-input:focus,
         .contact-page .contact-select:focus,
         .contact-page .contact-textarea:focus {
-          border-color: #C86B47;
+          border-color: #D96B4F;
           background: #FFFFFF;
-          box-shadow: 0 0 0 3px rgba(200,107,71,.13), 0 8px 22px rgba(200,107,71,.08);
+          box-shadow: 0 0 0 3px rgba(217,107,79,.13), 0 8px 22px rgba(217,107,79,.08);
         }
         .contact-page .contact-button { position: relative; overflow: hidden; }
         .contact-page .contact-button::after {
@@ -139,11 +139,11 @@ export function ContactSection({
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,25,30,.92)_0%,rgba(11,25,30,.68)_58%,rgba(11,25,30,.24)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,22,20,.92)_0%,rgba(26,22,20,.68)_58%,rgba(26,22,20,.24)_100%)]" />
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-4 sm:px-8 lg:px-[64px]">
           <div className="contact-rise max-w-[760px] text-white">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#EFAC8D]">GET IN TOUCH &amp; TENDER INQUIRIES</p>
-            <div className="mt-3 h-px w-16 bg-[#EFAC8D] shadow-[0_0_12px_rgba(239,172,141,.55)]" />
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">GET IN TOUCH &amp; TENDER INQUIRIES</p>
+            <div className="mt-3 h-px w-16 bg-[#D96B4F] shadow-[0_0_12px_rgba(217,107,79,.55)]" />
             <h1 className="mt-4 text-[36px] font-bold leading-[1.05] tracking-[-0.03em] sm:text-[48px] lg:text-[58px]">
               Connect with Our Technical &amp; Sales Team
             </h1>
@@ -176,18 +176,18 @@ export function ContactSection({
               href: undefined,
             },
           ].map(({ icon: Icon, title, content, href }) => (
-            <article key={title} className="flex min-h-[112px] items-center gap-4 rounded-[12px] border border-[#C86B47]/25 bg-white p-5 shadow-[0_8px_24px_rgba(16,31,36,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C86B47]/65 hover:shadow-[0_14px_32px_rgba(200,107,71,.12)]">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#C86B47]/35 bg-[#FAF8F5] text-[#C86B47]">
+            <article key={title} className="flex min-h-[112px] items-center gap-4 rounded-[12px] border border-[#D96B4F]/25 bg-white p-5 shadow-[0_8px_24px_rgba(26,22,20,.06)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D96B4F]/65 hover:shadow-[0_14px_32px_rgba(217,107,79,.12)]">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#D96B4F]/35 bg-[#FBF7F2] text-[#D96B4F]">
                 <Icon className="h-5 w-5" strokeWidth={1.5} aria-hidden="true" />
               </div>
               <div className="min-w-0">
-                <h2 className="text-sm font-bold text-[#192B29]">{title}</h2>
+                <h2 className="text-sm font-bold text-[#1A1614]">{title}</h2>
                 {href ? (
-                  <a href={href} className="mt-2 block break-words text-xs leading-5 text-[#53625D] transition-colors hover:text-[#C86B47]">
+                  <a href={href} className="mt-2 block break-words text-xs leading-5 text-[#6E635D] transition-colors hover:text-[#D96B4F]">
                     {content}
                   </a>
                 ) : (
-                  <p className="mt-2 text-xs leading-5 text-[#53625D]">{content}</p>
+                  <p className="mt-2 text-xs leading-5 text-[#6E635D]">{content}</p>
                 )}
               </div>
             </article>
@@ -195,7 +195,7 @@ export function ContactSection({
         </div>
 
         <div className="mt-6 grid grid-cols-1 items-start gap-6 lg:grid-cols-[38%_62%]">
-          <aside className="overflow-hidden rounded-[14px] border border-[#C86B47]/35 bg-[#192D32] text-white shadow-[0_16px_38px_rgba(11,25,30,.12)]">
+          <aside className="overflow-hidden rounded-[14px] border border-[#D96B4F]/35 bg-[#2C2522] text-white shadow-[0_16px_38px_rgba(26,22,20,.12)]">
             <div className="relative h-[190px] overflow-hidden">
               <Image
                 src="/images/about/cta-power-infrastructure.webp"
@@ -204,82 +204,82 @@ export function ContactSection({
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 className="object-cover transition-transform duration-700 hover:scale-[1.035]"
               />
-              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(11,25,30,.72)_100%)]" />
+              <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_30%,rgba(26,22,20,.72)_100%)]" />
             </div>
             <div className="p-6">
               <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#EFAC8D]/45 bg-[#101F24] text-[#EFAC8D]">
+                <div className="flex h-10 w-10 items-center justify-center rounded-[8px] border border-[#D96B4F]/45 bg-[#1A1614] text-[#D96B4F]">
                   <Building2 className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <h2 className="text-base font-bold">Corporate Headquarters</h2>
-                  <p className="mt-1 text-[11px] font-semibold text-[#EFAC8D]">Clamshell Infrastructure Private Limited</p>
+                  <p className="mt-1 text-[11px] font-semibold text-[#D96B4F]">Clamshell Infrastructure Private Limited</p>
                 </div>
               </div>
 
-              <div className="mt-5 space-y-4 border-t border-white/10 pt-5 text-xs leading-6 text-[#C3D0D1]">
+              <div className="mt-5 space-y-4 border-t border-white/10 pt-5 text-xs leading-6 text-[#C8B4A2]">
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#EFAC8D]" aria-hidden="true" />
+                  <MapPin className="mt-1 h-4 w-4 shrink-0 text-[#D96B4F]" aria-hidden="true" />
                   <span>Clamshell House, Industrial Corridor, Dwarakapuri Colony, Punjagutta, Hyderabad – 500082, Telangana, INDIA.</span>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Phone className="mt-1 h-4 w-4 shrink-0 text-[#EFAC8D]" aria-hidden="true" />
-                  <a href="tel:+9104044507070" className="font-bold text-white hover:text-[#EFAC8D]">+91 (040) 4450-7070 / +91 94400 55667</a>
+                  <Phone className="mt-1 h-4 w-4 shrink-0 text-[#D96B4F]" aria-hidden="true" />
+                  <a href="tel:+9104044507070" className="font-bold text-white hover:text-[#D96B4F]">+91 (040) 4450-7070 / +91 94400 55667</a>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Mail className="mt-1 h-4 w-4 shrink-0 text-[#EFAC8D]" aria-hidden="true" />
-                  <a href="mailto:enquiry@clamshellinfra.com" className="break-words text-white hover:text-[#EFAC8D]">enquiry@clamshellinfra.com / sales@clamshellinfra.com</a>
+                  <Mail className="mt-1 h-4 w-4 shrink-0 text-[#D96B4F]" aria-hidden="true" />
+                  <a href="mailto:enquiry@clamshellinfra.com" className="break-words text-white hover:text-[#D96B4F]">enquiry@clamshellinfra.com / sales@clamshellinfra.com</a>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Clock className="mt-1 h-4 w-4 shrink-0 text-[#EFAC8D]" aria-hidden="true" />
+                  <Clock className="mt-1 h-4 w-4 shrink-0 text-[#D96B4F]" aria-hidden="true" />
                   <span>Mon – Sat: 8:00 AM – 6:00 PM (IST)</span>
                 </div>
               </div>
 
-              <div className="mt-5 flex items-center gap-3 rounded-[10px] border border-[#EFAC8D]/35 bg-[#101F24] p-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#C86B47] text-white">
+              <div className="mt-5 flex items-center gap-3 rounded-[10px] border border-[#D96B4F]/35 bg-[#1A1614] p-4">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[8px] bg-[#D96B4F] text-white">
                   <Zap className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
                   <p className="text-sm font-black text-white">1800-425-9988 / +91 94400 12345</p>
-                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#EFAC8D]">24/7 Rapid Dispatch Task Force</p>
+                  <p className="mt-1 text-[10px] font-bold uppercase tracking-[0.12em] text-[#D96B4F]">24/7 Rapid Dispatch Task Force</p>
                 </div>
               </div>
             </div>
           </aside>
 
-          <div className="rounded-[14px] border border-[#C86B47]/30 bg-white p-6 shadow-[0_16px_38px_rgba(16,31,36,.08)] sm:p-7">
-            <h2 className="text-[22px] font-bold leading-tight text-[#192B29]">Send an Inquiry / Request a Commercial Quote</h2>
-            <p className="mt-2 text-xs leading-6 text-[#53625D] sm:text-sm">
+          <div className="rounded-[14px] border border-[#D96B4F]/30 bg-white p-6 shadow-[0_16px_38px_rgba(26,22,20,.08)] sm:p-7">
+            <h2 className="text-[22px] font-bold leading-tight text-[#1A1614]">Send an Inquiry / Request a Commercial Quote</h2>
+            <p className="mt-2 text-xs leading-6 text-[#6E635D] sm:text-sm">
               Fill out your requirement specifications below. Our commercial bidding engineers will respond with detailed BOQ and freight schedules.
             </p>
 
             <form onSubmit={handleSubmit} className="mt-5 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Contact Name *</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Contact Name *</label>
                   <input type="text" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="e.g. Ramesh Kumar" className="contact-input" />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Organization / Company *</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Organization / Company *</label>
                   <input type="text" required value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} placeholder="e.g. State Electricity Board / L&T" className="contact-input" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Official Mobile / Phone *</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Official Mobile / Phone *</label>
                   <input type="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 98765 43210" className="contact-input" />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Official Email *</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Official Email *</label>
                   <input type="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="procurement@utility.com" className="contact-input" />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Product Line</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Product Line</label>
                   <select value={formData.product} onChange={(e) => setFormData({ ...formData, product: e.target.value })} className="contact-select contact-input">
                     <option value="PSC Poles">PSC Poles</option>
                     <option value="Rail Poles">Rail Poles</option>
@@ -293,45 +293,45 @@ export function ContactSection({
                   </select>
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Estimated Qty (Units)</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Estimated Qty (Units)</label>
                   <input type="text" value={formData.quantity} onChange={(e) => setFormData({ ...formData, quantity: e.target.value })} placeholder="e.g. 500 units" className="contact-input" />
                 </div>
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Delivery State / Location</label>
+                  <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Delivery State / Location</label>
                   <input type="text" value={formData.location} onChange={(e) => setFormData({ ...formData, location: e.target.value })} placeholder="e.g. Hyderabad / Vizag" className="contact-input" />
                 </div>
               </div>
 
               {formData.product === "Rail Poles" && (
-                <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-[#C86B47]/20 bg-[#FAF8F5] p-4 sm:grid-cols-3">
+                <div className="grid grid-cols-1 gap-4 rounded-[10px] border border-[#D96B4F]/20 bg-[#FBF7F2] p-4 sm:grid-cols-3">
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Required pole length</label>
+                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Required pole length</label>
                     <input type="text" value={formData.requiredLength} onChange={(e) => setFormData({ ...formData, requiredLength: e.target.value })} className="contact-input" />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Weight per metre</label>
+                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Weight per metre</label>
                     <input type="text" value={formData.weightPerMetre} onChange={(e) => setFormData({ ...formData, weightPerMetre: e.target.value })} className="contact-input" />
                   </div>
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Additional requirements</label>
+                    <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Additional requirements</label>
                     <input type="text" value={formData.additionalRequirements} onChange={(e) => setFormData({ ...formData, additionalRequirements: e.target.value })} className="contact-input" />
                   </div>
                 </div>
               )}
 
               <div>
-                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#53625D]">Project Notes &amp; Specifications</label>
+                <label className="mb-1.5 block text-[11px] font-bold uppercase tracking-[0.10em] text-[#6E635D]">Project Notes &amp; Specifications</label>
                 <textarea rows={4} value={formData.message} onChange={(e) => setFormData({ ...formData, message: e.target.value })} placeholder="Mention working load, line voltage, required delivery schedule, or tender reference..." className="contact-textarea" />
               </div>
 
-              <button type="submit" disabled={submitting} className="contact-button inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[linear-gradient(135deg,#EFAC8D,#C86B47)] px-5 py-4 text-sm font-bold text-[#101F24] shadow-[0_10px_26px_rgba(200,107,71,.18)] transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
+              <button type="submit" disabled={submitting} className="contact-button inline-flex w-full items-center justify-center gap-2 rounded-[8px] bg-[linear-gradient(135deg,#D96B4F,#D96B4F)] px-5 py-4 text-sm font-bold text-[#1A1614] shadow-[0_10px_26px_rgba(217,107,79,.18)] transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-70">
                 <span className="relative z-10">{submitting ? "Submitting..." : "Submit Inquiry"}</span>
                 <Send className="relative z-10 h-4 w-4" aria-hidden="true" />
               </button>
 
               {submitted && (
-                <div className="flex items-center gap-2 rounded-[8px] border border-[#C86B47]/25 bg-[#FAF8F5] p-4 text-xs font-semibold text-[#192B29]">
-                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#C86B47]" aria-hidden="true" />
+                <div className="flex items-center gap-2 rounded-[8px] border border-[#D96B4F]/25 bg-[#FBF7F2] p-4 text-xs font-semibold text-[#1A1614]">
+                  <CheckCircle2 className="h-5 w-5 shrink-0 text-[#D96B4F]" aria-hidden="true" />
                   <span>Thank you. Your enquiry was received and stored successfully.</span>
                 </div>
               )}
@@ -343,24 +343,24 @@ export function ContactSection({
         </div>
       </section>
 
-      <section className="border-y border-[#C86B47]/20 bg-[#192D32] text-white">
+      <section className="border-y border-[#D96B4F]/20 bg-[#2C2522] text-white">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[64px] lg:py-12">
           <div className="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#EFAC8D]">CORPORATE OFFICE</p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">CORPORATE OFFICE</p>
               <h2 className="mt-2 text-[30px] font-bold tracking-[-0.02em] sm:text-[38px]">Find Our Location</h2>
             </div>
             <Link
               href="https://www.google.com/maps/search/?api=1&query=Clamshell+House+Dwarakapuri+Colony+Punjagutta+Hyderabad+500082"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[7px] border border-[#EFAC8D]/50 px-5 py-3 text-xs font-bold text-[#EFAC8D] transition-colors hover:border-[#EFAC8D] hover:bg-[#EFAC8D]/10"
+              className="inline-flex items-center gap-2 rounded-[7px] border border-[#D96B4F]/50 px-5 py-3 text-xs font-bold text-[#D96B4F] transition-colors hover:border-[#D96B4F] hover:bg-[#D96B4F]/10"
             >
               <Navigation className="h-4 w-4" aria-hidden="true" />
               Get Directions
             </Link>
           </div>
-          <div className="overflow-hidden rounded-[12px] border border-[#EFAC8D]/25 bg-[#101F24]">
+          <div className="overflow-hidden rounded-[12px] border border-[#D96B4F]/25 bg-[#1A1614]">
             <iframe
               title="Clamshell Corporate Headquarters location"
               src="https://www.google.com/maps?q=Clamshell+House+Dwarakapuri+Colony+Punjagutta+Hyderabad+500082+Telangana+India&output=embed"

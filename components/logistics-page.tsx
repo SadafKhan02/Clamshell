@@ -1297,7 +1297,7 @@ export function LogisticsPage() {
               {submitMessage && (
                 <p
                   role="status"
-                  className="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-800"
+                  className="mt-4 rounded-xl border border-[#F5D7CD] bg-[#FEF4F0] p-4 text-sm font-semibold text-[#983B23]"
                 >
                   <CheckCircle2 className="mr-2 inline h-4 w-4" aria-hidden="true" />
                   {submitMessage}

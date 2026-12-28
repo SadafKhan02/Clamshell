@@ -35,14 +35,14 @@ export default function TestimonialsPage() {
   ];
 
   return (
-    <div className="w-full overflow-hidden bg-[#FAF8F5] text-[#192B29]">
+    <div className="w-full overflow-hidden bg-[#FBF7F2] text-[#1A1614]">
       <style>{`
         .testimonial-page .testimonial-card { position: relative; overflow: hidden; }
         .testimonial-page .testimonial-card::after {
           content: "";
           position: absolute;
           inset: 0;
-          background: linear-gradient(120deg, transparent 20%, rgba(239,172,141,.09) 50%, transparent 80%);
+          background: linear-gradient(120deg, transparent 20%, rgba(217,107,79,.09) 50%, transparent 80%);
           transform: translateX(-100%);
           transition: transform .8s ease;
           pointer-events: none;
@@ -62,16 +62,16 @@ export default function TestimonialsPage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,25,30,.90)_0%,rgba(11,25,30,.60)_58%,rgba(11,25,30,.28)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,22,20,.90)_0%,rgba(26,22,20,.60)_58%,rgba(26,22,20,.28)_100%)]" />
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-4 sm:px-8 lg:px-[64px]">
           <div className="max-w-[760px] text-white">
             <Link
               href="/"
-              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#EFAC8D] transition-colors hover:text-white"
+              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F] transition-colors hover:text-white"
             >
               HOME <span className="mx-2 text-white/50">/</span> CLIENTS
             </Link>
-            <div className="mt-3 h-px w-16 bg-[#EFAC8D] shadow-[0_0_12px_rgba(239,172,141,.55)]" />
+            <div className="mt-3 h-px w-16 bg-[#D96B4F] shadow-[0_0_12px_rgba(217,107,79,.55)]" />
             <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">
               OUR ESTEEMED CLIENTS &amp; PARTNERS
             </p>
@@ -87,11 +87,11 @@ export default function TestimonialsPage() {
       </section>
 
       <section className="testimonial-page mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-[64px] lg:py-14">
-        <article className="testimonial-card relative flex flex-col justify-between rounded-[13px] border border-[#C86B47]/45 bg-[#192D32] p-6 text-white shadow-[0_16px_38px_rgba(11,25,30,.14)] sm:p-8">
-          <Quote className="h-12 w-12 text-[#EFAC8D]" strokeWidth={1.35} aria-hidden="true" />
-          <div className="mt-4 flex items-center gap-1 text-[#EFAC8D]" aria-label={`${testimonials[0].rating} out of 5 stars`}>
+        <article className="testimonial-card relative flex flex-col justify-between rounded-[13px] border border-[#D96B4F]/45 bg-[#2C2522] p-6 text-white shadow-[0_16px_38px_rgba(26,22,20,.14)] sm:p-8">
+          <Quote className="h-12 w-12 text-[#D96B4F]" strokeWidth={1.35} aria-hidden="true" />
+          <div className="mt-4 flex items-center gap-1 text-[#D96B4F]" aria-label={`${testimonials[0].rating} out of 5 stars`}>
             {[...Array(testimonials[0].rating)].map((_, i) => (
-              <Star key={i} className="h-4 w-4 fill-[#EFAC8D]" aria-hidden="true" />
+              <Star key={i} className="h-4 w-4 fill-[#D96B4F]" aria-hidden="true" />
             ))}
           </div>
           <p className="mt-5 max-w-[1120px] text-lg leading-[1.75] italic text-white/92 sm:text-xl">
@@ -99,7 +99,7 @@ export default function TestimonialsPage() {
           </p>
           <div className="mt-6 border-t border-white/12 pt-5">
             <div className="text-sm font-bold text-white">{testimonials[0].author}</div>
-            <div className="mt-1 text-xs font-semibold text-[#EFAC8D]">{testimonials[0].org}</div>
+            <div className="mt-1 text-xs font-semibold text-[#D96B4F]">{testimonials[0].org}</div>
           </div>
         </article>
 
@@ -107,28 +107,28 @@ export default function TestimonialsPage() {
           {testimonials.slice(1).map((t) => (
             <article
               key={t.author}
-              className="testimonial-card flex min-h-[330px] flex-col justify-between rounded-[12px] border border-[#C86B47]/28 bg-white p-6 shadow-[0_10px_28px_rgba(16,31,36,.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#C86B47]/70 sm:p-7"
+              className="testimonial-card flex min-h-[330px] flex-col justify-between rounded-[12px] border border-[#D96B4F]/28 bg-white p-6 shadow-[0_10px_28px_rgba(26,22,20,.08)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D96B4F]/70 sm:p-7"
             >
               <div>
-                <div className="flex items-center gap-1 text-[#C86B47]" aria-label={`${t.rating} out of 5 stars`}>
+                <div className="flex items-center gap-1 text-[#D96B4F]" aria-label={`${t.rating} out of 5 stars`}>
                   {[...Array(t.rating)].map((_, i) => (
-                    <Star key={i} className="h-4 w-4 fill-[#C86B47]" aria-hidden="true" />
+                    <Star key={i} className="h-4 w-4 fill-[#D96B4F]" aria-hidden="true" />
                   ))}
                 </div>
-                <Quote className="mt-5 h-8 w-8 text-[#C86B47]/55" strokeWidth={1.5} aria-hidden="true" />
-                <p className="mt-4 text-sm leading-7 text-[#53625D] sm:text-[15px]">
+                <Quote className="mt-5 h-8 w-8 text-[#D96B4F]/55" strokeWidth={1.5} aria-hidden="true" />
+                <p className="mt-4 text-sm leading-7 text-[#6E635D] sm:text-[15px]">
                   &quot;{t.quote}&quot;
                 </p>
               </div>
-              <div className="mt-6 border-t border-[#E7E8E3] pt-4">
-                <div className="text-sm font-bold text-[#192B29]">{t.author}</div>
-                <div className="mt-1 text-xs font-semibold text-[#C86B47]">{t.org}</div>
+              <div className="mt-6 border-t border-[#E3D7C8] pt-4">
+                <div className="text-sm font-bold text-[#1A1614]">{t.author}</div>
+                <div className="mt-1 text-xs font-semibold text-[#D96B4F]">{t.org}</div>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-[12px] border border-[#C86B47]/20 bg-[#192D32] text-white sm:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 overflow-hidden rounded-[12px] border border-[#D96B4F]/20 bg-[#2C2522] text-white sm:grid-cols-3">
           {[
             { icon: ShieldCheck, number: "99.8%", title: "Zero-Breakage Delivery Rate", supporting: "Crane-assisted safe unloading" },
             { icon: Award, number: "100%", title: "IS:1678 / IS:2905 Tested", supporting: "NABL lab calibration standard" },
@@ -140,27 +140,27 @@ export default function TestimonialsPage() {
                 index > 0 ? "border-t border-white/10 sm:border-l sm:border-t-0" : ""
               }`}
             >
-              <Icon className="h-9 w-9 shrink-0 text-[#EFAC8D]" strokeWidth={1.5} aria-hidden="true" />
+              <Icon className="h-9 w-9 shrink-0 text-[#D96B4F]" strokeWidth={1.5} aria-hidden="true" />
               <div>
-                <div className="text-[28px] font-extrabold text-[#EFAC8D]">{number}</div>
+                <div className="text-[28px] font-extrabold text-[#D96B4F]">{number}</div>
                 <div className="mt-1 text-xs font-bold text-white">{title}</div>
-                <div className="mt-1 text-[11px] text-[#C3D0D1]">{supporting}</div>
+                <div className="mt-1 text-[11px] text-[#C8B4A2]">{supporting}</div>
               </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-l-4 border-[#C86B47] bg-[#101F24] p-6 text-white sm:p-7 lg:flex-row lg:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-6 border-l-4 border-[#D96B4F] bg-[#1A1614] p-6 text-white sm:p-7 lg:flex-row lg:items-center">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#EFAC8D]">DOCUMENTATION DESK</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B4F]">DOCUMENTATION DESK</p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Request References &amp; Test Certificates</h2>
-            <p className="mt-2 text-xs leading-6 text-[#C3D0D1] sm:text-sm">
+            <p className="mt-2 text-xs leading-6 text-[#C8B4A2] sm:text-sm">
               Our engineering team can supply utility test certifications and third-party NABL reports.
             </p>
           </div>
           <Link
             href="/contact"
-            className="group inline-flex shrink-0 items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#EFAC8D,#C86B47)] px-6 py-3.5 text-sm font-bold text-[#101F24] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#D96B4F,#D96B4F)] px-6 py-3.5 text-sm font-bold text-[#1A1614] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Contact Us</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
