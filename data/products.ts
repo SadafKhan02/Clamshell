@@ -297,7 +297,7 @@ function createProposedWire(
 }
 
 const pscProducts: ProductEntry[] = [
-  createPole("8 m 140 kg W/L PSC Pole", "8m-140kg-wl-psc-pole", "/8m-140kg.png", "8 m", "140 kg", "335 kg", "350 kg"),
+  createPole("8 m 140 kg W/L PSC Pole", "8m-140kg-wl-psc-pole", "/8m-140.jpeg", "8 m", "140 kg", "335 kg", "350 kg", "/CLAMSHELL 8M 140KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("8 m 200 kg W/L PSC Pole", "8m-200kg-wl-psc-pole", "/8m-200kg.png", "8 m", "200 kg", "380 kg", "500 kg", "/CLAMSHELL 8M 200KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("9 m 300 kg W/L PSC Pole", "9m-300kg-wl-psc-pole", "/9m-300kg.png", "9 m", "300 kg", "596 kg", "600 kg", "/CLAMSHELL 9M 300KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("9 m 400 kg W/L PSC Pole", "9m-400kg-wl-psc-pole", "/9m-400kg.png", "9 m", "400 kg", "697 kg", "800 kg", "/CLAMSHELL 9M 400KGS PSC POLE DRAWING.jpg.jpeg"),
