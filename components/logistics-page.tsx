@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useRef, useState, type FormEvent } from "react";
+import { WhatsAppShareButton, WHATSAPP_NUMBER } from "@/components/whatsapp-share-button";
 import {
   ArrowRight,
   Boxes,
@@ -11,9 +12,6 @@ import {
   CheckCircle2,
   ChevronDown,
   ClipboardCheck,
-  Clock3,
-  Copy,
-  Download,
   FileCheck2,
   Forklift,
   MapPinned,
@@ -21,7 +19,6 @@ import {
   Route,
   ShieldCheck,
   Truck,
-  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
@@ -42,9 +39,14 @@ const trucks = [
     id: "14ft",
     name: "14 ft Open Cargo Truck",
     category: "Light commercial vehicle",
+    lengthFt: 14,
+    heightFt: 8,
     length: 4.27,
     width: 2.1,
     payloadKg: 3000,
+    volumeCuFt: 1050,
+    ratePerKm: "₹23–57",
+    bestFor: "Compact cargo, wire and cable",
     image: "/images/logistics/truck-0.webp",
     imageAlt: "Illustrative 14-foot open cargo truck",
     products: "Packaged wire, cable and compact materials",
@@ -53,9 +55,14 @@ const trucks = [
     id: "19ft",
     name: "19 ft Rigid Cargo Truck",
     category: "Rigid cargo truck",
+    lengthFt: 19,
+    heightFt: 8,
     length: 5.79,
     width: 2.3,
     payloadKg: 7000,
+    volumeCuFt: 1155,
+    ratePerKm: "₹22–65",
+    bestFor: "Cable drums and bundled materials",
     image: "/images/logistics/truck-1.webp",
     imageAlt: "Illustrative 19-foot rigid cargo truck",
     products: "Cable drums, conductors and bundled materials",
@@ -64,9 +71,14 @@ const trucks = [
     id: "32ft",
     name: "32 ft Flatbed Truck",
     category: "Heavy flatbed truck",
+    lengthFt: 32,
+    heightFt: 9,
     length: 9.75,
     width: 2.45,
     payloadKg: 15000,
+    volumeCuFt: 2048,
+    ratePerKm: "₹34–41",
+    bestFor: "Heavy goods and construction materials",
     image: "/images/logistics/truck-2.webp",
     imageAlt: "Illustrative 32-foot flatbed truck",
     products: "PSC poles, long products and heavy consignments",
@@ -75,9 +87,14 @@ const trucks = [
     id: "40ft",
     name: "40 ft Flatbed Trailer",
     category: "Multi-axle flatbed trailer",
+    lengthFt: 40,
+    heightFt: 9,
     length: 12.19,
     width: 2.5,
     payloadKg: 25000,
+    volumeCuFt: 2048,
+    ratePerKm: "₹45–85",
+    bestFor: "PSC poles and high-volume consignments",
     image: "/images/logistics/truck-3.webp",
     imageAlt: "Illustrative 40-foot flatbed trailer truck",
     products: "Long PSC poles and high-volume project materials",
@@ -85,112 +102,6 @@ const trucks = [
 ] as const;
 
 type TruckId = (typeof trucks)[number]["id"];
-
-const services: {
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  points: string[];
-  icon: LucideIcon;
-}[] = [
-  {
-    title: "Heavy Product Transportation",
-    description:
-      "Plan a shipment around product dimensions, order quantity, route conditions, and the destination site's access requirements.",
-    image: "/images/logistics/photo-0.webp",
-    imageAlt: "Heavy transport truck carrying concrete poles",
-    points: ["Load and vehicle requirement review", "Route and access coordination"],
-    icon: Truck,
-  },
-  {
-    title: "Warehousing & Storage",
-    description:
-      "Discuss staging or storage needs for an order and confirm availability, timing, and handling arrangements for each requirement.",
-    image: "/images/logistics/photo-1.webp",
-    imageAlt: "Cable drums stored in an industrial warehouse",
-    points: ["Material readiness and staging", "Storage availability confirmed per enquiry"],
-    icon: Warehouse,
-  },
-  {
-    title: "Loading & Material Handling",
-    description:
-      "Coordinate loading requirements with the product type, handling method, and site conditions at pickup and delivery.",
-    image: "/images/logistics/photo-2.webp",
-    imageAlt: "Industrial cable drums staged for material handling",
-    points: ["Product-specific handling discussion", "Pickup and site access coordination"],
-    icon: Forklift,
-  },
-  {
-    title: "Delivery & Distribution",
-    description:
-      "Align dispatch details, delivery timing, and handover expectations with the project contact and receiving site.",
-    image: "/images/logistics/photo-3.webp",
-    imageAlt: "Cargo trucks prepared for industrial distribution",
-    points: ["Dispatch and delivery coordination", "Receiving contact and handover details"],
-    icon: MapPinned,
-  },
-];
-
-const productGroups: {
-  eyebrow: string;
-  title: string;
-  description: string;
-  image: string;
-  imageAlt: string;
-  points: string[];
-  enquiries: ProductCategory[];
-}[] = [
-  {
-    eyebrow: "01 / CONCRETE INFRASTRUCTURE",
-    title: "PSC Poles Logistics",
-    description:
-      "Discuss a pole shipment with the length, quantity, pickup and delivery points, and site access details in hand.",
-    image: "/images/logistics/photo-2.webp",
-    imageAlt: "Warehouse image illustrating PSC pole transport coordination",
-    points: [
-      "8-metre and 9-metre pole transportation planning",
-      "Heavy-load vehicle requirement review",
-      "Loading and unloading coordination",
-      "Product condition inspection before handover",
-    ],
-    enquiries: ["PSC Poles"],
-  },
-  {
-    eyebrow: "02 / OVERHEAD LINE MATERIALS",
-    title: "AB Cable & Conductor Logistics",
-    description:
-      "Share cable or conductor packaging, drum dimensions, quantities, and destination requirements for a shipment review.",
-    image: "/images/logistics/photo-4.webp",
-    imageAlt: "Truck carrying secured cable drums",
-    points: [
-      "Cable drum transportation planning",
-      "Conductor transportation coordination",
-      "Warehouse or staging needs discussed",
-      "Dispatch and packaging inspection",
-    ],
-    enquiries: ["AB Cable", "Conductor"],
-  },
-  {
-    eyebrow: "03 / WINDING MATERIALS",
-    title: "Winding Wires & Strips Logistics",
-    description:
-      "Plan handling and transport around the packaging, spool or coil format, quantity, and delivery requirements.",
-    image: "/images/logistics/photo-5.webp",
-    imageAlt: "Wire and winding material coils stored in a warehouse",
-    points: [
-      "Protective packaging and spool transportation",
-      "Careful handling requirements discussed",
-      "Dispatch readiness and packaging review",
-    ],
-    enquiries: [
-      "Enamelled Flat Wire",
-      "DPC Strip",
-      "Super Enamelled Wire",
-      "DPC Wire",
-    ],
-  },
-];
 
 const processSteps: {
   title: string;
@@ -334,8 +245,7 @@ export function LogisticsPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
   const [submitError, setSubmitError] = useState("");
-  const [copyMessage, setCopyMessage] = useState("");
-  const [submissionReference, setSubmissionReference] = useState("");
+  const [whatsappMessage, setWhatsappMessage] = useState("");
   const enquirySection = useRef<HTMLElement>(null);
   const submissionInProgress = useRef(false);
 
@@ -405,28 +315,6 @@ export function LogisticsPage() {
     Number.isFinite(Number(calculatorLength)) &&
     Number(calculatorLength) > 0;
 
-  const enquirySummary = useMemo(
-    () =>
-      [
-        `Reference: ${submissionReference || "Generated after request submission"}`,
-        `Request status: ${submissionReference ? "Received for review — not a truck reservation" : "Draft preview — not submitted and not a truck reservation"}`,
-        `Selected truck: ${trucks.find((truck) => truck.id === formData.truckId)?.name || "Not selected"}`,
-        `Product category: ${formData.category || "Not selected"}`,
-        `Quantity: ${formData.quantity ? `${formData.quantity}${formData.unit ? ` ${formData.unit}` : ""}` : "Not provided"}`,
-        `Weight per item: ${formData.weightPerItem ? `${formData.weightPerItem} kg` : "Not provided"}`,
-        `Longest product dimension: ${formData.longestDimension ? `${formData.longestDimension} m` : "Not provided"}`,
-        `Total declared cargo weight: ${formData.quantity && formData.weightPerItem ? `${(Number(formData.quantity) * Number(formData.weightPerItem)).toLocaleString()} kg` : "Not provided"}`,
-        `Pickup location: ${formData.pickup || "Not provided"}`,
-        `Delivery location: ${formData.delivery || "Not provided"}`,
-        `Pickup date: ${formData.pickupDate || "Not specified"}`,
-        `Required delivery date: ${formData.date || "Not specified"}`,
-        `Customer: ${formData.name || "Not provided"}${formData.company ? ` · ${formData.company}` : ""}`,
-        `Contact: ${formData.phone || "Not provided"} · ${formData.email || "Not provided"}`,
-        `Additional requirements: ${formData.requirements || "None provided"}`,
-      ].join("\n"),
-    [formData, submissionReference],
-  );
-
   function updateFormField<Key extends keyof EnquiryForm>(
     field: Key,
     value: EnquiryForm[Key],
@@ -434,23 +322,7 @@ export function LogisticsPage() {
     setFormData((current) => ({ ...current, [field]: value }));
     setSubmitMessage("");
     setSubmitError("");
-    setSubmissionReference("");
-  }
-
-  function startProductEnquiry(category: ProductCategory) {
-    updateFormField("category", category);
-    enquirySection.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  function startTruckRequest(truckId: TruckId) {
-    const selectedTruck = trucks.find((truck) => truck.id === truckId);
-    if (!selectedTruck) return;
-    setSelectedTruckId(truckId);
-    setFormData((current) => ({ ...current, truckId }));
-    setSubmissionReference("");
-    setSubmitMessage("");
-    setSubmitError("");
-    enquirySection.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setWhatsappMessage("");
   }
 
   function useCalculatorDetails() {
@@ -465,31 +337,10 @@ export function LogisticsPage() {
       weightPerItem: calculatorWeight || current.weightPerItem,
       longestDimension: calculatorLength || current.longestDimension,
     }));
-    setSubmissionReference("");
     setSubmitMessage("");
     setSubmitError("");
+    setWhatsappMessage("");
     enquirySection.current?.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  async function copyEnquirySummary() {
-    try {
-      await navigator.clipboard.writeText(enquirySummary);
-      setCopyMessage("Enquiry summary copied.");
-    } catch {
-      setCopyMessage("Clipboard access is unavailable. Select the summary text to copy it.");
-    }
-  }
-
-  function downloadEnquirySummary() {
-    const file = new Blob([enquirySummary], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(file);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "clamshell-logistics-request.txt";
-    document.body.append(link);
-    link.click();
-    link.remove();
-    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
@@ -499,6 +350,7 @@ export function LogisticsPage() {
     setSubmitting(true);
     setSubmitMessage("");
     setSubmitError("");
+    setWhatsappMessage("");
 
     try {
       const response = await fetch("/api/enquiry", {
@@ -540,7 +392,40 @@ export function LogisticsPage() {
       if (!response.ok) {
         throw new Error(result.message || "Could not submit the logistics enquiry.");
       }
-      setSubmissionReference(result.enquiryId || "Received");
+      const selectedTruck = trucks.find((truck) => truck.id === formData.truckId);
+      const totalWeight =
+        formData.quantity && formData.weightPerItem
+          ? (Number(formData.quantity) * Number(formData.weightPerItem)).toLocaleString("en-IN")
+          : "Not provided";
+      const message = [
+        "*Clamshell Infrastructure - Logistics Booking Request*",
+        "",
+        `*Reference:* ${result.enquiryId || "Received"}`,
+        `*Truck:* ${selectedTruck?.name || "Not selected"}`,
+        `*Product:* ${formData.category || "Not selected"}`,
+        `*Quantity:* ${formData.quantity ? `${formData.quantity} ${formData.unit}` : "Not provided"}`,
+        `*Weight per item:* ${formData.weightPerItem ? `${formData.weightPerItem} kg` : "Not provided"}`,
+        `*Longest dimension:* ${formData.longestDimension ? `${formData.longestDimension} m` : "Not provided"}`,
+        `*Total cargo weight:* ${totalWeight}${totalWeight !== "Not provided" ? " kg" : ""}`,
+        "",
+        `*Pickup location:* ${formData.pickup}`,
+        `*Delivery location:* ${formData.delivery}`,
+        `*Pickup date:* ${formData.pickupDate}`,
+        `*Required delivery date:* ${formData.date}`,
+        `*Handling requirements:* ${formData.requirements || "None provided"}`,
+        "",
+        `*Customer:* ${formData.name}${formData.company ? ` (${formData.company})` : ""}`,
+        `*Mobile:* ${formData.phone}`,
+        `*Email:* ${formData.email}`,
+        "",
+        "_This request is for review and does not confirm a truck reservation._",
+      ].join("\n");
+      setWhatsappMessage(message);
+      window.open(
+        `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`,
+        "_blank",
+        "noopener,noreferrer",
+      );
       setSubmitMessage(
         result.enquiryId
           ? `Your booking request has been received for review. Reference: ${result.enquiryId}. This is not a truck reservation.`
@@ -560,7 +445,7 @@ export function LogisticsPage() {
 
   return (
     <main className="w-full overflow-hidden bg-white text-[#1A1614]">
-      <section className="relative isolate min-h-[650px] overflow-hidden bg-[#0C1926] text-white lg:min-h-[710px]">
+      <section className="relative isolate min-h-[650px] overflow-hidden bg-[#1A1614] text-white lg:min-h-[710px]">
         <Image
           src="/images/logistics/photo-0.webp"
           alt="Illustrative long-load transport scene at an infrastructure site"
@@ -570,7 +455,7 @@ export function LogisticsPage() {
           className="absolute inset-0 -z-20 object-cover object-center"
         />
         <div
-          className="absolute inset-0 -z-10 bg-gradient-to-r from-[#081522]/95 via-[#0B1928]/80 to-[#0B1928]/35"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(110deg,rgba(20,15,13,0.68)_0%,rgba(38,25,20,0.48)_48%,rgba(19,24,31,0.38)_100%),linear-gradient(0deg,rgba(14,14,16,0.24),transparent_65%)]"
           aria-hidden="true"
         />
         <div className="mx-auto flex min-h-[650px] max-w-7xl flex-col justify-between px-4 pb-7 pt-12 sm:px-6 sm:pb-9 sm:pt-16 lg:min-h-[710px] lg:px-8 lg:pt-20">
@@ -623,54 +508,6 @@ export function LogisticsPage() {
       </section>
 
       <section
-        id="logistics-services"
-        className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Logistics services"
-            title="The details behind a well-planned delivery."
-            description="Explore the areas we can discuss for your shipment. Final arrangements depend on product, route, timing, and confirmed availability."
-          />
-          <div className="mt-10 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {services.map(({ title, description, image, imageAlt, points, icon: Icon }) => (
-              <article
-                key={title}
-                className="group overflow-hidden rounded-2xl border border-[#DFE5EA] bg-white shadow-[0_8px_32px_rgba(12,25,38,0.04)] transition duration-300 hover:-translate-y-1 hover:border-[#D96B4F]/50 hover:shadow-[0_18px_44px_rgba(12,25,38,0.12)]"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#E8EDF0]">
-                  <Image
-                    src={image}
-                    alt={imageAlt}
-                    fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
-                    className="object-cover transition duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="p-5 sm:p-6">
-                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF1EC] text-[#C4573B]">
-                    <Icon className="h-5 w-5" aria-hidden="true" />
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold leading-snug text-[#1A1614]">
-                    {title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-6 text-[#573A29]">{description}</p>
-                  <ul className="mt-4 space-y-2 border-t border-[#E8EDF0] pt-4">
-                    {points.map((point) => (
-                      <li key={point} className="flex gap-2 text-xs leading-5 text-[#4A2D1A]">
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#D96B4F]" aria-hidden="true" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
         id="truck-fleet"
         className="scroll-mt-24 bg-[#F3F6F8] px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
       >
@@ -680,21 +517,15 @@ export function LogisticsPage() {
             title="A vehicle option for every kind of load."
             description="Compare example deck dimensions and payload figures to help describe your requirement. Choose a truck to carry your preference into the request form."
           />
-          <p className="mt-6 rounded-xl border border-[#F2D1C5] bg-[#FFF5F0] px-4 py-3 text-xs leading-5 text-[#77422F]">
-            Illustrative specifications only. Fleet availability, actual deck
-            dimensions, legal payload, vehicle suitability, and product
-            quantities must be verified with the transport operator before
-            booking.
-          </p>
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {trucks.map((truck) => {
               const isSelected = selectedTruckId === truck.id;
               return (
                 <article
                   key={truck.id}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition ${isSelected ? "border-[#D96B4F] ring-2 ring-[#D96B4F]/15" : "border-[#DFE5EA] hover:border-[#D96B4F]/50"}`}
+                  className={`flex min-h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition ${isSelected ? "border-[#D96B4F] ring-2 ring-[#D96B4F]/15" : "border-[#DFE5EA] hover:border-[#D96B4F]/50"}`}
                 >
-                  <div className="relative aspect-[16/10] bg-[#DDE4E9]">
+                  <div className="relative aspect-[16/10] bg-[#F3F6F8]">
                     <Image
                       src={truck.image}
                       alt={truck.imageAlt}
@@ -702,52 +533,45 @@ export function LogisticsPage() {
                       sizes="(max-width: 640px) 100vw, (max-width: 1280px) 50vw, 25vw"
                       className="object-contain"
                     />
-                    <span className="absolute left-3 top-3 rounded-full bg-[#0C1926]/85 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-white">
-                      Illustrative vehicle
-                    </span>
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C4573B]">
                       {truck.category}
                     </p>
-                    <h3 className="mt-2 text-lg font-bold leading-snug text-[#1A1614]">
+                    <h3 className="mt-2 min-h-12 text-lg font-bold leading-snug text-[#1A1614]">
                       {truck.name}
                     </h3>
-                    <dl className="mt-4 grid grid-cols-2 gap-3 border-y border-[#E8EDF0] py-4 text-xs">
+                    <dl className="mt-4 space-y-3 text-xs">
                       <div>
-                        <dt className="text-[#785135]">Example deck length</dt>
-                        <dd className="mt-1 font-bold text-[#1A1614]">{truck.length} m</dd>
-                      </div>
-                      <div>
-                        <dt className="text-[#785135]">Example deck width</dt>
-                        <dd className="mt-1 font-bold text-[#1A1614]">{truck.width} m</dd>
-                      </div>
-                      <div className="col-span-2">
-                        <dt className="text-[#785135]">Example payload</dt>
+                        <dt className="font-bold uppercase tracking-[0.12em] text-[#785135]/70">Dimensions</dt>
                         <dd className="mt-1 font-bold text-[#1A1614]">
-                          {(truck.payloadKg / 1000).toLocaleString()} tonnes
+                          {truck.lengthFt} × 8 × {truck.heightFt} ft
                         </dd>
                       </div>
+                      <div>
+                        <dt className="font-bold uppercase tracking-[0.12em] text-[#785135]/70">Payload</dt>
+                        <dd className="mt-1 font-bold text-[#1A1614]">
+                          Up to {(truck.payloadKg / 1000).toLocaleString()} tonnes
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold uppercase tracking-[0.12em] text-[#785135]/70">Volume</dt>
+                        <dd className="mt-1 font-bold text-[#1A1614]">
+                          ~{truck.volumeCuFt.toLocaleString()} cu ft
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold uppercase tracking-[0.12em] text-[#785135]/70">Rate per km</dt>
+                        <dd className="mt-1 font-bold text-[#C4573B]">
+                          {truck.ratePerKm}
+                          <span className="font-normal text-[#785135]/70"> / km</span>
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold uppercase tracking-[0.12em] text-[#785135]/70">Best for</dt>
+                        <dd className="mt-1 font-bold leading-5 text-[#1A1614]">{truck.bestFor}</dd>
+                      </div>
                     </dl>
-                    <p className="mt-4 text-xs leading-5 text-[#573A29]">
-                      <span className="font-bold text-[#4A2D1A]">Suitable product examples:</span>{" "}
-                      {truck.products}
-                    </p>
-                    <p className="mt-3 rounded-lg bg-[#FAF7F2] p-3 text-xs leading-5 text-[#573A29]">
-                      Example quantity at 100 kg/item:{" "}
-                      <span className="font-bold text-[#1A1614]">
-                        {Math.floor(truck.payloadKg / 100)} items
-                      </span>
-                      . This illustration does not account for dimensions or
-                      load restrictions.
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => startTruckRequest(truck.id)}
-                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#D96B4F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142230]"
-                    >
-                      Request This Truck <ArrowRight className="h-4 w-4" aria-hidden="true" />
-                    </button>
                   </div>
                 </article>
               );
@@ -899,63 +723,6 @@ export function LogisticsPage() {
         </div>
       </section>
 
-      <section className="bg-[#0C1926] px-4 py-16 text-white sm:px-6 sm:py-20 lg:px-8 lg:py-24">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Product-specific logistics"
-            title="Handling that starts with the material."
-            description="Product dimensions, packaging, quantity, and delivery conditions inform every shipment discussion."
-            dark
-          />
-          <div className="mt-10 grid gap-5 lg:grid-cols-3">
-            {productGroups.map((group) => (
-              <article
-                key={group.title}
-                className="overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] transition duration-300 hover:border-white/25 hover:bg-white/[0.07]"
-              >
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#142638]">
-                  <Image
-                    src={group.image}
-                    alt={group.imageAlt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 33vw"
-                    className="object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0C1926]/75 to-transparent" aria-hidden="true" />
-                  <span className="absolute bottom-4 left-5 text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5A184]">
-                    {group.eyebrow}
-                  </span>
-                </div>
-                <div className="p-5 sm:p-6">
-                  <h3 className="text-xl font-bold text-white">{group.title}</h3>
-                  <p className="mt-3 text-sm leading-6 text-white/65">{group.description}</p>
-                  <ul className="mt-5 space-y-3">
-                    {group.points.map((point) => (
-                      <li key={point} className="flex gap-2.5 text-sm leading-5 text-white/80">
-                        <Check className="mt-0.5 h-4 w-4 shrink-0 text-[#F5A184]" aria-hidden="true" />
-                        {point}
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="mt-6 flex flex-wrap gap-2 border-t border-white/10 pt-5">
-                    {group.enquiries.map((category) => (
-                      <button
-                        key={category}
-                        type="button"
-                        onClick={() => startProductEnquiry(category)}
-                        className="inline-flex min-h-10 items-center gap-2 rounded-lg bg-[#D96B4F] px-3.5 py-2 text-xs font-bold text-white transition hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-                      >
-                        Enquire: {category} <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
       <section className="px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24">
         <div className="mx-auto max-w-7xl">
           <SectionHeading
@@ -1030,7 +797,7 @@ export function LogisticsPage() {
             title="Plan your shipment with our team."
             description="Send your vehicle preference, cargo details, pickup and delivery requirements, and contact information for review. Submitting this form requests a booking; it does not reserve a truck."
           />
-          <div className="mt-9 grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+          <div className="mx-auto mt-9 max-w-3xl">
             <form
               id="booking"
               onSubmit={submitEnquiry}
@@ -1303,6 +1070,11 @@ export function LogisticsPage() {
                   {submitMessage}
                 </p>
               )}
+              {whatsappMessage && (
+                <div className="mt-3">
+                  <WhatsAppShareButton message={whatsappMessage} />
+                </div>
+              )}
               {submitError && (
                 <p
                   role="alert"
@@ -1313,54 +1085,6 @@ export function LogisticsPage() {
               )}
             </form>
 
-            <aside className="h-fit rounded-2xl bg-[#0C1926] p-5 text-white sm:p-6 lg:sticky lg:top-28">
-              <div className="flex items-center gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-white/10 text-[#F5A184]">
-                  <ClipboardCheck className="h-5 w-5" aria-hidden="true" />
-                </span>
-                <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#F5A184]">
-                    Booking request
-                  </p>
-                    <h3 className="mt-0.5 text-lg font-bold">Request summary</h3>
-                </div>
-              </div>
-              <p className="mt-4 text-xs leading-5 text-white/60">
-                This preview updates as you fill in the form. Submission sends
-                a booking request for review; it does not confirm a reservation.
-              </p>
-              <textarea
-                aria-label="Copyable enquiry summary"
-                readOnly
-                value={enquirySummary}
-                rows={13}
-                className="mt-4 w-full resize-none rounded-xl border border-white/10 bg-white/[0.06] p-4 text-xs leading-6 text-white/85 outline-none focus-visible:ring-2 focus-visible:ring-[#F5A184]"
-              />
-              <button
-                type="button"
-                onClick={copyEnquirySummary}
-                className="mt-3 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <Copy className="h-4 w-4" aria-hidden="true" /> Copy summary
-              </button>
-              <button
-                type="button"
-                onClick={downloadEnquirySummary}
-                className="mt-2 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-white/20 px-4 py-2.5 text-sm font-bold text-white transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-              >
-                <Download className="h-4 w-4" aria-hidden="true" /> Download summary
-              </button>
-              {copyMessage && (
-                <p role="status" className="mt-2 text-center text-xs text-white/70">
-                  {copyMessage}
-                </p>
-              )}
-              <div className="mt-5 flex items-start gap-2 border-t border-white/10 pt-4 text-xs leading-5 text-white/55">
-                <Clock3 className="mt-0.5 h-4 w-4 shrink-0 text-[#F5A184]" aria-hidden="true" />
-                Dates, availability, pricing, and transport arrangements are
-                confirmed after review.
-              </div>
-            </aside>
           </div>
         </div>
       </section>
@@ -1412,20 +1136,6 @@ export function LogisticsPage() {
                 </article>
               );
             })}
-          </div>
-          <div className="mt-8 flex flex-col items-start justify-between gap-4 rounded-2xl bg-[#0C1926] p-5 text-white sm:flex-row sm:items-center sm:p-6">
-            <div>
-              <h3 className="text-lg font-bold">Ready to plan your shipment?</h3>
-              <p className="mt-1 text-sm text-white/65">
-                Send your requirements to start a conversation.
-              </p>
-            </div>
-            <Link
-              href="#logistics-enquiry"
-              className="inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#D96B4F] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Plan a shipment <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
         </div>
       </section>
