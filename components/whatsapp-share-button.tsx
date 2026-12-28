@@ -1,9 +1,9 @@
 import { MessageCircle } from "lucide-react";
 
-const whatsappNumber = "918009898104";
+export const WHATSAPP_NUMBER = "917398446770";
 
 export function WhatsAppShareButton({ message }: { message: string }) {
-  const href = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+  const href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
 
   return (
     <a
