@@ -19,6 +19,7 @@ import {
   Route,
   ShieldCheck,
   Truck,
+  Warehouse,
   type LucideIcon,
 } from "lucide-react";
 
