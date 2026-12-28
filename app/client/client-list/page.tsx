@@ -30,7 +30,7 @@ export default function ClientListPage() {
   ];
 
   return (
-    <div className="w-full overflow-hidden bg-[#FAF8F5] text-[#192B29]">
+    <div className="w-full overflow-hidden bg-[#FBF7F2] text-[#1A1614]">
       <style>{`
         .client-page .client-card { position: relative; overflow: hidden; }
         .client-page .client-card::before {
@@ -41,7 +41,7 @@ export default function ClientListPage() {
           width: 38%;
           height: 160%;
           transform: rotate(18deg);
-          background: linear-gradient(90deg, transparent, rgba(239,172,141,.18), transparent);
+          background: linear-gradient(90deg, transparent, rgba(217,107,79,.18), transparent);
           transition: left .65s ease;
           pointer-events: none;
         }
@@ -60,16 +60,16 @@ export default function ClientListPage() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(11,25,30,.88)_0%,rgba(11,25,30,.58)_58%,rgba(11,25,30,.22)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(26,22,20,.88)_0%,rgba(26,22,20,.58)_58%,rgba(26,22,20,.22)_100%)]" />
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-4 sm:px-8 lg:px-[64px]">
           <div className="max-w-[720px] text-white">
             <Link
               href="/"
-              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#EFAC8D] transition-colors hover:text-white"
+              className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F] transition-colors hover:text-white"
             >
               HOME <span className="mx-2 text-white/50">/</span> CLIENTS
             </Link>
-            <div className="mt-3 h-px w-16 bg-[#EFAC8D] shadow-[0_0_12px_rgba(239,172,141,.55)]" />
+            <div className="mt-3 h-px w-16 bg-[#D96B4F] shadow-[0_0_12px_rgba(217,107,79,.55)]" />
             <p className="mt-4 text-[11px] font-bold uppercase tracking-[0.18em] text-white/80">
               OUR ESTEEMED CLIENTS &amp; PARTNERS
             </p>
@@ -89,24 +89,24 @@ export default function ClientListPage() {
           {clients.map((client) => (
             <article
               key={client.name}
-              className="client-card flex min-h-[190px] flex-col justify-between rounded-[12px] border border-[#C86B47]/30 bg-white p-5 shadow-[0_8px_24px_rgba(16,31,36,.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#EFAC8D]/80 hover:shadow-[0_14px_32px_rgba(200,107,71,.14)]"
+              className="client-card flex min-h-[190px] flex-col justify-between rounded-[12px] border border-[#D96B4F]/30 bg-white p-5 shadow-[0_8px_24px_rgba(26,22,20,.07)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D96B4F]/80 hover:shadow-[0_14px_32px_rgba(217,107,79,.14)]"
             >
               <div>
                 <div className="mb-4 flex items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#C86B47]/35 bg-[#FAF8F5] text-sm font-black text-[#C86B47]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[8px] border border-[#D96B4F]/35 bg-[#FBF7F2] text-sm font-black text-[#D96B4F]">
                     {client.name.slice(0, 2)}
                   </div>
-                  <h2 className="text-[15px] font-extrabold leading-snug text-[#192B29]">
+                  <h2 className="text-[15px] font-extrabold leading-snug text-[#1A1614]">
                     {client.name}
                   </h2>
                 </div>
-                <p className="text-xs leading-6 text-[#53625D]">
+                <p className="text-xs leading-6 text-[#6E635D]">
                   {client.role}
                 </p>
               </div>
-              <div className="mt-5 flex items-center justify-between border-t border-[#E7E8E3] pt-3 text-[10px] text-[#53625D]">
+              <div className="mt-5 flex items-center justify-between border-t border-[#E3D7C8] pt-3 text-[10px] text-[#6E635D]">
                 <span className="font-bold uppercase tracking-[0.08em]">Approved Vendor</span>
-                <span className="flex items-center gap-1 font-bold text-[#C86B47]">
+                <span className="flex items-center gap-1 font-bold text-[#D96B4F]">
                   <CheckCircle2 className="h-3.5 w-3.5" />
                   Active
                 </span>
@@ -115,17 +115,17 @@ export default function ClientListPage() {
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-[12px] border border-[#C86B47]/25 bg-[linear-gradient(135deg,#101F24,#192D32)] p-6 text-white sm:p-7 lg:flex-row lg:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-6 rounded-[12px] border border-[#D96B4F]/25 bg-[linear-gradient(135deg,#1A1614,#2C2522)] p-6 text-white sm:p-7 lg:flex-row lg:items-center">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#EFAC8D]">UTILITY PARTNERSHIPS</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B4F]">UTILITY PARTNERSHIPS</p>
             <h2 className="mt-2 text-xl font-bold sm:text-2xl">Become an Approved Utility Partner</h2>
-            <p className="mt-2 text-xs leading-6 text-[#C3D0D1] sm:text-sm">
+            <p className="mt-2 text-xs leading-6 text-[#C8B4A2] sm:text-sm">
               Submit vendor registration inquiries or request immediate technical dispatches.
             </p>
           </div>
           <Link
             href="/contact"
-            className="group inline-flex shrink-0 items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#EFAC8D,#C86B47)] px-6 py-3.5 text-sm font-bold text-[#101F24] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="group inline-flex shrink-0 items-center gap-3 rounded-[7px] bg-[linear-gradient(135deg,#D96B4F,#D96B4F)] px-6 py-3.5 text-sm font-bold text-[#1A1614] transition-transform duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Contact Commercial Division</span>
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
