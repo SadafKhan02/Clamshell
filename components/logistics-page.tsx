@@ -45,8 +45,8 @@ const trucks = [
     length: 4.27,
     width: 2.1,
     payloadKg: 3000,
-    image: "/images/logistics/truck-0.webp",
-    imageAlt: "Illustrative 14-foot open cargo truck",
+    image: "/image8.webp",
+    imageAlt: "Actual flatbed truck loaded with long precast concrete products",
     products: "Packaged wire, cable and compact materials",
   },
   {
@@ -56,8 +56,8 @@ const trucks = [
     length: 5.79,
     width: 2.3,
     payloadKg: 7000,
-    image: "/images/logistics/truck-1.webp",
-    imageAlt: "Illustrative 19-foot rigid cargo truck",
+    image: "/image2.webp",
+    imageAlt: "Actual truck dispatching precast concrete poles at night",
     products: "Cable drums, conductors and bundled materials",
   },
   {
@@ -67,8 +67,8 @@ const trucks = [
     length: 9.75,
     width: 2.45,
     payloadKg: 15000,
-    image: "/images/logistics/truck-2.webp",
-    imageAlt: "Illustrative 32-foot flatbed truck",
+    image: "/image3.webp",
+    imageAlt: "Actual truck and crane activity during concrete product dispatch",
     products: "PSC poles, long products and heavy consignments",
   },
   {
@@ -78,8 +78,8 @@ const trucks = [
     length: 12.19,
     width: 2.5,
     payloadKg: 25000,
-    image: "/images/logistics/truck-3.webp",
-    imageAlt: "Illustrative 40-foot flatbed trailer truck",
+    image: "/image15.webp",
+    imageAlt: "Actual night loading of long precast concrete products onto a flatbed",
     products: "Long PSC poles and high-volume project materials",
   },
 ] as const;
@@ -98,8 +98,8 @@ const services: {
     title: "Heavy Product Transportation",
     description:
       "Plan a shipment around product dimensions, order quantity, route conditions, and the destination site's access requirements.",
-    image: "/images/logistics/photo-0.webp",
-    imageAlt: "Heavy transport truck carrying concrete poles",
+    image: "/image9.webp",
+    imageAlt: "Crane handling and loading long concrete products",
     points: ["Load and vehicle requirement review", "Route and access coordination"],
     icon: Truck,
   },
@@ -107,8 +107,8 @@ const services: {
     title: "Warehousing & Storage",
     description:
       "Discuss staging or storage needs for an order and confirm availability, timing, and handling arrangements for each requirement.",
-    image: "/images/logistics/photo-1.webp",
-    imageAlt: "Cable drums stored in an industrial warehouse",
+    image: "/image3.webp",
+    imageAlt: "Actual industrial product dispatch and handling yard",
     points: ["Material readiness and staging", "Storage availability confirmed per enquiry"],
     icon: Warehouse,
   },
@@ -116,8 +116,8 @@ const services: {
     title: "Loading & Material Handling",
     description:
       "Coordinate loading requirements with the product type, handling method, and site conditions at pickup and delivery.",
-    image: "/images/logistics/photo-2.webp",
-    imageAlt: "Industrial cable drums staged for material handling",
+    image: "/image16.webp",
+    imageAlt: "Actual crane and workers handling long precast concrete products",
     points: ["Product-specific handling discussion", "Pickup and site access coordination"],
     icon: Forklift,
   },
@@ -125,8 +125,8 @@ const services: {
     title: "Delivery & Distribution",
     description:
       "Align dispatch details, delivery timing, and handover expectations with the project contact and receiving site.",
-    image: "/images/logistics/photo-3.webp",
-    imageAlt: "Cargo trucks prepared for industrial distribution",
+    image: "/image2.webp",
+    imageAlt: "Actual flatbed truck ready for precast concrete product dispatch",
     points: ["Dispatch and delivery coordination", "Receiving contact and handover details"],
     icon: MapPinned,
   },
@@ -146,8 +146,8 @@ const productGroups: {
     title: "PSC Poles Logistics",
     description:
       "Discuss a pole shipment with the length, quantity, pickup and delivery points, and site access details in hand.",
-    image: "/images/logistics/photo-2.webp",
-    imageAlt: "Warehouse image illustrating PSC pole transport coordination",
+    image: "/image8.webp",
+    imageAlt: "Actual finished concrete poles secured for transport",
     points: [
       "8-metre and 9-metre pole transportation planning",
       "Heavy-load vehicle requirement review",
@@ -161,8 +161,8 @@ const productGroups: {
     title: "AB Cable & Conductor Logistics",
     description:
       "Share cable or conductor packaging, drum dimensions, quantities, and destination requirements for a shipment review.",
-    image: "/images/logistics/photo-4.webp",
-    imageAlt: "Truck carrying secured cable drums",
+    image: "/image15.webp",
+    imageAlt: "Actual nighttime handling and loading of long industrial products",
     points: [
       "Cable drum transportation planning",
       "Conductor transportation coordination",
@@ -176,7 +176,7 @@ const productGroups: {
     title: "Winding Wires & Strips Logistics",
     description:
       "Plan handling and transport around the packaging, spool or coil format, quantity, and delivery requirements.",
-    image: "/images/logistics/photo-5.webp",
+    image: "/image4.webp",
     imageAlt: "Wire and winding material coils stored in a warehouse",
     points: [
       "Protective packaging and spool transportation",
@@ -562,8 +562,8 @@ export function LogisticsPage() {
     <main className="w-full overflow-hidden bg-white text-[#1A1614]">
       <section className="relative isolate min-h-[650px] overflow-hidden bg-[#0C1926] text-white lg:min-h-[710px]">
         <Image
-          src="/images/logistics/photo-0.webp"
-          alt="Illustrative long-load transport scene at an infrastructure site"
+          src="/image9.webp"
+          alt="Actual crane-assisted handling of long precast concrete products"
           fill
           priority
           sizes="100vw"
@@ -988,16 +988,16 @@ export function LogisticsPage() {
         <div className="mx-auto grid max-w-7xl items-center gap-9 lg:grid-cols-2 lg:gap-14">
           <figure className="relative min-h-[320px] overflow-hidden rounded-2xl bg-[#D9E1E7] sm:min-h-[430px]">
             <Image
-              src="/images/logistics/photo-1.webp"
-              alt="Cable drums stored in an industrial warehouse"
+              src="/image3.webp"
+              alt="Actual industrial truck dispatch and material handling"
               fill
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[#0C1926]/60 via-transparent to-transparent" aria-hidden="true" />
             <figcaption className="absolute bottom-4 left-5 right-5 text-xs leading-5 text-white/85">
-              Illustrative facility image; specific facilities and arrangements
-              are confirmed for each shipment.
+              Actual manufacturing and dispatch activity; shipment arrangements
+              are confirmed for each order.
             </figcaption>
           </figure>
           <div>

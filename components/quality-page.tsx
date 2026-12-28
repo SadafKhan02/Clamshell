@@ -28,36 +28,36 @@ const qualitySections = [
 ] as const;
 
 const poleTests = [
-  ["Transverse Load Testing", "Assesses the pole response to an applied transverse load.", "Structural verification", "pole-load-testing.webp"],
-  ["Deflection Testing", "Provides visual and measured deflection inspection under the applicable test setup.", "Deflection measurement", "pole-deflection-testing.webp"],
-  ["Concrete Compressive Strength Testing", "Concrete specimens are tested to evaluate compressive strength.", "Concrete quality", "concrete-compression.webp"],
-  ["Crack Inspection", "Crack presence and width are inspected under the applicable procedure.", "Surface integrity", "pole-crack-inspection.webp"],
-  ["Dimensional Inspection", "Pole length and key cross-sectional dimensions are verified.", "Dimensional control", "pole-dimensional-testing.webp"],
-  ["Prestressing Wire Quality", "Wire condition and material quality are inspected.", "Reinforcement quality", "prestressing-wire-testing.webp"],
-  ["Earthing Continuity Testing", "Electrical continuity provisions are inspected and tested where applicable.", "Earthing continuity", "pole-earthing-testing.webp"],
-  ["Surface Finish Inspection", "Surface condition, finish and visible defects are reviewed.", "Visual quality", "pole-surface-inspection.webp"],
+  ["Transverse Load Testing", "Assesses the pole response to an applied transverse load.", "Structural verification", "/image9.webp"],
+  ["Deflection Testing", "Provides visual and measured deflection inspection under the applicable test setup.", "Deflection measurement", "/image11.webp"],
+  ["Concrete Compressive Strength Testing", "Concrete specimens are tested to evaluate compressive strength.", "Concrete quality", "/image12.webp"],
+  ["Crack Inspection", "Crack presence and width are inspected under the applicable procedure.", "Surface integrity", "/image18.webp"],
+  ["Dimensional Inspection", "Pole length and key cross-sectional dimensions are verified.", "Dimensional control", "/image10.webp"],
+  ["Prestressing Wire Quality", "Wire condition and material quality are inspected.", "Reinforcement quality", "/image13.webp"],
+  ["Earthing Continuity Testing", "Electrical continuity provisions are inspected and tested where applicable.", "Earthing continuity", "/image1.webp"],
+  ["Surface Finish Inspection", "Surface condition, finish and visible defects are reviewed.", "Visual quality", "/image14.webp"],
 ] as const;
 
 const railTests = [
-  ["Weld Inspection", "Inspect applicable welded components for visible or detected defects.", "rail-weld-inspection.webp"],
-  ["Coating and Galvanization Inspection", "Inspect coating condition and thickness where applicable.", "rail-coating-testing.webp"],
-  ["Material Strength Testing", "Assess applicable steel material properties using verified test methods.", "rail-material-strength.webp"],
-  ["Dimensional Inspection", "Check rail pole dimensions and key structural measurements.", "rail-dimensional-testing.webp"],
-  ["Structural Performance Testing", "Inspect structural components under applicable project requirements.", "rail-structural-testing.webp"],
-  ["Visual and Surface Inspection", "Review finish, surface condition and visible defects.", "rail-surface-inspection.webp"],
+  ["Weld Inspection", "Inspect applicable welded components for visible or detected defects.", "/image16.webp"],
+  ["Coating and Galvanization Inspection", "Inspect coating condition and thickness where applicable.", "/image14.webp"],
+  ["Material Strength Testing", "Assess applicable steel material properties using verified test methods.", "/image10.webp"],
+  ["Dimensional Inspection", "Check rail pole dimensions and key structural measurements.", "/image11.webp"],
+  ["Structural Performance Testing", "Inspect structural components under applicable project requirements.", "/image9.webp"],
+  ["Visual and Surface Inspection", "Review finish, surface condition and visible defects.", "/image18.webp"],
 ] as const;
 
 const wireTabData = {
   Electrical: {
-    image: "electrical-testing.webp",
+    image: "/image13.webp",
     tests: ["Conductor DC resistance", "Electrical conductivity", "Continuity verification", "Dielectric withstand testing", "Electrical performance inspection"],
   },
   Mechanical: {
-    image: "mechanical-testing.webp",
+    image: "/image10.webp",
     tests: ["Tensile strength", "Elongation", "Conductor dimensions", "Wrapping test", "Bending test", "Surface inspection"],
   },
   Insulation: {
-    image: "insulation-testing.webp",
+    image: "/image18.webp",
     tests: ["Insulation thickness", "Insulation resistance", "Enamel coating integrity", "Heat resistance", "Surface quality"],
   },
 } as const;
@@ -126,7 +126,7 @@ export function QualityPage() {
       `}</style>
 
       <section className="relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[540px]">
-        <Image src="/images/quality/quality-hero.webp" alt="Industrial materials testing laboratory" fill priority sizes="100vw" className="object-cover" />
+        <Image src="/image18.webp" alt="Actual concrete casting operation used as a manufacturing quality reference" fill priority sizes="100vw" className="object-cover" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(12,25,31,.92),rgba(16,36,46,.62),rgba(12,25,31,.28))]" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_72%_42%,rgba(217,107,79,.15),transparent_28%)]" />
         <div className="relative mx-auto flex h-full max-w-[1440px] items-center px-4 sm:px-8 lg:px-[64px]">
@@ -163,12 +163,12 @@ export function QualityPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-12 lg:px-[64px]">
         <div className="grid gap-5 md:grid-cols-3">
           {[
-            ["Pole Testing", "Mechanical & Structural Testing", "/images/quality/pole-category.webp", "pole-testing"],
-            ["Rail Testing", "Structural Inspection", "/images/quality/rail-category.webp", "rail-testing"],
-            ["Wire Testing", "Electrical & Material Testing", "/images/quality/wire-category.webp", "wire-testing"],
+            ["Pole Testing", "Mechanical & Structural Testing", "/image11.webp", "pole-testing"],
+            ["Rail Testing", "Structural Inspection", "/image10.webp", "rail-testing"],
+            ["Wire Testing", "Electrical & Material Testing", "/image13.webp", "wire-testing"],
           ].map(([title, subtitle, image, id]) => (
             <button key={title} type="button" onClick={() => navigateTo(id)} className="quality-card group relative h-[260px] overflow-hidden rounded-[12px] border border-[#D96B4F]/45 text-left text-white">
-              <Image src={image} alt={`${title} inspection`} fill sizes="(max-width:768px) 100vw,33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+              <Image src={title === "Pole Testing" ? "/image11.webp" : title === "Rail Testing" ? "/image10.webp" : "/image13.webp"} alt={title === "Pole Testing" ? "Actual pole mould and dimensional layout" : title === "Rail Testing" ? "Actual structural mould preparation" : "Actual prestressing wire layout"} fill sizes="(max-width:768px) 100vw,33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_25%,rgba(12,25,31,.92)_100%)]" />
               <div className="absolute bottom-0 left-0 p-6">
                 <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B4F]">{subtitle}</p>
@@ -187,7 +187,7 @@ export function QualityPage() {
               <h2 className="mt-4 text-[38px] font-bold leading-[1.08] tracking-[-0.03em] sm:text-[48px]">From raw materials to finished products.</h2>
               <p className="mt-5 max-w-[600px] text-sm leading-7 text-[#6E635D]">Quality checks are applied across material selection, production, inspection and final dispatch. Product-specific requirements remain subject to approved drawings, available test records and project specifications.</p>
               <div className="relative mt-6 h-[260px] overflow-hidden rounded-[12px] border border-[#D96B4F]/30">
-                <Image src="/images/quality/quality-overview.webp" alt="Industrial quality assurance engineer inspecting materials" fill sizes="(max-width:1024px) 100vw,50vw" className="object-cover" />
+                <Image src="/image10.webp" alt="Actual mould dimensional layout under active manufacturing inspection" fill sizes="(max-width:1024px) 100vw,50vw" className="object-cover" />
               </div>
             </div>
             <div className="grid gap-3">
@@ -213,7 +213,7 @@ export function QualityPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">PSC POLE QUALITY</p>
           <h2 className="mt-4 text-[38px] font-bold tracking-[-0.03em] sm:text-[48px]">PSC Pole Testing</h2>
           <div className="relative mt-6 h-[320px] overflow-hidden rounded-[12px] border border-[#D96B4F]/35 sm:h-[390px]">
-            <Image src="/images/quality/pole-load-testing.webp" alt="PSC concrete pole transverse load testing illustration" fill sizes="100vw" className="object-cover" />
+            <Image src="/image11.webp" alt="Actual precast concrete mould bed and dimensional production setup" fill sizes="100vw" className="object-cover" />
             <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(12,25,31,.7))]" />
           </div>
 
@@ -236,7 +236,7 @@ export function QualityPage() {
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {poleTests.map(([title, description, purpose, image]) => (
               <article key={title} className="quality-card overflow-hidden rounded-[12px] border border-[#D96B4F]/30 bg-[#2C2522]">
-                <div className="relative h-[150px]"><Image src={`/images/quality/${image}`} alt={title} fill sizes="(max-width:768px) 100vw,25vw" className="object-cover transition-transform duration-700 hover:scale-[1.035]" /></div>
+                <div className="relative h-[150px]"><Image src={image} alt={title} fill sizes="(max-width:768px) 100vw,25vw" className="object-cover transition-transform duration-700 hover:scale-[1.035]" /></div>
                 <div className="p-5"><Gauge className="h-6 w-6 text-[#D96B4F]" /><h3 className="mt-3 text-sm font-bold">{title}</h3><p className="mt-2 text-xs leading-5 text-[#C8B4A2]">{description}</p><p className="mt-3 text-[9px] font-bold uppercase tracking-[0.12em] text-[#D96B4F]">Applicable purpose: {purpose}</p></div>
               </article>
             ))}
@@ -257,11 +257,11 @@ export function QualityPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">RAIL POLE QUALITY</p>
           <h2 className="mt-4 text-[38px] font-bold tracking-[-0.03em] sm:text-[48px]">Rail Pole Testing</h2>
           <p className="mt-2 text-sm font-semibold text-[#6E635D]">Structural Integrity &amp; Dimensional Control</p>
-          <div className="relative mt-6 h-[300px] overflow-hidden rounded-[12px] sm:h-[360px]"><Image src="/images/quality/rail-testing-hero.webp" alt="Railway electrification infrastructure" fill sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(12,25,31,.65))]" /></div>
+          <div className="relative mt-6 h-[300px] overflow-hidden rounded-[12px] sm:h-[360px]"><Image src="/image10.webp" alt="Actual structural mould and dimensional preparation work" fill sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(12,25,31,.65))]" /></div>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {railTests.map(([title, description, image]) => (
               <article key={title} className="overflow-hidden rounded-[12px] border border-[#D96B4F]/35 bg-white shadow-[0_8px_24px_rgba(26,22,20,.07)]">
-                <div className="relative h-[170px]"><Image src={`/images/quality/${image}`} alt={title} fill sizes="(max-width:768px)100vw,33vw" className="object-cover transition-transform duration-700 hover:scale-[1.035]" /></div>
+                <div className="relative h-[170px]"><Image src={image} alt={title} fill sizes="(max-width:768px)100vw,33vw" className="object-cover transition-transform duration-700 hover:scale-[1.035]" /></div>
                 <div className="p-5"><h3 className="text-sm font-bold">{title}</h3><p className="mt-2 text-xs leading-5 text-[#6E635D]">{description}</p></div>
               </article>
             ))}
@@ -280,7 +280,7 @@ export function QualityPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">WIRE &amp; CABLE QUALITY</p>
           <h2 className="mt-4 text-[38px] font-bold tracking-[-0.03em] sm:text-[48px]">Wire &amp; Cable Testing</h2>
           <p className="mt-2 text-sm text-[#C8B4A2]">Electrical Performance. Measurable Quality.</p>
-          <div className="relative mt-6 h-[300px] overflow-hidden rounded-[12px] sm:h-[360px]"><Image src="/images/quality/wire-testing-hero.webp" alt="Wire and cable testing laboratory" fill sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(12,25,31,.72))]" /></div>
+          <div className="relative mt-6 h-[300px] overflow-hidden rounded-[12px] sm:h-[360px]"><Image src="/image13.webp" alt="Actual prestressing and reinforcement wire layout" fill sizes="100vw" className="object-cover" /><div className="absolute inset-0 bg-[linear-gradient(180deg,transparent,rgba(12,25,31,.72))]" /></div>
 
           <div className="mt-6">
             <div className="flex flex-wrap gap-2">
@@ -289,7 +289,7 @@ export function QualityPage() {
               ))}
             </div>
             <div className="mt-4 grid items-stretch gap-5 rounded-[12px] border border-[#D96B4F]/30 bg-[#2C2522] p-5 md:grid-cols-[42%_58%]">
-              <div className="relative min-h-[260px] overflow-hidden rounded-[8px]"><Image src={`/images/quality/${wireTabData[wireTab].image}`} alt={`${wireTab} wire testing equipment`} fill sizes="(max-width:768px)100vw,42vw" className="object-cover" /></div>
+              <div className="relative min-h-[260px] overflow-hidden rounded-[8px]"><Image src={wireTabData[wireTab].image} alt={`${wireTab} actual manufacturing and material reference`} fill sizes="(max-width:768px)100vw,42vw" className="object-cover" /></div>
               <div><p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B4F]">{wireTab} Testing</p><ul className="mt-4 grid gap-3 sm:grid-cols-2">{wireTabData[wireTab].tests.map((test) => <li key={test} className="flex items-start gap-2 text-xs text-[#C8B4A2]"><CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#D96B4F]" />{test}</li>)}</ul></div>
             </div>
           </div>
@@ -334,9 +334,9 @@ export function QualityPage() {
           <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">TESTING EQUIPMENT GALLERY</p>
           <h2 className="mt-3 text-[38px] font-bold tracking-[-0.03em]">Inspection &amp; Testing Equipment</h2>
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {[["Universal testing machine","universal-testing-machine.webp"],["Concrete compression testing machine","concrete-compression.webp"],["Electrical resistance testing instrument","electrical-resistance-meter.webp"],["Cable insulation inspection equipment","insulation-testing.webp"],["Precision digital caliper","digital-caliper.webp"],["Coating thickness inspection equipment","rail-coating-testing.webp"]].map(([title,image]) => (
-              <button key={title} type="button" onClick={() => setLightbox(`/images/quality/${image}`)} className="group overflow-hidden rounded-[12px] border border-[#D96B4F]/30 bg-white text-left">
-                <div className="relative h-[210px]"><Image src={`/images/quality/${image}`} alt={title} fill sizes="(max-width:768px)100vw,33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" /><Expand className="absolute right-3 top-3 h-8 w-8 rounded-[7px] border border-white/40 bg-[#1A1614]/80 p-2 text-white" /></div>
+            {[["Mould dimensional setup","/image10.webp"],["Concrete casting operation","/image12.webp"],["Prestressing wire layout","/image13.webp"],["In-process concrete placement","/image18.webp"],["Crane-assisted handling","/image9.webp"],["Finished-product dispatch","/image8.webp"]].map(([title,image]) => (
+              <button key={title} type="button" onClick={() => setLightbox(image)} className="group overflow-hidden rounded-[12px] border border-[#D96B4F]/30 bg-white text-left">
+                <div className="relative h-[210px]"><Image src={image} alt={title} fill sizes="(max-width:768px)100vw,33vw" className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" /><Expand className="absolute right-3 top-3 h-8 w-8 rounded-[7px] border border-white/40 bg-[#1A1614]/80 p-2 text-white" /></div>
                 <p className="p-4 text-sm font-bold">{title}</p>
               </button>
             ))}

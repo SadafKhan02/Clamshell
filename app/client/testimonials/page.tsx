@@ -55,8 +55,8 @@ export default function TestimonialsPage() {
 
       <section className="relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[580px]">
         <Image
-          src="/images/about/hero-industrial.webp"
-          alt="Industrial manufacturing facility"
+          src="/image1.webp"
+          alt="Actual Clamshell manufacturing yard and steel mould infrastructure"
           fill
           priority
           sizes="100vw"

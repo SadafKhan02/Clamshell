@@ -116,8 +116,8 @@ export function AboutPage() {
 
       <section className="relative h-[380px] overflow-hidden sm:h-[440px] lg:h-[550px]">
         <Image
-          src="/images/about/company-overview.webp"
-          alt="Engineers inspecting manufacturing equipment"
+          src="/image1.webp"
+          alt="Actual steel mould and casting infrastructure at the Clamshell manufacturing yard"
           fill
           priority
           sizes="100vw"
@@ -211,8 +211,8 @@ export function AboutPage() {
               <div className="absolute bottom-0 right-0 h-[82%] w-[82%] bg-[#D96B4F]" />
               <div className="metal-frame relative h-[300px] overflow-hidden sm:h-[380px] lg:h-[440px]">
                 <Image
-                  src="/images/about/company-overview.webp"
-                  alt="Engineer inspecting a precast concrete utility pole facility"
+                  src="/image18.webp"
+                  alt="Actual workers carrying out precast concrete pole manufacturing operations"
                   fill
                   sizes="(max-width: 1024px) 100vw, 48vw"
                   className="object-cover transition-transform duration-700 hover:scale-[1.035]"
@@ -248,8 +248,8 @@ export function AboutPage() {
 
       <section className="relative h-[220px] overflow-hidden sm:h-[280px] lg:h-[320px]">
         <Image
-          src="/images/about/mission-manufacturing.webp"
-          alt="Industrial logistics yard with trucks and infrastructure"
+          src="/image17.webp"
+          alt="Actual concrete casting and mould assembly operations at the manufacturing site"
           fill
           sizes="100vw"
           className="object-cover"
@@ -266,8 +266,8 @@ export function AboutPage() {
           <div className="grid items-center gap-8 lg:grid-cols-2 lg:gap-10">
             <div className="metal-frame relative h-[300px] overflow-hidden sm:h-[380px] lg:h-[400px]">
               <Image
-                src="/images/about/company-history.webp"
-                alt="Industrial steel wire manufacturing workshop"
+                src="/image7.webp"
+                alt="Actual reinforced mould bed and prestressing layout at the production site"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 hover:scale-[1.035]"
@@ -318,24 +318,24 @@ export function AboutPage() {
           <div className="mt-8 grid gap-5 lg:grid-cols-2">
             {[
               {
-                image: "/images/about/mission-manufacturing.webp",
+                image: "/image12.webp",
                 icon: Target,
                 number: "01",
                 label: "OUR PURPOSE",
                 title: "Our Mission",
                 text: "To deliver high-quality infrastructure and manufacturing solutions through engineering expertise, responsible practices and customer-focused innovation.",
                 bottom: "PURPOSE IN ACTION",
-                alt: "Advanced automated industrial manufacturing machinery",
+                alt: "Actual concrete placement and PSC pole casting operations",
               },
               {
-                image: "/images/about/vision-infrastructure.webp",
+                image: "/image9.webp",
                 icon: Eye,
                 number: "02",
                 label: "OUR AMBITION",
                 title: "Our Vision",
                 text: "To be a trusted name in infrastructure engineering, recognised for quality, innovation, reliability and sustainable value creation.",
                 bottom: "FOCUSED ON THE FUTURE",
-                alt: "Electrical transmission towers and infrastructure at sunset",
+                alt: "Actual crane handling of long precast concrete components",
               },
             ].map(({ image, icon: Icon, number, label, title, text, bottom, alt }) => (
               <article
@@ -394,8 +394,8 @@ export function AboutPage() {
 
       <section className="relative h-[280px] overflow-hidden sm:h-[300px] lg:h-[330px]">
         <Image
-          src="/images/about/cta-power-infrastructure.webp"
-          alt="Modern electrical power infrastructure at golden sunset"
+          src="/image2.webp"
+          alt="Actual night dispatch of precast concrete poles by flatbed truck"
           fill
           sizes="100vw"
           className="object-cover"

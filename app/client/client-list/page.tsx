@@ -53,8 +53,8 @@ export default function ClientListPage() {
 
       <section className="relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[580px]">
         <Image
-          src="/images/about/vision-infrastructure.webp"
-          alt="Electrical transmission infrastructure"
+          src="/image9.webp"
+          alt="Actual crane handling of long concrete manufacturing components"
           fill
           priority
           sizes="100vw"

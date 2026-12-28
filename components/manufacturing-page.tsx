@@ -354,7 +354,7 @@ export function ManufacturingPage() {
         className="relative isolate overflow-hidden bg-[#1A1614] text-white"
       >
         <Image
-          src="/hero1.jpeg"
+          src="/image1.webp"
           alt=""
           fill
           priority

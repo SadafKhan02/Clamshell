@@ -12,6 +12,14 @@ export default function GalleryPage() {
     ["/rail-pole.avif", "General Rail Pole reference"],
     ["/conductor-cable.jpg", "Proposed conductor and cable reference"],
     ["/strip-wire.jpg", "Proposed winding strip reference"],
+    ["/image1.webp", "Steel mould and casting infrastructure"],
+    ["/image12.webp", "Concrete placement at the casting bed"],
+    ["/image18.webp", "In-process precast concrete production"],
+    ["/image9.webp", "Crane-assisted concrete component handling"],
+    ["/image2.webp", "Nighttime product dispatch"],
+    ["/image8.webp", "Finished long products secured for transport"],
+    ["/image13.webp", "Prestressing wire layout"],
+    ["/image17.webp", "Mould assembly and casting setup"],
   ];
   return (
     <main className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">

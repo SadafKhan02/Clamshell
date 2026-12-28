@@ -132,8 +132,8 @@ export function ContactSection({
 
       <section className="relative h-[420px] overflow-hidden sm:h-[520px] lg:h-[580px]">
         <Image
-          src="/images/about/mission-manufacturing.webp"
-          alt="Industrial manufacturing and infrastructure facility"
+          src="/image1.webp"
+          alt="Actual manufacturing yard with steel moulds and casting infrastructure"
           fill
           priority
           sizes="100vw"
@@ -198,8 +198,8 @@ export function ContactSection({
           <aside className="overflow-hidden rounded-[14px] border border-[#D96B4F]/35 bg-[#2C2522] text-white shadow-[0_16px_38px_rgba(26,22,20,.12)]">
             <div className="relative h-[190px] overflow-hidden">
               <Image
-                src="/images/about/cta-power-infrastructure.webp"
-                alt="Clamshell corporate infrastructure"
+                src="/image17.webp"
+                alt="Actual concrete pole casting operations"
                 fill
                 sizes="(max-width: 1024px) 100vw, 38vw"
                 className="object-cover transition-transform duration-700 hover:scale-[1.035]"
