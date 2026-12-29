@@ -11,10 +11,12 @@ import {
   Layers3,
   ShieldCheck,
   Zap,
+  X,
   ZoomIn,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { acsrProducts, type AcsrProduct } from "@/data/acsr-products";
+import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 
 const navItems = [
   { id: "range", label: "Product range" },
@@ -29,18 +31,18 @@ function formatNumber(value: number, digits = 2) {
 
 function SpecificationTable({ product }: { product: AcsrProduct }) {
   const rows = [
-    ["Product Name", "â€”", product.name],
-    ["Nominal Aluminium Area", "mmÂ²", formatNumber(product.nominalArea, 0)],
+    ["Product Name", "—", product.name],
+    ["Nominal Aluminium Area", "mm²", formatNumber(product.nominalArea, 0)],
     ["Aluminium Strands", "Nos.", String(product.aluminiumStrands)],
     ["Steel Strands", "Nos.", String(product.steelStrands)],
-    ["Strand Configuration", "â€”", `${product.aluminiumStrands} Aluminium / ${product.steelStrands} Steel`],
+    ["Strand Configuration", "—", `${product.aluminiumStrands} Aluminium / ${product.steelStrands} Steel`],
     ["Aluminium Wire Diameter", "mm", formatNumber(product.aluminiumWireDiameter)],
     ["Steel Wire Diameter", "mm", formatNumber(product.steelWireDiameter)],
     ["Overall Conductor Diameter", "mm", formatNumber(product.overallDiameter)],
-    ["DC Resistance at 20Â°C", "Î©/km", formatNumber(product.resistance, product.resistance < 1 ? 3 : 3)],
+    ["DC Resistance at 20°C", "Ω/km", formatNumber(product.resistance, product.resistance < 1 ? 3 : 3)],
     ["Minimum Breaking Load", "kN", product.breakingLoad === null ? "To be confirmed" : formatNumber(product.breakingLoad)],
     ["Conductor Mass", "kg/km", "To be confirmed"],
-    ["Applicable Standard", "â€”", "To be confirmed"],
+    ["Applicable Standard", "—", "To be confirmed"],
   ];
 
   return (
@@ -78,7 +80,7 @@ function MobileSpecifications({ product }: { product: AcsrProduct }) {
     ["Aluminium Wire Diameter", `${formatNumber(product.aluminiumWireDiameter)} mm`],
     ["Steel Wire Diameter", `${formatNumber(product.steelWireDiameter)} mm`],
     ["Overall Diameter", `${formatNumber(product.overallDiameter)} mm`],
-    ["DC Resistance at 20Â°C", `${formatNumber(product.resistance, 3)} Î©/km`],
+    ["DC Resistance at 20°C", `${formatNumber(product.resistance, 3)} Ω/km`],
     ["Minimum Breaking Load", product.breakingLoad === null ? "To be confirmed" : `${formatNumber(product.breakingLoad)} kN`],
   ];
   return (
@@ -90,6 +92,174 @@ function MobileSpecifications({ product }: { product: AcsrProduct }) {
         </div>
       ))}
     </dl>
+  );
+}
+
+type ProductGalleryImage = {
+  src: string;
+  alt: string;
+  label: string;
+};
+
+function ProductImageGallery({ product }: { product: AcsrProduct }) {
+  const [activeImage, setActiveImage] = useState<ProductGalleryImage | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+
+    if (activeImage && !dialog.open) {
+      dialog.showModal();
+    } else if (!activeImage && dialog.open) {
+      dialog.close();
+    }
+  }, [activeImage]);
+
+  return (
+    <section className="space-y-3" aria-label={`${product.name} image gallery`}>
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1.5fr_.9fr]">
+        <button
+          type="button"
+          onClick={() => setActiveImage({
+            src: product.productImage,
+            alt: `${product.name} ACSR conductor product photo`,
+            label: `${product.name} product photo`,
+          })}
+          aria-label={`View larger ${product.name} conductor photo`}
+          className="group relative block aspect-[4/3] overflow-hidden rounded-[14px] border border-[#E3D7C8] bg-[#F6F1EC] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F] sm:aspect-[4/5] lg:aspect-[4/3]"
+        >
+          <Image
+            src={product.productImage}
+            alt={`${product.name} ACSR conductor product photo`}
+            fill
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 55vw, 40vw"
+            className="object-contain p-3 transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#4A2D1A] shadow-sm">
+            Product photo
+          </span>
+          <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#4A2D1A] shadow-sm">
+            <ZoomIn className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </button>
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
+          <button
+            type="button"
+            onClick={() => setActiveImage({
+              src: product.closeupImage,
+              alt: `${product.name} illustrative metallic strand close-up`,
+              label: `${product.name} strand detail`,
+            })}
+            aria-label={`View larger ${product.name} strand detail`}
+            className="group relative block aspect-[4/3] overflow-hidden rounded-[14px] border border-[#E3D7C8] bg-[#F6F1EC] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F]"
+          >
+            <Image
+              src={product.closeupImage}
+              alt={`${product.name} illustrative metallic strand close-up`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 30vw, 24vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-[#4A2D1A]/85 px-2 py-2 text-center text-[10px] font-bold text-white">
+              Strand detail
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveImage({
+              src: product.crossSectionImage,
+              alt: `${product.name} strand-count cross-section: ${product.aluminiumStrands} aluminium and ${product.steelStrands} steel`,
+              label: `${product.name} cross-section`,
+            })}
+            aria-label={`View larger ${product.name} cross-section`}
+            className="group relative block aspect-[4/3] overflow-hidden rounded-[14px] border border-[#E3D7C8] bg-[#F6F1EC] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F]"
+          >
+            <Image
+              src={product.crossSectionImage}
+              alt={`${product.name} strand-count cross-section: ${product.aluminiumStrands} aluminium and ${product.steelStrands} steel`}
+              fill
+              sizes="(max-width: 640px) 50vw, (max-width: 1024px) 30vw, 24vw"
+              className="object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+            />
+            <span className="absolute inset-x-0 bottom-0 bg-[#4A2D1A]/85 px-2 py-2 text-center text-[10px] font-bold text-white">
+              {product.aluminiumStrands} Al / {product.steelStrands} Steel cross-section
+            </span>
+          </button>
+        </div>
+      </div>
+      <article className="overflow-hidden rounded-[14px] border border-[#E3D7C8] bg-white">
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[#E3D7C8] px-4 py-3">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#D96B4F]">Technical drawing</p>
+            <h3 className="mt-1 text-sm font-black text-[#4A2D1A]">
+              {product.name} · {product.nominalArea} mm²
+            </h3>
+          </div>
+          <p className="text-xs font-bold text-[#6E635D]">
+            {product.aluminiumStrands} Al / {product.steelStrands} Steel · Ø {formatNumber(product.overallDiameter)} mm
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={() => setActiveImage({
+            src: product.technicalDrawingImage,
+            alt: `${product.name} technical drawing showing strand configuration, wire diameters, and overall diameter ${formatNumber(product.overallDiameter)} millimetres`,
+            label: `${product.name} dimension drawing`,
+          })}
+          aria-label={`View larger ${product.name} dimension drawing`}
+          className="group relative block aspect-[16/8] w-full bg-[#FBF7F2] text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F]"
+        >
+          <Image
+            src={product.technicalDrawingImage}
+            alt={`${product.name} technical drawing showing strand configuration, wire diameters, and overall diameter ${formatNumber(product.overallDiameter)} millimetres`}
+            fill
+            sizes="(max-width: 640px) 100vw, 50vw"
+            className="object-contain p-2 transition-transform duration-300 group-hover:scale-[1.02]"
+          />
+          <span className="absolute bottom-2 right-2 rounded-full bg-white/95 p-2 text-[#4A2D1A] shadow-sm">
+            <ZoomIn className="h-4 w-4" aria-hidden="true" />
+          </span>
+        </button>
+        <p className="px-4 py-2 text-[10px] leading-4 text-[#6E635D]">
+          Illustrative drawing based on the listed reference dimensions; confirm against approved product documentation.
+        </p>
+      </article>
+      <dialog
+        ref={dialogRef}
+        aria-label={activeImage?.label ?? `${product.name} image preview`}
+        className="fixed inset-0 m-0 h-full w-full max-w-none overflow-y-auto border-0 bg-transparent p-3 text-white backdrop:bg-[#1A1614]/85 sm:p-6"
+        onClose={() => setActiveImage(null)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        {activeImage && (
+          <div className="relative mx-auto flex min-h-full w-full max-w-5xl items-center justify-center">
+            <div className="w-full overflow-hidden rounded-2xl border border-white/20 bg-[#201810] shadow-2xl">
+              <div className="relative h-[min(78vh,70vw)] min-h-[260px] w-full bg-[#201810]">
+                <Image
+                  src={activeImage.src}
+                  alt={activeImage.alt}
+                  fill
+                  sizes="(max-width: 768px) 96vw, 80vw"
+                  className="object-contain p-4"
+                />
+                <button
+                  type="button"
+                  onClick={() => dialogRef.current?.close()}
+                  aria-label="Close image"
+                  className="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-white text-[#4A2D1A] shadow-lg transition-colors hover:bg-[#F6F1EC] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F]"
+                >
+                  <X className="h-5 w-5" aria-hidden="true" />
+                </button>
+              </div>
+              <p className="px-5 py-3 text-sm font-bold text-white">{activeImage.label}</p>
+            </div>
+          </div>
+        )}
+      </dialog>
+    </section>
   );
 }
 
@@ -156,7 +326,7 @@ export function AcsrCatalogue() {
             </div>
           </div>
           <figure className="relative aspect-[4/3] w-full overflow-hidden bg-[#F6F1EC] sm:aspect-[16/9] lg:absolute lg:inset-y-0 lg:right-0 lg:aspect-auto lg:h-full lg:w-[48%] lg:[clip-path:polygon(25%_0,100%_0,100%_100%,0_100%)]">
-            <Image src="/images/conductors/hero/acsr-closeup.webp" alt="Close-up photograph of a bare stranded ACSR conductor with a steel reinforcing core" fill priority loading="eager" sizes="(min-width: 1024px) 48vw, 100vw" className="object-contain p-5 lg:p-10" />
+            <Image src="/images/conductors/hero/acsr-hero.webp" alt="Overhead bare transmission conductors supported by a bundle spacer" fill priority loading="eager" sizes="(min-width: 1024px) 48vw, 100vw" className="object-cover object-center" />
           </figure>
         </div>
         <div aria-label="ACSR product size highlights" className="border-y border-[#E3D7C8] bg-white">
@@ -164,7 +334,7 @@ export function AcsrCatalogue() {
             {acsrProducts.map((product) => (
               <Link key={product.slug} href={`#${product.slug}`} className="border-r border-[#E3D7C8] px-3 first:pl-0 last:border-r-0">
                 <p className="text-[10px] font-bold uppercase tracking-wide text-[#6E635D]">{product.name}</p>
-                <p className="mt-1 text-lg font-black text-[#4A2D1A]">{product.nominalArea} <span className="text-xs text-[#D96B4F]">mmÂ²</span></p>
+                <p className="mt-1 text-lg font-black text-[#4A2D1A]">{product.nominalArea} <span className="text-xs text-[#D96B4F]">mm²</span></p>
               </Link>
             ))}
           </div>
@@ -190,12 +360,12 @@ export function AcsrCatalogue() {
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
             {acsrProducts.map((product) => (
               <Link key={product.slug} href={`#${product.slug}`} className="group overflow-hidden rounded-[14px] border border-[#E3D7C8] bg-white shadow-[0_8px_24px_rgba(16,42,67,.06)] transition hover:-translate-y-1 hover:border-[#D96B4F]/50 hover:shadow-[0_16px_32px_rgba(16,42,67,.12)]">
-                <div className="relative aspect-[4/3] bg-[#F6F1EC] p-5">
-                  <Image src={product.crossSectionImage} alt={`${product.name} ACSR conductor cross-section illustration`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-contain p-4 transition-transform duration-300 group-hover:scale-105" />
+                <div className="relative aspect-[4/3] bg-[#F6F1EC] p-3">
+                  <Image src={product.productImage} alt={`${product.name} ACSR conductor product photo`} fill sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 16vw" className="object-contain p-2 transition-transform duration-300 group-hover:scale-105" />
                 </div>
                 <div className="p-4">
                   <p className="text-lg font-black text-[#4A2D1A]">{product.name}</p>
-                  <p className="mt-1 text-2xl font-black text-[#D96B4F]">{product.nominalArea} <span className="text-xs">mmÂ²</span></p>
+                  <p className="mt-1 text-2xl font-black text-[#D96B4F]">{product.nominalArea} <span className="text-xs">mm²</span></p>
                   <p className="mt-2 text-xs text-[#6E635D]">{product.aluminiumStrands} Aluminium / {product.steelStrands} Steel</p>
                   <span className="mt-4 inline-flex items-center gap-1 text-xs font-bold text-[#4A2D1A]">View Specifications <ArrowRight className="h-3.5 w-3.5" /></span>
                 </div>
@@ -235,17 +405,11 @@ export function AcsrCatalogue() {
         <section key={product.slug} id={product.slug} className={`scroll-mt-36 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 ${index % 2 ? "bg-[#FBF7F2]" : "bg-white"}`}>
           <div className="mx-auto max-w-7xl">
             <div className={`grid items-center gap-8 lg:grid-cols-2 lg:gap-12 ${index % 2 ? "lg:[&>*:first-child]:order-2" : ""}`}>
-              <div className="relative overflow-hidden rounded-[16px] border border-[#E3D7C8] bg-[#F6F1EC] p-4 sm:p-6">
-                <div className="absolute left-4 top-4 z-10 rounded-full bg-[#4A2D1A] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-white">Illustrative representation</div>
-                <Image src={product.crossSectionImage} alt={`${product.name} ACSR conductor with ${product.aluminiumStrands} aluminium and ${product.steelStrands} steel strands`} width={720} height={720} className="aspect-square h-auto w-full object-contain" />
-                <button type="button" className="absolute bottom-4 right-4 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E3D7C8] bg-white text-[#4A2D1A] shadow-sm" aria-label={`Zoom ${product.name} cross-section drawing`} onClick={() => window.open(product.crossSectionImage, "_blank", "noopener,noreferrer")}>
-                  <ZoomIn className="h-4 w-4" />
-                </button>
-              </div>
+              <ProductImageGallery product={product} />
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D96B4F]">ACSR conductor â€¢ {String(index + 1).padStart(2, "0")}</p>
+                <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D96B4F]">ACSR conductor • {String(index + 1).padStart(2, "0")}</p>
                 <h2 className="mt-3 text-3xl font-black tracking-tight text-[#4A2D1A] sm:text-4xl">{product.name} ACSR Conductor</h2>
-                <p className="mt-3 text-xl font-black text-[#D96B4F]">{product.nominalArea} mmÂ² <span className="text-sm font-bold text-[#6E635D]">Nominal aluminium area</span></p>
+                <p className="mt-3 text-xl font-black text-[#D96B4F]">{product.nominalArea} mm² <span className="text-sm font-bold text-[#6E635D]">Nominal aluminium area</span></p>
                 <p className="mt-5 max-w-xl text-sm leading-7 text-[#6E635D]">
                   The {product.name} ACSR conductor uses {product.aluminiumStrands} aluminium outer strands with {product.steelStrands} galvanised steel {product.steelStrands === 1 ? "core strand" : "core strands"} in a concentric stranded construction.
                 </p>
@@ -264,7 +428,21 @@ export function AcsrCatalogue() {
                 <div className="mt-6 hidden md:block"><SpecificationTable product={product} /></div>
                 <div className="mt-6 md:hidden"><MobileSpecifications product={product} /></div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link href={`/contact?product=Conductor&variant=${encodeURIComponent(`${product.name} - ${product.nominalArea} mmÂ²`)}`} className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-[#D96B4F] px-5 text-sm font-bold text-white transition hover:bg-[#C4573B]">Request Quotation</Link>
+                  <a
+                    href={buildWhatsAppHref([
+                      "Hello, I would like to request a quotation for:",
+                      `Product: ${product.name} ACSR conductor`,
+                      `Nominal aluminium area: ${product.nominalArea} mm²`,
+                      `Strand configuration: ${product.aluminiumStrands} aluminium / ${product.steelStrands} steel`,
+                      `Overall diameter: ${formatNumber(product.overallDiameter)} mm`,
+                      "Please share pricing and availability.",
+                    ].join("\n"))}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-12 items-center justify-center rounded-[10px] bg-[#D96B4F] px-5 text-sm font-bold text-white transition hover:bg-[#C4573B]"
+                  >
+                    Request Quotation
+                  </a>
                   <Link href="/contact?product=Conductor&variant=Technical%20Documentation" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] border border-[#E3D7C8] bg-white px-5 text-sm font-bold text-[#4A2D1A] transition hover:border-[#D96B4F]">
                     <Download className="h-4 w-4" /> Request Datasheet
                   </Link>
@@ -299,13 +477,13 @@ export function AcsrCatalogue() {
                 {acsrProducts.map((product, index) => (
                   <tr key={product.slug} className={index % 2 ? "bg-[#F7F9FB]" : "bg-white"}>
                     <th scope="row" className="px-4 py-3.5 font-black text-[#4A2D1A]">{product.name}</th>
-                    <td className="px-4 py-3.5">{product.nominalArea} mmÂ²</td>
+                    <td className="px-4 py-3.5">{product.nominalArea} mm²</td>
                     <td className="px-4 py-3.5">{product.aluminiumStrands}</td>
                     <td className="px-4 py-3.5">{product.steelStrands}</td>
                     <td className="px-4 py-3.5">{formatNumber(product.aluminiumWireDiameter)} mm</td>
                     <td className="px-4 py-3.5">{formatNumber(product.steelWireDiameter)} mm</td>
                     <td className="px-4 py-3.5">{formatNumber(product.overallDiameter)} mm</td>
-                    <td className="px-4 py-3.5">{formatNumber(product.resistance, 3)} Î©/km</td>
+                    <td className="px-4 py-3.5">{formatNumber(product.resistance, 3)} Ω/km</td>
                     <td className="px-4 py-3.5 font-bold">{product.breakingLoad === null ? "To be confirmed" : `${formatNumber(product.breakingLoad)} kN`}</td>
                   </tr>
                 ))}

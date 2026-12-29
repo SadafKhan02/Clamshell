@@ -12,6 +12,7 @@ import { ProductHero } from "@/components/product-hero";
 import { ProductCard } from "@/components/product-card";
 import { ProductImageViewer } from "@/components/product-image-viewer";
 import { PscPoleProductPage } from "@/components/psc-pole-product-page";
+import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
   type ProductEntry,
@@ -55,6 +56,13 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
     product.technicalDrawing === undefined
       ? product.details.applications
       : [];
+  const quotationHref = buildWhatsAppHref([
+    "Hello, I would like to request a quotation.",
+    `Product: ${product.name}`,
+    `Category: ${product.details.categoryLabel}`,
+    ...technicalSpecifications.map(({ label, value }) => `${label}: ${value}`),
+    "Please share pricing and availability.",
+  ].join("\n"));
 
   return (
     <div className="w-full bg-[#FDFBF9]">
@@ -458,13 +466,15 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
               {product.details.ctaDescription}
             </p>
           </div>
-          <Link
-            href={`/contact?product=${encodeURIComponent(product.category === "poles" ? (product.details.categoryLabel === "Rail Poles" ? "Rail Poles" : "PSC Poles") : product.name)}&variant=${encodeURIComponent(product.name)}`}
+          <a
+            href={quotationHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#D96B4F] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#331E11] motion-reduce:transition-none"
           >
             {product.details.ctaLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </section>
 

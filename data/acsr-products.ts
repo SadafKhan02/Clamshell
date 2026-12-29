@@ -11,7 +11,10 @@ export type AcsrProduct = {
   breakingLoad: number | null;
   conductorMass: null;
   standard: "To be confirmed";
+  productImage: string;
+  closeupImage: string;
   crossSectionImage: string;
+  technicalDrawingImage: string;
 };
 
 export const acsrProducts: AcsrProduct[] = [
@@ -28,7 +31,10 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: 3.97,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/mole.png",
+    closeupImage: "/images/conductors/products/mole/closeup.svg",
     crossSectionImage: "/images/conductors/products/mole/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/mole/technical-drawing.svg",
   },
   {
     name: "Squirrel",
@@ -43,7 +49,10 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: null,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/squirell.png",
+    closeupImage: "/images/conductors/products/squirrel/closeup.svg",
     crossSectionImage: "/images/conductors/products/squirrel/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/squirrel/technical-drawing.svg",
   },
   {
     name: "Weasel",
@@ -58,7 +67,10 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: 11.12,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/weasel.png",
+    closeupImage: "/images/conductors/products/weasel/closeup.svg",
     crossSectionImage: "/images/conductors/products/weasel/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/weasel/technical-drawing.svg",
   },
   {
     name: "Rabbit",
@@ -73,7 +85,10 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: 18.25,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/rabbit.png",
+    closeupImage: "/images/conductors/products/rabbit/closeup.svg",
     crossSectionImage: "/images/conductors/products/rabbit/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/rabbit/technical-drawing.svg",
   },
   {
     name: "Raccoon",
@@ -88,7 +103,10 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: 26.91,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/racconn.png",
+    closeupImage: "/images/conductors/products/raccoon/closeup.svg",
     crossSectionImage: "/images/conductors/products/raccoon/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/raccoon/technical-drawing.svg",
   },
   {
     name: "Dog",
@@ -103,6 +121,9 @@ export const acsrProducts: AcsrProduct[] = [
     breakingLoad: 32.41,
     conductorMass: null,
     standard: "To be confirmed",
+    productImage: "/dog.png",
+    closeupImage: "/images/conductors/products/dog/closeup.svg",
     crossSectionImage: "/images/conductors/products/dog/cross-section.svg",
+    technicalDrawingImage: "/images/conductors/products/dog/technical-drawing.svg",
   },
 ];
