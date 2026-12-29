@@ -203,7 +203,7 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
             <div className="mt-8 rounded-3xl border border-[#E3D7C8] bg-white p-5 sm:p-8">
               <h3 className="text-lg font-bold text-[#1A1614] sm:text-xl">Conductor technical specifications</h3>
               <p className="mt-2 text-sm text-[#983B23]">
-                The Squirrel conductor breaking load is listed as 70.61 kN in the supplied source and requires technical confirmation before public release.
+                Breaking-load values are reference catalogue data and require confirmation against approved Clamshell documentation.
               </p>
               <div className="mt-5 overflow-x-auto rounded-2xl border border-[#E3D7C8]" tabIndex={0} aria-label="Scrollable conductor specification table">
                 <table className="w-full min-w-[1180px] text-left text-xs sm:text-sm">
