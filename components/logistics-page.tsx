@@ -15,6 +15,7 @@ import {
   FileCheck2,
   Forklift,
   MapPinned,
+  MessageCircle,
   PackageCheck,
   Route,
   ShieldCheck,
@@ -186,7 +187,7 @@ const faqs = [
   {
     question: "How many products fit on a truck?",
     answer:
-      "The calculator gives a preliminary weight-based estimate and checks product length against the example deck length. Actual usable capacity depends on verified payload, width, load distribution, packaging, vehicle rules, and route conditions.",
+      "Truck capacity depends on verified payload, width, load distribution, packaging, vehicle rules, route conditions, and product dimensions. Share these details in the enquiry form for review.",
   },
   {
     question: "Can I track a shipment?",
@@ -236,11 +237,6 @@ const inputClass =
 
 export function LogisticsPage() {
   const [formData, setFormData] = useState<EnquiryForm>(emptyForm);
-  const [calculatorCategory, setCalculatorCategory] = useState<ProductCategory | "">("");
-  const [calculatorQuantity, setCalculatorQuantity] = useState("");
-  const [calculatorWeight, setCalculatorWeight] = useState("");
-  const [calculatorLength, setCalculatorLength] = useState("");
-  const [selectedTruckId, setSelectedTruckId] = useState<TruckId>("14ft");
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [submitting, setSubmitting] = useState(false);
   const [submitMessage, setSubmitMessage] = useState("");
@@ -249,35 +245,6 @@ export function LogisticsPage() {
   const enquirySection = useRef<HTMLElement>(null);
   const submissionInProgress = useRef(false);
 
-  const calculatorResults = useMemo(() => {
-    const quantity = Number(calculatorQuantity);
-    const weightPerItem = Number(calculatorWeight);
-    const productLength = Number(calculatorLength);
-    const hasWeightInputs =
-      Number.isFinite(quantity) &&
-      quantity > 0 &&
-      Number.isFinite(weightPerItem) &&
-      weightPerItem > 0;
-
-    return trucks.map((truck) => {
-      const maxItemsByWeight = hasWeightInputs
-        ? Math.floor(truck.payloadKg / weightPerItem)
-        : null;
-      return {
-        truck,
-        totalWeightKg: hasWeightInputs ? quantity * weightPerItem : null,
-        maxItemsByWeight,
-        loads:
-          maxItemsByWeight && maxItemsByWeight > 0
-            ? Math.ceil(quantity / maxItemsByWeight)
-            : null,
-        lengthCompatible:
-          Number.isFinite(productLength) && productLength > 0
-            ? productLength <= truck.length
-            : null,
-      };
-    });
-  }, [calculatorLength, calculatorQuantity, calculatorWeight]);
   const formCapacityResults = useMemo(() => {
     const quantity = Number(formData.quantity);
     const weightPerItem = Number(formData.weightPerItem);
@@ -306,15 +273,6 @@ export function LogisticsPage() {
       };
     });
   }, [formData.longestDimension, formData.quantity, formData.weightPerItem]);
-  const calculatorReady =
-    calculatorCategory !== "" &&
-    Number.isInteger(Number(calculatorQuantity)) &&
-    Number(calculatorQuantity) > 0 &&
-    Number.isFinite(Number(calculatorWeight)) &&
-    Number(calculatorWeight) > 0 &&
-    Number.isFinite(Number(calculatorLength)) &&
-    Number(calculatorLength) > 0;
-
   function updateFormField<Key extends keyof EnquiryForm>(
     field: Key,
     value: EnquiryForm[Key],
@@ -323,24 +281,6 @@ export function LogisticsPage() {
     setSubmitMessage("");
     setSubmitError("");
     setWhatsappMessage("");
-  }
-
-  function useCalculatorDetails() {
-    const selectedTruck = trucks.find((truck) => truck.id === selectedTruckId);
-    if (!selectedTruck) return;
-    setFormData((current) => ({
-      ...current,
-      truckId: selectedTruck.id,
-      category: calculatorCategory || current.category,
-      quantity: calculatorQuantity || current.quantity,
-      unit: calculatorQuantity ? "Pieces" : current.unit,
-      weightPerItem: calculatorWeight || current.weightPerItem,
-      longestDimension: calculatorLength || current.longestDimension,
-    }));
-    setSubmitMessage("");
-    setSubmitError("");
-    setWhatsappMessage("");
-    enquirySection.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   async function submitEnquiry(event: FormEvent<HTMLFormElement>) {
@@ -515,15 +455,13 @@ export function LogisticsPage() {
           <SectionHeading
             eyebrow="Truck fleet"
             title="A vehicle option for every kind of load."
-            description="Compare example deck dimensions and payload figures to help describe your requirement. Choose a truck to carry your preference into the request form."
+            description="Compare example deck dimensions and payload figures, then enquire directly for the truck that suits your requirement."
           />
           <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-            {trucks.map((truck) => {
-              const isSelected = selectedTruckId === truck.id;
-              return (
+            {trucks.map((truck) => (
                 <article
                   key={truck.id}
-                  className={`flex min-h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition ${isSelected ? "border-[#D96B4F] ring-2 ring-[#D96B4F]/15" : "border-[#DFE5EA] hover:border-[#D96B4F]/50"}`}
+                  className="flex min-h-full flex-col overflow-hidden rounded-2xl border border-[#DFE5EA] bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition hover:border-[#D96B4F]/50"
                 >
                   <div className="relative aspect-[16/10] bg-[#F3F6F8]">
                     <Image
@@ -572,153 +510,18 @@ export function LogisticsPage() {
                         <dd className="mt-1 font-bold leading-5 text-[#1A1614]">{truck.bestFor}</dd>
                       </div>
                     </dl>
+                    <a
+                      href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I am interested in the ${truck.name}.\nCategory: ${truck.category}\nDimensions: ${truck.lengthFt} ft deck\nPayload: Up to ${(truck.payloadKg / 1000).toLocaleString()} tonnes\nPlease help me with availability and booking details.`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#1DA851] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4A] focus-visible:ring-offset-2"
+                    >
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                      Enquire on WhatsApp
+                    </a>
                   </div>
                 </article>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      <section
-        id="capacity-calculator"
-        className="scroll-mt-24 px-4 py-16 sm:px-6 sm:py-20 lg:px-8 lg:py-24"
-      >
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Product capacity calculator"
-            title="Estimate your load before you enquire."
-            description="Enter your product details to compare theoretical weight-based loads and a preliminary length check across the example truck categories."
-          />
-          <div className="mt-8 rounded-2xl border border-[#DFE5EA] bg-white p-5 shadow-[0_12px_40px_rgba(12,25,38,0.05)] sm:p-7">
-            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              <FormField label="Product category" id="calculator-category" required>
-                <select
-                  id="calculator-category"
-                  value={calculatorCategory}
-                  onChange={(event) =>
-                    setCalculatorCategory(event.target.value as ProductCategory | "")
-                  }
-                  className={inputClass}
-                >
-                  <option value="">Select a product</option>
-                  {productCategories.map((category) => (
-                    <option key={category} value={category}>{category}</option>
-                  ))}
-                </select>
-              </FormField>
-              <FormField label="Required product quantity" id="calculator-quantity" required>
-                <input
-                  id="calculator-quantity"
-                  type="number"
-                  min="1"
-                  step="1"
-                  value={calculatorQuantity}
-                  onChange={(event) => setCalculatorQuantity(event.target.value)}
-                  className={inputClass}
-                  placeholder="e.g. 100"
-                />
-              </FormField>
-              <FormField label="Packaged weight per item (kg)" id="calculator-weight" required>
-                <input
-                  id="calculator-weight"
-                  type="number"
-                  min="0.01"
-                  step="any"
-                  value={calculatorWeight}
-                  onChange={(event) => setCalculatorWeight(event.target.value)}
-                  className={inputClass}
-                  placeholder="e.g. 25"
-                />
-              </FormField>
-              <FormField label="Longest product dimension (m)" id="calculator-length" required>
-                <input
-                  id="calculator-length"
-                  type="number"
-                  min="0.01"
-                  step="any"
-                  value={calculatorLength}
-                  onChange={(event) => setCalculatorLength(event.target.value)}
-                  className={inputClass}
-                  placeholder="e.g. 8"
-                />
-              </FormField>
-            </div>
-            <div className="mt-7 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-              {calculatorResults.map((result) => {
-                const { truck } = result;
-                const isSelected = selectedTruckId === truck.id;
-                return (
-                  <article
-                    key={truck.id}
-                    className={`rounded-xl border p-4 ${isSelected ? "border-[#D96B4F] bg-[#FFF8F5]" : "border-[#DFE5EA] bg-[#FAFBFC]"}`}
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <h3 className="text-sm font-bold leading-5 text-[#1A1614]">{truck.name}</h3>
-                      <span className="shrink-0 rounded-md bg-[#FAF7F2] px-2 py-1 text-[10px] font-bold text-[#4A2D1A]">
-                        {(truck.payloadKg / 1000).toLocaleString()} t*
-                      </span>
-                    </div>
-                    <dl className="mt-4 space-y-3 text-xs">
-                      <MetricRow
-                        label="Total declared cargo weight"
-                        value={result.totalWeightKg === null ? "Enter quantity and weight" : `${result.totalWeightKg.toLocaleString()} kg`}
-                      />
-                      <MetricRow
-                        label="Weight-based theoretical maximum"
-                        value={result.maxItemsByWeight === null ? "—" : `${result.maxItemsByWeight.toLocaleString()} items/load`}
-                      />
-                      <MetricRow
-                        label="Theoretical number of loads"
-                        value={result.loads === null ? "—" : `${result.loads} load${result.loads === 1 ? "" : "s"}`}
-                      />
-                      <MetricRow
-                        label="Product length compatibility"
-                        value={
-                          result.lengthCompatible === null
-                            ? "Enter product length"
-                            : result.lengthCompatible
-                              ? `Preliminary fit (${truck.length} m deck)`
-                              : `Longer than example deck (${truck.length} m)`
-                        }
-                      />
-                    </dl>
-                    <p className="mt-4 rounded-lg border border-[#F2D1C5] bg-white p-3 text-[11px] leading-5 text-[#77422F]">
-                      Operator review required: verify actual vehicle limits,
-                      deck width, load distribution, packaging, route, and
-                      legal restrictions. This is not a certified capacity.
-                    </p>
-                    <button
-                      type="button"
-                      aria-pressed={isSelected}
-                      onClick={() => setSelectedTruckId(truck.id)}
-                      className={`mt-4 inline-flex min-h-10 w-full items-center justify-center rounded-lg border px-3 py-2 text-xs font-bold transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1A1614] ${isSelected ? "border-[#D96B4F] bg-[#D96B4F] text-white" : "border-[#E3D7C8] bg-white text-[#4A2D1A] hover:border-[#D96B4F]"}`}
-                    >
-                      {isSelected ? "Selected for request" : "Select this truck"}
-                    </button>
-                  </article>
-                );
-              })}
-            </div>
-            <p className="mt-5 text-xs leading-5 text-[#6E635D]">
-              *All displayed payload and deck values are illustrative examples
-              only. Theoretical item counts use payload ÷ packaged item weight
-              and do not represent certified or guaranteed loading capacity.
-            </p>
-            <button
-              type="button"
-              disabled={!calculatorReady}
-              onClick={useCalculatorDetails}
-              className="mt-5 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-lg bg-[#0C1926] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#193149] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] disabled:cursor-not-allowed disabled:opacity-45 sm:w-auto"
-            >
-              Use Details in Booking Request <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </button>
-            {!calculatorReady && (
-              <p className="mt-2 text-xs text-[#785135]">
-                Enter a product, whole-number quantity, item weight, and product
-                length to transfer these details.
-              </p>
-            )}
+            ))}
           </div>
         </div>
       </section>
@@ -1193,11 +996,3 @@ function FormField({
   );
 }
 
-function MetricRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-start justify-between gap-3 border-b border-[#E8EDF0] pb-2 last:border-0 last:pb-0">
-      <dt className="text-[#785135]">{label}</dt>
-      <dd className="text-right font-semibold text-[#4A2D1A]">{value}</dd>
-    </div>
-  );
-}
