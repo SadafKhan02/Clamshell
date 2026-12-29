@@ -12,6 +12,7 @@ import { ProductHero } from "@/components/product-hero";
 import { ProductCard } from "@/components/product-card";
 import { ProductImageViewer } from "@/components/product-image-viewer";
 import { PscPoleProductPage } from "@/components/psc-pole-product-page";
+import { AbCableProductPage } from "@/components/ab-cable-product-page";
 import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
@@ -19,6 +20,22 @@ import {
 } from "@/data/products";
 
 export function getProductMetadata(product: ProductEntry): Metadata {
+  if (product.routeSlug === "ab-cable") {
+    return {
+      title: "Aerial Bunched Cable (ABC) Manufacturer | 10–120 sq.mm | Clamshell",
+      description:
+        "Explore LT Aerial Bunched Cable configurations, conductor sizes, messenger options and custom cable engineering enquiries from Clamshell.",
+      keywords: [
+        "Aerial Bunched Cable Manufacturer",
+        "ABC Cable 10 sq.mm to 120 sq.mm",
+        "LT Aerial Bunched Cable",
+        "Aluminium Aerial Bunched Cable",
+        "XLPE ABC Cable",
+        "Custom ABC Cable Manufacturer",
+      ],
+    };
+  }
+
   return {
     title: `${product.name} | Clamshell Infrastructure Private Limited`,
     description: product.description,
@@ -26,6 +43,10 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "ab-cable") {
+    return <AbCableProductPage />;
+  }
+
   if (product.details.categoryLabel === "PSC Poles") {
     return <PscPoleProductPage product={product} />;
   }
