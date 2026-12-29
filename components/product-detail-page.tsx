@@ -22,16 +22,16 @@ import {
 export function getProductMetadata(product: ProductEntry): Metadata {
   if (product.routeSlug === "ab-cable") {
     return {
-      title: "Aerial Bunched Cable (ABC) Manufacturer | 10–120 sq.mm | Clamshell",
+      title: "Aerial Bunched Cable (ABC) Technical Catalogue | Clamshell",
       description:
-        "Explore LT Aerial Bunched Cable configurations, conductor sizes, messenger options and custom cable engineering enquiries from Clamshell.",
+        "Review Aerial Bunched Cable reference configurations, conductor sizes and engineering notes. Product status and unverified specifications require confirmation from Clamshell.",
       keywords: [
-        "Aerial Bunched Cable Manufacturer",
-        "ABC Cable 10 sq.mm to 120 sq.mm",
+        "Aerial Bunched Cable technical catalogue",
+        "ABC Cable conductor sizes",
         "LT Aerial Bunched Cable",
         "Aluminium Aerial Bunched Cable",
         "XLPE ABC Cable",
-        "Custom ABC Cable Manufacturer",
+        "Custom ABC Cable design",
       ],
     };
   }
