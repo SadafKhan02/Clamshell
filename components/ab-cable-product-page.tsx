@@ -10,11 +10,9 @@ import {
 } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
-  abCableConfigurations,
   abCableSizes,
   abCableSizeSpecifications,
   type AbCableSize,
-  type AbCableConfiguration,
   type AbCableSizeSpecification,
 } from "@/data/ab-cable";
 
@@ -35,34 +33,6 @@ const sizeReferenceImages: Record<AbCableSize, { src: string; alt: string; capti
   95: { src: "/ab_cable/ab1.png", alt: "Black insulated cable bundle reference", caption: "Insulated cable bundle reference" },
   120: { src: "/ab_cable/ab5.png", alt: "Cut cable conductors with exposed aluminium strands reference", caption: "Cable conductor reference" },
 };
-
-function CableCrossSection({ configuration, large = false }: { configuration: AbCableConfiguration; large?: boolean }) {
-  const count = configuration.conductorCount;
-  const size = large ? 340 : 220;
-  const positions: [number, number][] =
-    count === 2 ? [[125, 90], [190, 140]] :
-    count === 4 ? [[125, 90], [195, 90], [125, 160], [195, 160]] :
-    count === 5 ? [[170, 62], [112, 112], [228, 112], [112, 188], [228, 188]] :
-    [[170, 62], [112, 112], [228, 112], [112, 188], [228, 188], [170, 238]];
-
-  return (
-    <svg viewBox="0 0 340 300" role="img" aria-label={`${configuration.name} cross-sectional cable arrangement`} className="mx-auto w-full" style={{ maxWidth: size }}>
-      <circle cx="170" cy="150" r="136" fill="#2C2522" opacity=".03" />
-      {positions.map(([cx, cy]) => (
-        <g key={`${cx}-${cy}`}>
-          <circle cx={cx} cy={cy} r={count === 2 ? 44 : 34} fill="#C8B4A2" stroke="#1A1614" strokeWidth="7" />
-          <circle cx={cx} cy={cy} r={count === 2 ? 31 : 23} fill="#1A1614" />
-          {Array.from({ length: 7 }).map((_, dot) => {
-            const angle = (dot / 7) * Math.PI * 2;
-            const radius = count === 2 ? 20 : 14;
-            return <circle key={dot} cx={cx + Math.cos(angle) * radius} cy={cy + Math.sin(angle) * radius} r="5" fill="#EDE3D7" />;
-          })}
-        </g>
-      ))}
-      {configuration.id === "three-phase-messenger" && <text x="170" y="285" textAnchor="middle" fill="#573A29" fontSize="12">Messenger / neutral function as approved</text>}
-    </svg>
-  );
-}
 
 function AbCableSizeDrawing({ specification }: { specification: AbCableSizeSpecification }) {
   const phases = [
@@ -105,7 +75,6 @@ function AbCableSizeDrawing({ specification }: { specification: AbCableSizeSpeci
 export function AbCableProductPage() {
   const [activeAnatomy, setActiveAnatomy] = useState(anatomy[0]);
   const [activeSize, setActiveSize] = useState<AbCableSize>(16);
-  const [activeConfiguration, setActiveConfiguration] = useState(abCableConfigurations[1]);
   const [phaseCount, setPhaseCount] = useState("3");
   const [phaseSize, setPhaseSize] = useState("50");
   const [separateNeutral, setSeparateNeutral] = useState(false);
@@ -211,8 +180,8 @@ export function AbCableProductPage() {
                 </p>
               </div>
               <div className="relative z-10 mt-7 flex flex-col gap-3 sm:flex-row">
-                <a href="#configurations" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4A2D1A] px-6 text-sm font-bold text-white transition-colors hover:bg-[#654128] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F] sm:w-fit">
-                  Explore Cable Configurations <ArrowRight className="h-4 w-4" />
+                <a href="#size-explorer" className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#4A2D1A] px-6 text-sm font-bold text-white transition-colors hover:bg-[#654128] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F] sm:w-fit">
+                  Explore Cable Sizes <ArrowRight className="h-4 w-4" />
                 </a>
                 <Link href="/contact?product=AB%20Cable" className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-[#D96B4F] px-6 text-sm font-bold text-[#983B23] transition-colors hover:bg-[#FEF4F0] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F] sm:w-fit">
                   Request Technical Quotation
@@ -275,42 +244,6 @@ export function AbCableProductPage() {
         </div>
       </section>
 
-      <section id="configurations" className="scroll-mt-20 bg-[#2C2522] py-20 text-white">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#D96B4F]">Configuration explorer</p>
-          <h2 className="mt-3 text-4xl font-extrabold">Select a conductor arrangement</h2>
-          <div className="mt-10 grid gap-8 lg:grid-cols-[38%_62%]">
-            <div className="border border-white/12">
-              {abCableConfigurations.map((configuration) => (
-                <button key={configuration.id} type="button" onClick={() => setActiveConfiguration(configuration)} className={`block w-full border-b border-white/10 px-5 py-5 text-left last:border-b-0 ${activeConfiguration.id === configuration.id ? "bg-white text-[#1A1614]" : "text-white/75 hover:bg-white/5"}`}>
-                  <span className="text-sm font-bold">{configuration.name}</span>
-                  <span className="mt-2 block text-xs opacity-70">{configuration.designation}</span>
-                </button>
-              ))}
-            </div>
-            <div className="grid bg-[#FDFBF9] text-[#1A1614] md:grid-cols-[45%_55%]">
-              <div className="flex items-center p-5"><CableCrossSection configuration={activeConfiguration} large /></div>
-              <div className="border-t border-[#E3D7C8] p-6 md:border-l md:border-t-0">
-                <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#983B23]">Technical designation</p>
-                <h3 className="mt-2 text-2xl font-bold">{activeConfiguration.designation}</h3>
-                <dl className="mt-5 grid grid-cols-2 gap-px bg-[#E3D7C8] text-xs">
-                  {[
-                    ["Conductor count", String(activeConfiguration.conductorCount)],
-                    ["Phase size", activeConfiguration.phaseSize],
-                    ["Neutral size", activeConfiguration.neutralSize],
-                    ["Messenger size", activeConfiguration.messengerSize],
-                    ["Street-light size", activeConfiguration.streetLightSize],
-                    ["Insulation", activeConfiguration.insulation],
-                  ].map(([label, value]) => (
-                    <div key={label} className="min-h-20 bg-white p-3"><dt className="font-bold text-[#6E635D]">{label}</dt><dd className="mt-2 font-semibold">{value}</dd></div>
-                  ))}
-                </dl>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <section id="size-explorer" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Conductor size catalogue</p>
@@ -318,9 +251,6 @@ export function AbCableProductPage() {
           <p className="mt-5 text-sm leading-7 text-[#573A29]">
             The 16–95 mm² messenger combinations and insulation thicknesses below are reference values supplied in the project brief, not independently verified Clamshell production specifications.
           </p>
-        </div>
-        <div className="mt-6 border border-[#E3D7C8] bg-[#FEF4F0] p-5 text-sm leading-6 text-[#4A2D1A]">
-          <strong>Business and image status:</strong> Current product data identifies AB Cable as a proposed product and states manufacturing has not commenced. No size-specific Clamshell product photographs or approved datasheets were supplied. Images below are labelled construction references; they do not prove product availability, manufacturing, certification or size.
         </div>
         <nav aria-label="Select AB Cable phase size" className="mt-7 border-y border-[#E3D7C8] bg-white">
           <div className="flex flex-wrap gap-2 p-3">
@@ -447,56 +377,6 @@ export function AbCableProductPage() {
       </section>
 
       <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-[35%_65%]">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Cable construction</p>
-            <h2 className="mt-3 text-4xl font-extrabold">How the ABC arrangement is built</h2>
-            <p className="mt-5 text-sm leading-7 text-[#573A29]">
-              The reference arrangement combines three individually insulated phase conductors with one messenger-cum-neutral conductor. A street-lighting core may be specified separately. Actual materials, insulation and conductor roles must follow the approved cable design.
-            </p>
-          </div>
-          <div className="grid gap-4 sm:grid-cols-3">
-            {[
-              { title: "Phase cores", body: "Three phase conductors labelled R, Y and B in the engineering schematic. Insulation type and thickness are design-specific.", image: "/ab_cable/ab5.png", alt: "Insulated conductors with exposed stranded ends" },
-              { title: "Messenger-cum-neutral", body: "One conductor has both the mechanical messenger role and the neutral role in the reference designation. It is not an additional neutral core.", image: "/ab_cable/ab3.png", alt: "Stranded aluminium conductor reference" },
-              { title: "Street-lighting core", body: "A 16 mm² core is an optional reference only. It is not part of the base cable designation unless included in an approved schedule. No supplied photograph identifies this core.", image: "/ab_cable/ab7.png", alt: "General overhead cable installation reference; a street-lighting core is not identified" },
-            ].map((item) => (
-              <article key={item.title} className="border border-[#E3D7C8] bg-white">
-                <div className="relative aspect-[4/3] bg-[#F6F1EC]">
-                  <Image src={item.image} alt={item.alt} fill sizes="(max-width: 640px) 100vw, 25vw" className="object-contain p-3" />
-                </div>
-                <div className="p-5">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-[#983B23]">Reference image · not size-specific</p>
-                  <h3 className="mt-2 text-lg font-bold">{item.title}</h3>
-                  <p className="mt-2 text-sm leading-6 text-[#573A29]">{item.body}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-y border-[#E3D7C8] bg-[#F6F1EC] py-20">
-        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
-          <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Messenger and neutral roles</p>
-          <h2 className="mt-3 text-4xl font-extrabold">One conductor can have two distinct jobs</h2>
-          <div className="mt-8 grid gap-px border border-[#E3D7C8] bg-[#E3D7C8] md:grid-cols-3">
-            {[
-              { title: "Messenger-cum-neutral", badge: "Reference base arrangement", detail: "The same conductor provides mechanical support and the neutral electrical path when the approved design specifies both functions. The size table uses this combined role." },
-              { title: "Separate insulated neutral", badge: "Additional conductor", detail: "A separate neutral is electrically distinct from the messenger and adds another core. It is not represented in the base phase-plus-messenger designations on this page." },
-              { title: "Bare or insulated messenger", badge: "Construction needs approval", detail: "Messenger insulation is a separate construction choice from phase insulation and neutral insulation. Do not infer it from the phase-core insulation thickness." },
-            ].map((item) => (
-              <article key={item.title} className="bg-white p-7">
-                <p className="text-xs font-bold text-[#983B23]">{item.badge}</p>
-                <h3 className="mt-3 text-xl font-bold">{item.title}</h3>
-                <p className="mt-4 text-sm leading-7 text-[#573A29]">{item.detail}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Insulation materials</p>
           <h2 className="mt-3 text-4xl font-extrabold">XLPE and PE selection</h2>
@@ -513,26 +393,6 @@ export function AbCableProductPage() {
             <h3 className="mt-2 text-xl font-bold">Polyethylene</h3>
             <p className="mt-3 text-sm leading-7 text-[#573A29]">A polyethylene insulation option. Confirm the PE grade, weathering requirements, thickness and compliance criteria against the selected standard and project documents.</p>
           </article>
-        </div>
-      </section>
-
-      <section className="border-y border-[#E3D7C8] bg-[#F6F1EC] py-20">
-        <div className="mx-auto grid max-w-[1440px] gap-10 px-5 sm:px-8 lg:grid-cols-[42%_58%] lg:px-12">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Applications</p>
-            <h2 className="mt-3 text-4xl font-extrabold">Low-voltage overhead distribution</h2>
-            <p className="mt-4 text-sm leading-7 text-[#573A29]">ABC may be considered for overhead distribution schemes where the utility or project engineer approves the cable construction, support system, clearances and installation method.</p>
-            <ul className="mt-5 space-y-3 text-sm leading-6 text-[#4A2D1A]">
-              <li>Rural and village distribution planning</li>
-              <li>Urban overhead distribution routes</li>
-              <li>Tree-adjacent routes, subject to statutory clearance and utility review</li>
-              <li>Street-lighting circuits when a separate lighting core is specified</li>
-            </ul>
-          </div>
-          <figure className="relative min-h-72 overflow-hidden bg-white">
-            <Image src="/ab_cable/ab7.png" alt="Overhead bundled cable installation reference on a utility pole" fill sizes="(max-width: 1024px) 100vw, 58vw" className="object-cover" />
-            <figcaption className="absolute inset-x-0 bottom-0 bg-[#1A1614]/85 px-4 py-3 text-xs leading-5 text-white">General overhead cable installation reference — not a Clamshell project or a specific cable-size claim.</figcaption>
-          </figure>
         </div>
       </section>
 
@@ -576,28 +436,6 @@ export function AbCableProductPage() {
               </li>
             ))}
           </ol>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-[1440px] px-5 py-20 sm:px-8 lg:px-12">
-        <div className="grid gap-10 lg:grid-cols-[38%_62%]">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Quality and inspection</p>
-            <h2 className="mt-3 text-4xl font-extrabold">Tests to define in the approved plan</h2>
-            <p className="mt-4 text-sm leading-7 text-[#573A29]">The tests listed are typical verification categories, not a statement of current Clamshell test facilities, certification or test results.</p>
-          </div>
-          <ul className="grid gap-px border border-[#E3D7C8] bg-[#E3D7C8] sm:grid-cols-2">
-            {[
-              "Conductor resistance",
-              "Insulation material and thickness",
-              "Insulation resistance",
-              "Voltage withstand",
-              "Messenger tensile or breaking-load requirements",
-              "Cable dimensions and visual workmanship",
-            ].map((test) => (
-              <li key={test} className="bg-white p-5 text-sm font-semibold">{test}<span className="mt-2 block text-xs font-normal leading-5 text-[#6E635D]">Confirm method, acceptance limits and records from the applicable specification.</span></li>
-            ))}
-          </ul>
         </div>
       </section>
 
