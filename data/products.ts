@@ -297,7 +297,7 @@ function createProposedWire(
 }
 
 const pscProducts: ProductEntry[] = [
-  createPole("8 m 140 kg W/L PSC Pole", "8m-140kg-wl-psc-pole", "/8m-140kg.png", "8 m", "140 kg", "335 kg", "350 kg"),
+  createPole("8 m 140 kg W/L PSC Pole", "8m-140kg-wl-psc-pole", "/8m-140.jpeg", "8 m", "140 kg", "335 kg", "350 kg", "/CLAMSHELL 8M 140KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("8 m 200 kg W/L PSC Pole", "8m-200kg-wl-psc-pole", "/8m-200kg.png", "8 m", "200 kg", "380 kg", "500 kg", "/CLAMSHELL 8M 200KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("9 m 300 kg W/L PSC Pole", "9m-300kg-wl-psc-pole", "/9m-300kg.png", "9 m", "300 kg", "596 kg", "600 kg", "/CLAMSHELL 9M 300KGS PSC POLE DRAWING.jpg.jpeg"),
   createPole("9 m 400 kg W/L PSC Pole", "9m-400kg-wl-psc-pole", "/9m-400kg.png", "9 m", "400 kg", "697 kg", "800 kg", "/CLAMSHELL 9M 400KGS PSC POLE DRAWING.jpg.jpeg"),
@@ -368,7 +368,7 @@ const conductor = createProposedWire(
 
 conductor.details.conductorSpecificationTable = [
   { conductor: "Mole", nominalArea: "10", aluminiumStrands: "6", aluminiumDiameter: "1.50", steelStrands: "1", steelDiameter: "1.50", overallDiameter: "4.50", steelCoreDiameter: "1.50", resistance: "2.780", breakingLoad: "3.97" },
-  { conductor: "Squirrel", nominalArea: "20", aluminiumStrands: "6", aluminiumDiameter: "2.11", steelStrands: "1", steelDiameter: "2.11", overallDiameter: "6.33", steelCoreDiameter: "2.11", resistance: "1.394", breakingLoad: "70.61" },
+  { conductor: "Squirrel", nominalArea: "20", aluminiumStrands: "6", aluminiumDiameter: "2.11", steelStrands: "1", steelDiameter: "2.11", overallDiameter: "6.33", steelCoreDiameter: "2.11", resistance: "1.394", breakingLoad: "To be confirmed" },
   { conductor: "Weasel", nominalArea: "30", aluminiumStrands: "6", aluminiumDiameter: "2.59", steelStrands: "1", steelDiameter: "2.59", overallDiameter: "7.77", steelCoreDiameter: "2.59", resistance: "0.929", breakingLoad: "11.12" },
   { conductor: "Rabbit", nominalArea: "50", aluminiumStrands: "6", aluminiumDiameter: "3.35", steelStrands: "1", steelDiameter: "3.35", overallDiameter: "10.05", steelCoreDiameter: "3.35", resistance: "0.552", breakingLoad: "18.25" },
   { conductor: "Raccoon", nominalArea: "80", aluminiumStrands: "6", aluminiumDiameter: "4.09", steelStrands: "1", steelDiameter: "4.09", overallDiameter: "12.27", steelCoreDiameter: "4.09", resistance: "0.371", breakingLoad: "26.91" },
@@ -381,7 +381,7 @@ conductor.details.specifications = [
   },
 ];
 conductor.details.specificationNote =
-  "The Squirrel conductor breaking load is listed as 70.61 kN in the supplied source and requires technical confirmation before public release.";
+  "Reference dimensions and electrical values require confirmation against approved Clamshell documentation. The Squirrel breaking-load figure is to be confirmed.";
 
 const wireProducts: ProductEntry[] = [
   abCable,

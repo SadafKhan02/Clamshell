@@ -44,9 +44,9 @@ const stages: ManufacturingStage[] = [
     title: "Precision Mould Preparation",
     description:
       "The process starts with preparing the mild-steel pole moulds. Cleaning, inspection, alignment and release-agent application help prepare the mould for accurate casting.",
-    image: "/hero1.jpeg",
-    imageAlt: "Long steel PSC pole mould lines arranged at a production site.",
-    imageNote: "Production-area photograph; the image does not document a specific preparation operation.",
+    image: "/image1.webp",
+    imageAlt: "Real steel mould beds and reinforced concrete pole preparation at the manufacturing yard.",
+    imageNote: "Actual manufacturing-yard photograph; it shows mould preparation and casting infrastructure.",
     details: [
       "Mild-steel moulds",
       "8 m and 9 m pole formats",
@@ -59,9 +59,9 @@ const stages: ManufacturingStage[] = [
     title: "Precision Wire Prestressing",
     description:
       "High-tensile prestressing wires are arranged to the approved pole design, tensioned with suitable equipment and secured at the mould anchorage points.",
-    image: "/hero2.jpeg",
-    imageAlt: "Workers and long production beds in a PSC pole manufacturing area.",
-    imageNote: "Production-area photograph; wire forces and anchorage details are not visible.",
+    image: "/image13.webp",
+    imageAlt: "Workers positioning and arranging long steel prestressing wire layout in a pole mould bed.",
+    imageNote: "Actual wire-layout photograph; anchorage forces are not documented.",
     details: [
       "4 mm HT wire — DPR reference",
       "Minimum tensile strength 1,715 N/mm² — DPR reference",
@@ -74,9 +74,9 @@ const stages: ManufacturingStage[] = [
     title: "Controlled Concrete Mixing & Casting",
     description:
       "Cement, aggregates, sand and water are proportioned to the approved mix design. The prepared concrete is placed into the moulds around the prestressed reinforcement.",
-    image: "/hero3.jpeg",
-    imageAlt: "Aggregate stockpiles and production beds at a concrete pole manufacturing site.",
-    imageNote: "Production-yard photograph; it does not document a specific mix batch.",
+    image: "/image12.webp",
+    imageAlt: "Workers placing concrete mix beside steel PSC pole casting beds.",
+    imageNote: "Actual casting-yard photograph; the specific mix batch is not documented.",
     details: [
       "Approved mix design",
       "Controlled material proportions",
@@ -89,9 +89,9 @@ const stages: ManufacturingStage[] = [
     title: "Precision Vibration & Compaction",
     description:
       "Vibration and compaction help distribute concrete through the mould, reduce trapped air and achieve the required density and surface finish.",
-    image: "/hero4.jpeg",
-    imageAlt: "Concrete mixing equipment and long steel production moulds at an industrial yard.",
-    imageNote: "Production-area photograph; vibrator operation is not shown.",
+    image: "/image18.webp",
+    imageAlt: "Workers compacting and finishing concrete around long pole mould sections.",
+    imageNote: "Actual in-process casting photograph; use as close process reference only.",
     details: [
       "Uniform concrete distribution",
       "Air-void reduction",
@@ -104,9 +104,9 @@ const stages: ManufacturingStage[] = [
     title: "Controlled Curing & Strength Development",
     description:
       "After initial setting, prestress transfer and curing follow the applicable production procedure. Moist curing and subsequent immersion curing support concrete strength development.",
-    image: "/hero5.jpeg",
-    imageAlt: "Concrete pole production beds and material handling equipment at a manufacturing site.",
-    imageNote: "Production-yard photograph; the curing activity itself is not pictured.",
+    image: "/image14.webp",
+    imageAlt: "Concrete pole mould and cast components curing outdoors at the production site.",
+    imageNote: "Actual outdoor curing-area photograph; the duration shown is from the process reference.",
     duration: pscPoleManufacturingDurationConfig.initialSetting.label,
     durationContext: pscPoleManufacturingDurationConfig.initialSetting.context,
     details: [
@@ -121,9 +121,9 @@ const stages: ManufacturingStage[] = [
     title: "Quality Assurance & Final Dispatch",
     description:
       "Completed poles proceed through applicable customer and product checks. Accepted poles are identified, prepared for delivery and dispatched for their intended applications.",
-    image: "/9m-300kg.png",
-    imageAlt: "Finished PSC poles stored in a production yard; inspection and dispatch are not shown.",
-    imageNote: "Finished-pole stock photograph; it does not depict inspection or dispatch.",
+    image: "/image9.webp",
+    imageAlt: "Crane handling concrete pole moulds and finished long products in the manufacturing yard.",
+    imageNote: "Actual handling photograph; final inspection records are not shown.",
     details: [
       "Dimensional and visual checks, as applicable",
       "Strength and structural testing per approved requirements",

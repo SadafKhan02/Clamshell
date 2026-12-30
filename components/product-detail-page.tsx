@@ -12,12 +12,30 @@ import { ProductHero } from "@/components/product-hero";
 import { ProductCard } from "@/components/product-card";
 import { ProductImageViewer } from "@/components/product-image-viewer";
 import { PscPoleProductPage } from "@/components/psc-pole-product-page";
+import { AbCableProductPage } from "@/components/ab-cable-product-page";
+import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
   type ProductEntry,
 } from "@/data/products";
 
 export function getProductMetadata(product: ProductEntry): Metadata {
+  if (product.routeSlug === "ab-cable") {
+    return {
+      title: "Aerial Bunched Cable (ABC) Technical Catalogue | Clamshell",
+      description:
+        "Review Aerial Bunched Cable reference configurations, conductor sizes and engineering notes. Product status and unverified specifications require confirmation from Clamshell.",
+      keywords: [
+        "Aerial Bunched Cable technical catalogue",
+        "ABC Cable conductor sizes",
+        "LT Aerial Bunched Cable",
+        "Aluminium Aerial Bunched Cable",
+        "XLPE ABC Cable",
+        "Custom ABC Cable design",
+      ],
+    };
+  }
+
   return {
     title: `${product.name} | Clamshell Infrastructure Private Limited`,
     description: product.description,
@@ -25,6 +43,10 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "ab-cable") {
+    return <AbCableProductPage />;
+  }
+
   if (product.details.categoryLabel === "PSC Poles") {
     return <PscPoleProductPage product={product} />;
   }
@@ -55,6 +77,13 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
     product.technicalDrawing === undefined
       ? product.details.applications
       : [];
+  const quotationHref = buildWhatsAppHref([
+    "Hello, I would like to request a quotation.",
+    `Product: ${product.name}`,
+    `Category: ${product.details.categoryLabel}`,
+    ...technicalSpecifications.map(({ label, value }) => `${label}: ${value}`),
+    "Please share pricing and availability.",
+  ].join("\n"));
 
   return (
     <div className="w-full bg-[#FDFBF9]">
@@ -203,7 +232,7 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
             <div className="mt-8 rounded-3xl border border-[#E3D7C8] bg-white p-5 sm:p-8">
               <h3 className="text-lg font-bold text-[#1A1614] sm:text-xl">Conductor technical specifications</h3>
               <p className="mt-2 text-sm text-[#983B23]">
-                The Squirrel conductor breaking load is listed as 70.61 kN in the supplied source and requires technical confirmation before public release.
+                Breaking-load values are reference catalogue data and require confirmation against approved Clamshell documentation.
               </p>
               <div className="mt-5 overflow-x-auto rounded-2xl border border-[#E3D7C8]" tabIndex={0} aria-label="Scrollable conductor specification table">
                 <table className="w-full min-w-[1180px] text-left text-xs sm:text-sm">
@@ -458,13 +487,15 @@ export function ProductDetailPage({ product }: { product: ProductEntry }) {
               {product.details.ctaDescription}
             </p>
           </div>
-          <Link
-            href={`/contact?product=${encodeURIComponent(product.category === "poles" ? (product.details.categoryLabel === "Rail Poles" ? "Rail Poles" : "PSC Poles") : product.name)}&variant=${encodeURIComponent(product.name)}`}
+          <a
+            href={quotationHref}
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#D96B4F] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#331E11] motion-reduce:transition-none"
           >
             {product.details.ctaLabel}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </section>
 

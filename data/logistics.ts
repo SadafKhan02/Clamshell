@@ -4,15 +4,15 @@ export const logisticsContent = {
     title: "Reliable Logistics. Seamless Delivery.",
     description:
       "Delivering infrastructure materials through coordinated transportation, efficient handling, and reliable distribution solutions.",
-    image: "/hero.png",
-    imageAlt: "Illustrative infrastructure materials and utility poles",
+    image: "/image9.webp",
+    imageAlt: "Actual crane handling of long precast concrete products",
   },
   overview: {
     title: "Moving Infrastructure Forward",
     description:
       "Infrastructure transport calls for clear planning from pickup through delivery. Our logistics enquiries can cover PSC Pole and Rail Pole transportation, bulk material movement, handling coordination, and delivery scheduling.",
-    image: "/product-hero.png",
-    imageAlt: "Illustrative electrical infrastructure materials for transport planning",
+    image: "/image2.webp",
+    imageAlt: "Actual flatbed truck dispatch of precast concrete products",
     paragraphs: [
       "Share the material type, approximate dimensions, quantity, pickup point, and delivery location so the requirement can be reviewed.",
       "Transportation plans and handling arrangements are discussed against the specific order and site conditions. All services are subject to confirmation.",
@@ -36,7 +36,7 @@ export const logisticsContent = {
     title: "Logistics Infrastructure",
     description:
       "A shipment plan may involve transport selection, material staging, loading coordination, route communication, and delivery confirmation. The right arrangements depend on the specific order and destination.",
-    image: "/PSC-pole.jpg",
+    image: "/image2.webp",
     imageAlt: "PSC Pole reference photograph; not a logistics fleet or facility photograph",
     items: [
       { icon: "truck", title: "Transportation planning", description: "Review vehicle requirements against the material and route." },
@@ -81,12 +81,12 @@ export const logisticsContent = {
     { icon: "headphones", title: "Customer Support", description: "Connect with the team to discuss logistics enquiries." },
   ],
   gallery: [
-    { image: "/hero.png", alt: "Illustrative PSC poles and infrastructure materials", caption: "Infrastructure materials — illustrative reference" },
-    { image: "/PSC-pole.jpg", alt: "PSC utility pole reference", caption: "PSC Pole product reference; not a transport photograph" },
-    { image: "/rail-pole.avif", alt: "Rail electrification pole reference", caption: "Rail Pole reference; not a transport photograph" },
-    { image: "/product-hero.png", alt: "Illustrative wire, cable, and utility materials", caption: "Electrical materials — illustrative reference" },
-    { image: "/conductor-cable.jpg", alt: "Conductor and cable product reference", caption: "Conductor and cable product reference" },
-    { image: "/dpc-wire.jpg", alt: "Wire product reference", caption: "Wire product reference" },
+    { image: "/image2.webp", alt: "Actual night dispatch of precast concrete poles", caption: "Night product dispatch" },
+    { image: "/image3.webp", alt: "Actual crane and truck handling activity", caption: "Loading and dispatch operations" },
+    { image: "/image8.webp", alt: "Actual flatbed loaded with long concrete products", caption: "Finished-product transportation" },
+    { image: "/image9.webp", alt: "Actual crane loading operation", caption: "Crane-assisted material handling" },
+    { image: "/image15.webp", alt: "Actual nighttime flatbed loading", caption: "Night loading operations" },
+    { image: "/image16.webp", alt: "Actual workers and crane handling precast components", caption: "Dispatch preparation" },
   ],
   faqs: [
     { question: "What types of materials can be transported?", answer: "Share the product type, dimensions, approximate weight, and quantity. The team can review whether the requested transport arrangement is suitable." },

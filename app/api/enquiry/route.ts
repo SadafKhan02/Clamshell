@@ -5,7 +5,64 @@ import { createHash } from "node:crypto";
 
 export async function POST(request: Request) {
   try {
-    const body = await request.json();
+    const contentType = request.headers.get("content-type") ?? "";
+    let body: Record<string, unknown> = {};
+    const uploadedFiles: { originalName: string; storedName: string; size: number; type: string }[] = [];
+
+    if (contentType.includes("multipart/form-data")) {
+      const formData = await request.formData();
+      body = Object.fromEntries(formData.entries());
+      const customerInputsText = String(body.customerInputs ?? "").trim();
+      if (customerInputsText) {
+        try {
+          body.customerInputs = JSON.parse(customerInputsText);
+        } catch {
+          body.customerInputs = null;
+        }
+      }
+
+      const allowedTypes = new Set([
+        "application/pdf",
+        "image/png",
+        "image/jpeg",
+        "image/webp",
+        "application/acad",
+        "application/x-acad",
+        "image/vnd.dwg",
+      ]);
+      const allowedExtensions = /\.(pdf|png|jpe?g|webp|dwg)$/i;
+
+      for (const entry of formData.getAll("attachments")) {
+        if (!(entry instanceof File)) continue;
+        if (entry.size > 10 * 1024 * 1024) {
+          return NextResponse.json(
+            { success: false, message: "Each uploaded file must be 10 MB or smaller." },
+            { status: 400 },
+          );
+        }
+        if (!allowedExtensions.test(entry.name) || (entry.type && !allowedTypes.has(entry.type))) {
+          return NextResponse.json(
+            { success: false, message: "Only PDF, PNG, JPG, JPEG, WebP, and DWG files are accepted." },
+            { status: 400 },
+          );
+        }
+
+        const extension = path.extname(entry.name).toLowerCase();
+        const storedName = `${createHash("sha256").update(`${entry.name}|${entry.size}|${Date.now()}|${Math.random()}`).digest("hex").slice(0, 20)}${extension}`;
+        const directory = path.join(process.cwd(), "data", "enquiries", "uploads");
+        await mkdir(directory, { recursive: true });
+        await appendFile(path.join(directory, storedName), new Uint8Array(await entry.arrayBuffer()));
+        uploadedFiles.push({
+          originalName: entry.name,
+          storedName,
+          size: entry.size,
+          type: entry.type || "application/octet-stream",
+        });
+      }
+    } else {
+      body = await request.json();
+    }
+
     const name = String(body.name ?? "").trim();
     const company = String(body.company ?? "").trim();
     const email = String(body.email ?? "").trim();
@@ -68,6 +125,7 @@ export async function POST(request: Request) {
       projectName,
       customerInputs,
       calculatedResults,
+      uploadedFiles,
     };
 
     const directory = path.join(process.cwd(), "data", "enquiries");

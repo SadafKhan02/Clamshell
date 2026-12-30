@@ -18,6 +18,7 @@ import {
   type ConductorSpecificationRow,
   type ProductEntry,
 } from "@/data/products";
+import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 
 const AVAILABLE_ON_REQUEST = "Available on Request";
 
@@ -472,7 +473,12 @@ function ProductHighlights({ items }: { items: ProductHighlight[] }) {
 export function ProductsSection() {
   const [activeTab, setActiveTab] = useState(productTabs[0]);
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
-  const enquiryHref = `/contact?product=${encodeURIComponent(activeTab.enquiryProduct)}#contact`;
+  const enquiryHref = buildWhatsAppHref([
+    "Hello, I would like to request a quotation.",
+    `Selected product category: ${activeTab.label}`,
+    `Product: ${activeTab.enquiryProduct}`,
+    "Please share pricing and availability.",
+  ].join("\n"));
 
   const handleTabKeyDown = (
     event: KeyboardEvent<HTMLButtonElement>,
@@ -640,13 +646,15 @@ export function ProductsSection() {
 
             <div className="space-y-4 lg:col-span-5">
               <ProductHighlights items={activeTab.highlights} />
-              <Link
+              <a
                 href={enquiryHref}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#D96B4F] px-4 py-3 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#785135] focus-visible:ring-offset-2"
               >
                 <span>Request Quotation for {activeTab.label}</span>
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              </a>
             </div>
           </div>
 
