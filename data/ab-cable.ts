@@ -15,7 +15,6 @@ export type AbCableSizeSpecification = {
 
 const standardReference = "IS 14255:1995 reference combination supplied in the project brief; confirm current amendments and approved manufacturer specification before procurement.";
 const customReference = "Custom design. This size is outside the supplied IS 14255 reference phase-size table; messenger, insulation and construction require technical approval.";
-const extendedReference = "Extended design. This size is outside the supplied IS 14255 reference phase-size table; verify messenger, insulation and all construction details against an approved manufacturer specification.";
 
 export const abCableSizeSpecifications: AbCableSizeSpecification[] = [
   {
@@ -92,11 +91,11 @@ export const abCableSizeSpecifications: AbCableSizeSpecification[] = [
     size: 120,
     status: "extended-review",
     phaseCount: 3,
-    messengerNeutralSize: null,
-    phaseInsulationThickness: null,
-    designation: "3 × 120 mm² + messenger-cum-neutral size to be verified",
+    messengerNeutralSize: 95,
+    phaseInsulationThickness: 1.5,
+    designation: "3 × 120 + 1 × 95 mm²*",
     standard: "Extended design; compliance and construction require approved technical confirmation",
-    note: extendedReference,
+    note: "The 95 mm² messenger and 1.5 mm insulation are proposed values shown in the supplied design reference only. Verify these values and the complete construction against an approved manufacturer specification before use.",
   },
 ];
 

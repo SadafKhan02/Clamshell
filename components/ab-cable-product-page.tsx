@@ -8,7 +8,7 @@ import {
   Expand,
   X,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   abCableConfigurations,
   abCableSizes,
@@ -24,6 +24,17 @@ const anatomy = [
   { id: "messenger", label: "Messenger conductor", detail: "Carries mechanical support loads and may also serve as neutral when approved.", material: "Aluminium alloy", construction: "Bare or insulated stranded conductor, design-dependent.", image: "/ab_cable/ab3.png", imageAlt: "Close-up of stranded aluminium messenger conductor" },
   { id: "street", label: "Street lighting conductor", detail: "Provides an additional insulated conductor for street-lighting circuits where specified.", material: "Aluminium conductor", construction: "Separate conductor used only in the applicable configuration.", image: "/ab_cable/ab7.png", imageAlt: "General overhead cable installation reference; a separate street-lighting conductor is not identified" },
 ];
+
+const sizeReferenceImages: Record<AbCableSize, { src: string; alt: string; caption: string }> = {
+  10: { src: "/ab_cable/ab3.png", alt: "Stranded aluminium conductor reference", caption: "Stranded conductor reference" },
+  16: { src: "/ab_cable/ab4.png", alt: "Bundled aerial cable conductors reference", caption: "Bundled cable reference" },
+  25: { src: "/ab_cable/ab1.png", alt: "Black insulated cable bundle reference", caption: "Insulated cable bundle reference" },
+  35: { src: "/ab_cable/ab5.png", alt: "Cut cable conductors with exposed aluminium strands reference", caption: "Cable conductor reference" },
+  50: { src: "/ab_cable/ab3.png", alt: "Stranded aluminium conductor reference", caption: "Stranded conductor reference" },
+  70: { src: "/ab_cable/ab4.png", alt: "Bundled aerial cable conductors reference", caption: "Bundled cable reference" },
+  95: { src: "/ab_cable/ab1.png", alt: "Black insulated cable bundle reference", caption: "Insulated cable bundle reference" },
+  120: { src: "/ab_cable/ab5.png", alt: "Cut cable conductors with exposed aluminium strands reference", caption: "Cable conductor reference" },
+};
 
 function CableCrossSection({ configuration, large = false }: { configuration: AbCableConfiguration; large?: boolean }) {
   const count = configuration.conductorCount;
@@ -75,13 +86,13 @@ function AbCableSizeDrawing({ specification }: { specification: AbCableSizeSpeci
           <circle cx="115" cy="158" r="31" fill="#C8B4A2" />
           <circle cx="115" cy="158" r="21" fill="#785135" />
           <text x="115" y="162" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">M/N</text>
-          <text x="115" y="203" textAnchor="middle" fill="#4A2D1A" fontSize="10" fontWeight="700">Messenger-cum-neutral</text>
+          <text x="115" y="203" textAnchor="middle" fill="#4A2D1A" fontSize="9" fontWeight="700">Messenger / neutral</text>
         </g>
         <g>
           <circle cx="225" cy="158" r="31" fill="none" stroke="#D96B4F" strokeWidth="4" strokeDasharray="5 4" />
           <circle cx="225" cy="158" r="21" fill="#785135" />
           <text x="225" y="162" textAnchor="middle" fill="#FFFFFF" fontSize="10" fontWeight="700">SL</text>
-          <text x="225" y="203" textAnchor="middle" fill="#4A2D1A" fontSize="10" fontWeight="700">Optional street-light</text>
+          <text x="225" y="203" textAnchor="middle" fill="#4A2D1A" fontSize="9" fontWeight="700">Optional lighting</text>
         </g>
       </svg>
       <figcaption className="mt-auto border-t border-[#E3D7C8] pt-3 text-xs leading-5 text-[#6E635D]">
@@ -91,20 +102,9 @@ function AbCableSizeDrawing({ specification }: { specification: AbCableSizeSpeci
   );
 }
 
-function ReferencePhoto({ src, alt, label }: { src: string; alt: string; label: string }) {
-  return (
-    <figure className="relative aspect-[4/3] overflow-hidden bg-[#F6F1EC]">
-      <Image src={src} alt={alt} fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-contain p-2" />
-      <figcaption className="absolute inset-x-0 bottom-0 bg-[#1A1614]/85 px-3 py-2 text-[10px] font-semibold leading-4 text-white">
-        {label} · reference only, size not identified
-      </figcaption>
-    </figure>
-  );
-}
-
 export function AbCableProductPage() {
   const [activeAnatomy, setActiveAnatomy] = useState(anatomy[0]);
-  const [activeSize, setActiveSize] = useState<AbCableSize>(50);
+  const [activeSize, setActiveSize] = useState<AbCableSize>(16);
   const [activeConfiguration, setActiveConfiguration] = useState(abCableConfigurations[1]);
   const [phaseCount, setPhaseCount] = useState("3");
   const [phaseSize, setPhaseSize] = useState("50");
@@ -117,34 +117,6 @@ export function AbCableProductPage() {
   const [insulation, setInsulation] = useState("XLPE");
   const [standard, setStandard] = useState("To be confirmed");
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
-
-  useEffect(() => {
-    const sections = abCableSizeSpecifications
-      .map((specification) => document.getElementById(`ab-cable-size-${specification.size}`))
-      .filter((section): section is HTMLElement => section !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting);
-        const specification = abCableSizeSpecifications.find(
-          (item) => `ab-cable-size-${item.size}` === visible?.target.id,
-        );
-        if (specification) setActiveSize(specification.size);
-      },
-      { rootMargin: "-20% 0px -65% 0px", threshold: 0 },
-    );
-    sections.forEach((section) => observer.observe(section));
-    return () => observer.disconnect();
-  }, []);
-
-  function navigateToSize(size: AbCableSize) {
-    setActiveSize(size);
-    document.getElementById(`ab-cable-size-${size}`)?.scrollIntoView({
-      behavior: "smooth",
-      block: "start",
-    });
-  }
 
   const designation = useMemo(() => {
     const items = [`${phaseCount} × ${phaseSize}`];
@@ -162,6 +134,41 @@ export function AbCableProductPage() {
     messengerType === "Bare" &&
     selectedPhaseReference?.status === "standard-reference" &&
     String(selectedPhaseReference.messengerNeutralSize) === messengerSize;
+  const selectedSizeSpecification =
+    abCableSizeSpecifications.find((specification) => specification.size === activeSize) ??
+    abCableSizeSpecifications[0];
+  const selectedSizeImage = sizeReferenceImages[activeSize];
+  const sizeStatus =
+    selectedSizeSpecification.status === "standard-reference"
+      ? "Reference configuration · validation required"
+      : selectedSizeSpecification.status === "custom"
+        ? "Custom design · technical approval required"
+        : "Extended design · manufacturer verification required";
+  const sizeDetails: [string, string][] = [
+    ["Phase conductor area", `${selectedSizeSpecification.size} mm² per phase`],
+    [
+      "Messenger-cum-neutral",
+      selectedSizeSpecification.messengerNeutralSize
+        ? `${selectedSizeSpecification.messengerNeutralSize} mm²${selectedSizeSpecification.status === "extended-review" ? "*" : ""}`
+        : "To be engineered and approved",
+    ],
+    [
+      "Separate insulated neutral",
+      "Not included in the base reference; messenger-cum-neutral serves the neutral function where approved.",
+    ],
+    ["Aluminium construction", "Stranded aluminium; strand count and lay-up not verified."],
+    ["Insulation material", "XLPE or PE; final material requires approved specification."],
+    [
+      "Insulation thickness",
+      selectedSizeSpecification.phaseInsulationThickness
+        ? `${selectedSizeSpecification.phaseInsulationThickness} mm${selectedSizeSpecification.status === "extended-review" ? "*" : " (reference)"}`
+        : "Not supplied — technical approval required",
+    ],
+    ["Voltage grade", "Not verified — confirm against approved manufacturer datasheet."],
+    ["Applicable standard", selectedSizeSpecification.standard],
+    ["Cable designation", selectedSizeSpecification.designation],
+    ["Approx. overall diameter / weight", "Not published — approved manufacturer data required."],
+  ];
 
   const gallery = [
     { src: "/ab_cable/ab1.png", alt: "ABC cable configuration cross-section reference", caption: "Cable configuration reference" },
@@ -307,7 +314,7 @@ export function AbCableProductPage() {
       <section id="size-explorer" className="mx-auto max-w-[1440px] scroll-mt-20 px-5 py-20 sm:px-8 lg:px-12">
         <div className="max-w-3xl">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">Conductor size catalogue</p>
-          <h2 className="mt-3 text-4xl font-extrabold">Technical reference by phase size</h2>
+          <h2 className="mt-3 text-4xl font-extrabold">Explore ABC Cable Sizes</h2>
           <p className="mt-5 text-sm leading-7 text-[#573A29]">
             The 16–95 mm² messenger combinations and insulation thicknesses below are reference values supplied in the project brief, not independently verified Clamshell production specifications.
           </p>
@@ -316,86 +323,96 @@ export function AbCableProductPage() {
           <strong>Business and image status:</strong> Current product data identifies AB Cable as a proposed product and states manufacturing has not commenced. No size-specific Clamshell product photographs or approved datasheets were supplied. Images below are labelled construction references; they do not prove product availability, manufacturing, certification or size.
         </div>
         <nav aria-label="Select AB Cable phase size" className="mt-7 border-y border-[#E3D7C8] bg-white">
-          <div className="flex gap-2 overflow-x-auto p-3">
+          <div className="flex flex-wrap gap-2 p-3">
             {abCableSizes.map((size) => (
               <button
                 key={size}
                 type="button"
                 aria-pressed={activeSize === size}
-                onClick={() => navigateToSize(size)}
-                className={`min-w-20 shrink-0 border px-4 py-3 text-sm font-bold transition-colors ${activeSize === size ? "border-[#4A2D1A] bg-[#4A2D1A] text-white" : "border-[#E3D7C8] bg-[#FDFBF9] text-[#4A2D1A] hover:border-[#D96B4F]"}`}
+                onClick={() => setActiveSize(size)}
+                className={`shrink-0 rounded-full border px-4 py-2 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D96B4F] ${activeSize === size ? "border-[#4A2D1A] bg-[#4A2D1A] text-white" : "border-[#D8D2CC] bg-white text-[#4A2D1A] hover:border-[#D96B4F]"}`}
               >
-                {size}<span className="ml-1 text-[10px]">mm²</span>
+                {size} sq.mm
               </button>
             ))}
           </div>
         </nav>
-        <div className="mt-8 space-y-8">
-          {abCableSizeSpecifications.map((specification) => {
-            const statusLabel =
-              specification.status === "standard-reference"
-                ? "Reference combination · validation required"
-                : specification.status === "custom"
-                  ? "Custom design · technical approval required"
-                  : "Extended design · manufacturer data required";
-            const specs: [string, string][] = [
-              ["Phase conductors", `${specification.phaseCount} (R, Y, B); confirm final construction`],
-              ["Phase conductor area", `${specification.size} mm² per phase`],
-              ["Messenger-cum-neutral", specification.messengerNeutralSize ? `${specification.messengerNeutralSize} mm²` : "Not specified — engineering verification required"],
-              ["Separate insulated neutral", "Not included in this reference arrangement. Messenger-cum-neutral is the single neutral function; a separate neutral requires an approved alternate design."],
-              ["Optional street-light conductor", "16 mm² optional reference; confirm inclusion and construction in the approved design."],
-              ["Aluminium construction", "Stranded aluminium conductor; strand form and lay-up not supplied."],
-              ["Aluminium strand count", "Not published — approved manufacturer data required."],
-              ["Phase insulation material", "XLPE or PE; exact compound must be confirmed from approved datasheet."],
-              ["Nominal phase insulation thickness", specification.phaseInsulationThickness ? `${specification.phaseInsulationThickness} mm (reference value)` : "Not supplied — technical approval required."],
-              ["Voltage grade", "Not verified. Confirm the rated voltage and marking from the approved cable datasheet."],
-              ["Applicable standard", specification.standard],
-              ["Cable designation", `${specification.designation}${specification.status === "standard-reference" ? " (base arrangement; optional street-light conductor excluded)" : ""}`],
-              ["Approximate overall diameter", "Not published — do not estimate without approved construction dimensions."],
-              ["Approximate cable weight", "Not published — do not estimate without approved manufacturer data."],
-            ];
-            return (
-              <article
-                key={specification.size}
-                id={`ab-cable-size-${specification.size}`}
-                className="scroll-mt-28 border border-[#E3D7C8] bg-white"
-              >
-                <header className="flex flex-col gap-3 border-b border-[#E3D7C8] bg-[#FBF7F2] px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-                  <h3 className="text-3xl font-black text-[#4A2D1A]">{specification.size} <span className="text-lg">sq.mm</span></h3>
-                  <span className="w-fit border border-[#D96B4F]/50 bg-[#FEF4F0] px-3 py-1.5 text-xs font-bold text-[#983B23]">{statusLabel}</span>
-                </header>
-                <div className="grid lg:grid-cols-2">
-                  <div className="min-w-0 border-b border-[#E3D7C8] p-4 sm:p-6 lg:border-b-0 lg:border-r">
-                    <p className="mb-3 text-xs font-bold uppercase tracking-[0.14em] text-[#6E635D]">Construction visuals · reference only</p>
-                    <div className="grid grid-cols-2 gap-3">
-                      <ReferencePhoto src="/ab_cable/ab1.png" alt="Bundled insulated cable cores; size is not identified" label="Complete cable reference" />
-                      <AbCableSizeDrawing specification={specification} />
-                      <ReferencePhoto src="/ab_cable/ab3.png" alt="Stranded aluminium conductor close-up; size is not identified" label="Aluminium strand reference" />
-                      <ReferencePhoto src="/ab_cable/ab5.png" alt="Insulated conductor and exposed strands; size is not identified" label="Insulation and conductor reference" />
-                    </div>
+        <article aria-live="polite" className="mt-7 border border-[#E3D7C8] bg-white">
+          <div className="grid lg:grid-cols-2">
+            <div className="min-w-0 p-5 sm:p-7">
+              <h3 className="text-3xl font-black text-[#4A2D1A]">
+                {selectedSizeSpecification.size} <span className="text-xl">sq.mm</span>
+              </h3>
+              <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-[#6E635D]">LT Aerial Bunched Cable</p>
+              <figure key={activeSize} className="relative mt-3 aspect-[4/3] overflow-hidden rounded-2xl bg-[#F6F1EC]">
+                <Image
+                  src={selectedSizeImage.src}
+                  alt={selectedSizeImage.alt}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  className="object-contain p-2 transition-opacity duration-300"
+                />
+                <figcaption className="absolute inset-x-0 bottom-0 bg-[#1A1614]/80 px-3 py-2 text-xs font-semibold text-white">
+                  {selectedSizeImage.caption} · not size-specific
+                </figcaption>
+              </figure>
+              <div className="mt-4 overflow-hidden rounded-xl border border-[#E3D7C8]">
+                <p className="border-b border-[#E3D7C8] bg-[#FBF7F2] px-4 py-2 text-xs font-bold uppercase tracking-wide text-[#6E635D]">
+                  Arrangement schematic · not to scale
+                </p>
+                <AbCableSizeDrawing specification={selectedSizeSpecification} />
+              </div>
+            </div>
+            <div className="min-w-0 border-t border-[#E3D7C8] p-5 sm:p-7 lg:border-l lg:border-t-0">
+              <h4 className="text-lg font-bold text-[#4A2D1A]">Technical Specifications</h4>
+              <dl className="mt-3 space-y-3">
+                {[
+                  ["Phase configuration", `${selectedSizeSpecification.phaseCount} × ${selectedSizeSpecification.size}`],
+                  [
+                    "Messenger / Neutral",
+                    selectedSizeSpecification.messengerNeutralSize
+                      ? `${selectedSizeSpecification.messengerNeutralSize} sq.mm${selectedSizeSpecification.status === "extended-review" ? "*" : ""}`
+                      : "Requires technical approval",
+                  ],
+                  [
+                    "Insulation thickness",
+                    selectedSizeSpecification.phaseInsulationThickness
+                      ? `${selectedSizeSpecification.phaseInsulationThickness} mm${selectedSizeSpecification.status === "extended-review" ? "*" : ""}`
+                      : "Requires technical approval",
+                  ],
+                  ["Street lighting core", "16 sq.mm optional"],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt className="text-sm text-[#6E635D]">{label}</dt>
+                    <dd className="mt-1 font-bold text-[#1A1614]">{value}</dd>
                   </div>
-                  <div className="min-w-0 p-4 sm:p-6">
-                    <p className="text-xs font-bold uppercase tracking-[0.16em] text-[#D96B4F]">Engineering reference</p>
-                    <h4 className="mt-2 text-xl font-bold text-[#4A2D1A]">{specification.designation}</h4>
-                    <div className="mt-5 overflow-x-auto border border-[#E3D7C8]">
-                      <table className="w-full min-w-[400px] text-left text-xs sm:text-sm">
-                        <tbody>
-                          {specs.map(([label, value]) => (
-                            <tr key={label} className="border-b border-[#EDE3D7] last:border-0">
-                              <th scope="row" className="w-[40%] p-3 align-top font-bold text-[#6E635D]">{label}</th>
-                              <td className="p-3 leading-5 text-[#1A1614]">{value}</td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
+                ))}
+              </dl>
+              <span className={`mt-4 inline-flex rounded-full px-3 py-1 text-xs font-bold ${selectedSizeSpecification.status === "standard-reference" ? "bg-[#EAF6EE] text-[#16723A]" : "bg-[#FEF4F0] text-[#983B23]"}`}>
+                {sizeStatus}
+              </span>
+              <div className="mt-6 border-t border-[#EDE3D7] pt-5">
+                <h5 className="font-bold text-[#4A2D1A]">Additional Technical Details</h5>
+                <dl className="mt-3 divide-y divide-[#EDE3D7]">
+                  {sizeDetails.map(([label, value]) => (
+                    <div key={label} className="grid gap-1 py-3 text-sm sm:grid-cols-[38%_1fr] sm:gap-4">
+                      <dt className="font-semibold text-[#6E635D]">{label}</dt>
+                      <dd className="leading-6 text-[#1A1614]">{value}</dd>
                     </div>
-                    <p className="mt-4 border-l-2 border-[#D96B4F] bg-[#FDFBF9] p-4 text-sm leading-6 text-[#573A29]">{specification.note}</p>
-                  </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                  ))}
+                </dl>
+                {selectedSizeSpecification.status === "extended-review" && (
+                  <p className="mt-3 text-xs leading-5 text-[#983B23]">
+                    * Proposed values shown in the supplied design reference only; confirm against an approved manufacturer specification before use.
+                  </p>
+                )}
+                <p className="mt-4 border-l-2 border-[#D96B4F] bg-[#FDFBF9] p-4 text-sm leading-6 text-[#573A29]">
+                  {selectedSizeSpecification.note}
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
         <section aria-labelledby="ab-cable-comparison-heading" className="mt-12">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#983B23]">At a glance</p>
           <h3 id="ab-cable-comparison-heading" className="mt-3 text-3xl font-extrabold">Technical comparison</h3>
@@ -416,16 +433,16 @@ export function AbCableProductPage() {
                   <tr key={specification.size} className="border-t border-[#EDE3D7]">
                     <th scope="row" className="p-4">{specification.size} mm²</th>
                     <td className="p-4">3 × {specification.size} mm² (proposed/reference)</td>
-                    <td className="p-4">{specification.messengerNeutralSize ? `${specification.messengerNeutralSize} mm²` : "Requires verification"}</td>
+                    <td className="p-4">{specification.messengerNeutralSize ? `${specification.messengerNeutralSize} mm²${specification.status === "extended-review" ? "*" : ""}` : "Requires verification"}</td>
                     <td className="p-4">Optional 16 mm²</td>
-                    <td className="p-4">{specification.phaseInsulationThickness ? `${specification.phaseInsulationThickness} mm (reference)` : "Not verified"}</td>
+                    <td className="p-4">{specification.phaseInsulationThickness ? `${specification.phaseInsulationThickness} mm${specification.status === "extended-review" ? "*" : " (reference)"}` : "Not verified"}</td>
                     <td className="p-4">Not verified</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
-          <p className="mt-3 text-sm leading-6 text-[#6E635D]">Optional lighting conductors are not included in the base designations. Sizes 10 mm² and 120 mm² require custom/extended technical approval; all values must be checked against an approved manufacturer datasheet before order or tender use.</p>
+          <p className="mt-3 text-sm leading-6 text-[#6E635D]">Optional lighting conductors are not included in the base designations. Sizes 10 mm² and 120 mm² require custom/extended technical approval. Asterisks mark proposed 120 mm² messenger and insulation values from the supplied design reference; confirm all values against an approved manufacturer datasheet before order or tender use.</p>
         </section>
       </section>
 
