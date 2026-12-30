@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import {
   MapPin,
   Phone,
@@ -12,7 +11,6 @@ import {
   CheckCircle2,
   Building2,
   Zap,
-  Navigation,
 } from "lucide-react";
 
 export function ContactSection({
@@ -212,7 +210,7 @@ export function ContactSection({
                   <Building2 className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h2 className="text-base font-bold">Corporate Headquarters</h2>
+                  <h2 className="text-base font-bold">Office Location 01</h2>
                   <p className="mt-1 text-[11px] font-semibold text-[#D96B4F]">Clamshell Infrastructure Private Limited</p>
                 </div>
               </div>
@@ -345,29 +343,47 @@ export function ContactSection({
 
       <section className="border-y border-[#D96B4F]/20 bg-[#2C2522] text-white">
         <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 lg:px-[64px] lg:py-12">
-          <div className="mb-5 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="mb-6">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">CORPORATE OFFICE</p>
-              <h2 className="mt-2 text-[30px] font-bold tracking-[-0.02em] sm:text-[38px]">Find Our Location</h2>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D96B4F]">OUR OFFICES</p>
+              <h2 className="mt-2 text-[30px] font-bold tracking-[-0.02em] sm:text-[38px]">Visit Our Locations</h2>
             </div>
-            <Link
-              href="https://www.google.com/maps/search/?api=1&query=Clamshell+House+Dwarakapuri+Colony+Punjagutta+Hyderabad+500082"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-[7px] border border-[#D96B4F]/50 px-5 py-3 text-xs font-bold text-[#D96B4F] transition-colors hover:border-[#D96B4F] hover:bg-[#D96B4F]/10"
-            >
-              <Navigation className="h-4 w-4" aria-hidden="true" />
-              Get Directions
-            </Link>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-[#C8B4A2]">
+              Clamshell Infrastructure operates from two office locations. The address for the second location will be added soon.
+            </p>
           </div>
-          <div className="overflow-hidden rounded-[12px] border border-[#D96B4F]/25 bg-[#1A1614]">
-            <iframe
-              title="Clamshell Corporate Headquarters location"
-              src="https://www.google.com/maps?q=Clamshell+House+Dwarakapuri+Colony+Punjagutta+Hyderabad+500082+Telangana+India&output=embed"
-              className="h-[320px] w-full border-0 grayscale-[15%] sm:h-[380px]"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
+          <div className="grid gap-4 md:grid-cols-2">
+            {[
+              {
+                number: "01",
+                title: "Office Location 01",
+                address:
+                  "Clamshell House, Industrial Corridor, Dwarakapuri Colony, Punjagutta, Hyderabad – 500082, Telangana, India.",
+                icon: Building2,
+              },
+              {
+                number: "02",
+                title: "Office Location 02",
+                address: "Address details will be updated soon.",
+                icon: MapPin,
+              },
+            ].map(({ number, title, address, icon: Icon }) => (
+              <article
+                key={number}
+                className="flex min-h-[190px] gap-5 rounded-[12px] border border-[#D96B4F]/25 bg-[#1A1614] p-5 transition-colors hover:border-[#D96B4F]/55 sm:p-6"
+              >
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[8px] border border-[#D96B4F]/35 bg-[#2C2522] text-[#D96B4F]">
+                  <Icon className="h-5 w-5" aria-hidden="true" />
+                </div>
+                <div>
+                  <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#D96B4F]">
+                    LOCATION {number}
+                  </p>
+                  <h3 className="mt-2 text-lg font-bold text-white">{title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#C8B4A2]">{address}</p>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
