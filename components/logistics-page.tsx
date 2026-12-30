@@ -686,13 +686,13 @@ export function LogisticsPage() {
             quantities must be verified with the transport operator before
             booking.
           </p>
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {trucks.map((truck) => {
               const isSelected = selectedTruckId === truck.id;
               return (
                 <article
                   key={truck.id}
-                  className={`overflow-hidden rounded-2xl border bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition ${isSelected ? "border-[#D96B4F] ring-2 ring-[#D96B4F]/15" : "border-[#DFE5EA] hover:border-[#D96B4F]/50"}`}
+                  className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition ${isSelected ? "border-[#D96B4F] ring-2 ring-[#D96B4F]/15" : "border-[#DFE5EA] hover:border-[#D96B4F]/50"}`}
                 >
                   <div className="relative aspect-[16/10] bg-[#DDE4E9]">
                     <Image
@@ -706,7 +706,7 @@ export function LogisticsPage() {
                       Illustrative vehicle
                     </span>
                   </div>
-                  <div className="p-5">
+                  <div className="flex flex-1 flex-col p-5">
                     <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#C4573B]">
                       {truck.category}
                     </p>
@@ -744,9 +744,10 @@ export function LogisticsPage() {
                     <button
                       type="button"
                       onClick={() => startTruckRequest(truck.id)}
-                      className="mt-4 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#D96B4F] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#142230]"
+                      aria-label={`Book ${truck.name}`}
+                      className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D96B4F] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] focus-visible:ring-offset-2"
                     >
-                      Request This Truck <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      Book Truck <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                 </article>
