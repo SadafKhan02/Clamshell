@@ -30,7 +30,14 @@ const legacyPoleRedirects = [
 
 const nextConfig: NextConfig = {
   async redirects() {
-    return legacyPoleRedirects;
+    return [
+      ...legacyPoleRedirects,
+      {
+        source: "/product/category/super-enamelled-wire",
+        destination: "/product/super-enamelled-wire",
+        permanent: true,
+      },
+    ];
   },
   /* config options here */
   experimental: {

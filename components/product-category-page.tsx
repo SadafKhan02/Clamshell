@@ -146,24 +146,6 @@ export function ProductCategoryPage({
           </div>
         </section>
       )}
-      {cataloguePage.routeSlug === "super-enamelled-wire" && (
-        <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8" aria-labelledby="super-enamelled-extra-heading">
-          <h2 id="super-enamelled-extra-heading" className="text-2xl font-extrabold text-[#1A1614]">
-            Project information
-          </h2>
-          <div className="mt-6 grid gap-4 sm:grid-cols-3">
-            {[
-              { title: "Future Expansion", href: "/future-expansion" },
-              { title: "Industries & Applications", href: "/industries" },
-              { title: "Gallery", href: "/gallery" },
-            ].map((item) => (
-              <a key={item.href} href={item.href} className="rounded-2xl border border-[#E3D7C8] bg-white p-5 text-sm font-bold text-[#4A2D1A] hover:border-[#D96B4F]">
-                {item.title}
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
     </div>
   );
 }

@@ -526,12 +526,6 @@ export const productCataloguePages: ProductCataloguePage[] = [
   }),
   createCataloguePage("wire-cable", "Wire & Cable", wireProducts, "proposed"),
   createCataloguePage(
-    "super-enamelled-wire",
-    "Super Enamelled Wire",
-    wireProducts.filter((product) => product.routeSlug === "super-enamelled-wire"),
-    "proposed",
-  ),
-  createCataloguePage(
     "dpc-wire",
     "DPC Wire",
     wireProducts.filter((product) => product.routeSlug === "dpc-wire"),

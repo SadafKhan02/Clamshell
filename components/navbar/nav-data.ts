@@ -54,7 +54,7 @@ export const DEFAULT_NAV_ITEMS: NavItem[] = [
           { name: "Cable", href: "/product/ab-cable" },
           { name: "DPC Wire", href: "/product/dpc-wire" },
           { name: "DPC Strip", href: "/product/dpc-strip" },
-          { name: "Enamelled Wire", href: "/product/category/super-enamelled-wire" },
+          { name: "Enamelled Wire", href: "/product/super-enamelled-wire" },
           { name: "Enamelled Strip", href: "/product/enamelled-flat-wire" },
         ],
       },
