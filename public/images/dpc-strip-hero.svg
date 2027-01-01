@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" fill="none">
+  <defs>
+    <linearGradient id="copper" x1="140" y1="170" x2="850" y2="610" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#E8A16D"/>
+      <stop offset=".48" stop-color="#B85C38"/>
+      <stop offset="1" stop-color="#71371F"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="180" y1="200" x2="850" y2="620" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E8"/>
+      <stop offset="1" stop-color="#D6B77D"/>
+    </linearGradient>
+    <filter id="shadow" x="85" y="106" width="850" height="570" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="760" rx="28" fill="#F6F1EC"/>
+  <ellipse cx="516" cy="620" fill="#4A2D1A" fill-opacity=".16" rx="345" ry="38" filter="url(#shadow)"/>
+  <path d="m177 292 526 122-19 99-526-122 19-99Z" fill="url(#copper)" stroke="#4A2D1A" stroke-width="7"/>
+  <path d="m177 292 526 122-19 99-526-122 19-99Z" stroke="#F2D99D" stroke-width="21" stroke-dasharray="76 16"/>
+  <path d="m177 292 526 122-19 99-526-122 19-99Z" stroke="#785135" stroke-opacity=".68" stroke-width="2" stroke-dasharray="9 8"/>
+  <path d="m236 225 514 119-13 68-514-119 13-68Z" fill="url(#paper)" stroke="#785135" stroke-width="5"/>
+  <path d="m236 225 514 119-13 68-514-119 13-68Z" stroke="#D6B77D" stroke-width="17" stroke-dasharray="82 14"/>
+  <path d="m224 520 520 121" stroke="#785135" stroke-width="3" stroke-dasharray="9 9"/>
+  <path d="m224 505-19 83" stroke="#D96B4F" stroke-width="4"/>
+  <path d="m724 620 19-83" stroke="#D96B4F" stroke-width="4"/>
+  <path d="m214 575 12 13 12-13M731 547l12-13 12 13" stroke="#D96B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="m182 180 494 115" stroke="#D96B4F" stroke-width="3" stroke-dasharray="8 8"/>
+  <circle cx="181" cy="180" r="34" fill="url(#copper)" stroke="#4A2D1A" stroke-width="5"/>
+  <circle cx="181" cy="180" r="24" fill="#F2D99D" stroke="#785135" stroke-width="4"/>
+  <circle cx="181" cy="180" r="14" fill="#B85C38"/>
+  <path d="M181 145v70M146 180h70" stroke="#F8D49B" stroke-width="2"/>
+  <path d="m735 162 122-69h88" stroke="#785135" stroke-width="3"/>
+  <circle cx="735" cy="162" r="6" fill="#D96B4F"/>
+  <rect x="833" y="63" width="145" height="54" rx="11" fill="#fff" fill-opacity=".95"/>
+  <text x="853" y="97" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="18" font-weight="700">Paper tape overlap</text>
+  <rect x="420" y="645" width="218" height="54" rx="11" fill="#fff" fill-opacity=".95"/>
+  <text x="445" y="679" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="18" font-weight="700">Rectangular DPC strip</text>
+</svg>

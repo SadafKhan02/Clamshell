@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" fill="none">
+  <defs>
+    <linearGradient id="paper" x1="254" y1="170" x2="740" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFF8E8"/>
+      <stop offset="1" stop-color="#D9B978"/>
+    </linearGradient>
+    <linearGradient id="copper" x1="203" y1="488" x2="855" y2="270" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#71371F"/>
+      <stop offset=".36" stop-color="#D68A54"/>
+      <stop offset=".72" stop-color="#A84D2C"/>
+      <stop offset="1" stop-color="#F0B16D"/>
+    </linearGradient>
+    <filter id="shadow" x="75" y="106" width="850" height="594" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="760" rx="28" fill="#F6F1EC"/>
+  <ellipse cx="516" cy="605" fill="#4A2D1A" fill-opacity=".14" rx="352" ry="42" filter="url(#shadow)"/>
+  <path d="M167 486c0-133 639-133 639 0s-639 133-639 0Z" fill="url(#copper)" stroke="#4A2D1A" stroke-width="8"/>
+  <path d="M167 486c0-133 639-133 639 0" stroke="#E7C77F" stroke-width="45" stroke-dasharray="83 17"/>
+  <path d="M167 486c0 133 639 133 639 0" stroke="#C49A5B" stroke-width="43" stroke-dasharray="83 17"/>
+  <path d="M167 486c0-133 639-133 639 0" stroke="#785135" stroke-opacity=".65" stroke-width="3" stroke-dasharray="12 10"/>
+  <path d="M167 486c0 133 639 133 639 0" stroke="#785135" stroke-opacity=".65" stroke-width="3" stroke-dasharray="12 10"/>
+  <ellipse cx="167" cy="486" rx="82" ry="132" fill="url(#paper)" stroke="#785135" stroke-width="6"/>
+  <ellipse cx="167" cy="486" rx="61" ry="98" fill="#C99A62" stroke="#785135" stroke-width="5"/>
+  <ellipse cx="167" cy="486" rx="39" ry="65" fill="#B85C38" stroke="#4A2D1A" stroke-width="5"/>
+  <path d="M167 421v130" stroke="#F0B16D" stroke-opacity=".6" stroke-width="4"/>
+  <path d="M881 235c0-77 47-125 47-125s47 48 47 125a47 47 0 1 1-94 0Z" fill="#FFF8E8" stroke="#785135" stroke-width="5"/>
+  <path d="M909 235c0-44 19-74 19-74s19 30 19 74a19 19 0 1 1-38 0Z" fill="#C99A62"/>
+  <path d="M928 294v90" stroke="#D96B4F" stroke-width="4"/>
+  <path d="m916 372 12 14 12-14" stroke="#D96B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M236 376 298 295" stroke="#785135" stroke-width="3"/>
+  <circle cx="236" cy="376" r="6" fill="#D96B4F"/>
+  <rect x="295" y="258" width="194" height="52" rx="10" fill="#fff" fill-opacity=".92"/>
+  <text x="314" y="291" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="18" font-weight="700">Overlapping paper wrap</text>
+  <path d="M723 525 807 570" stroke="#785135" stroke-width="3"/>
+  <circle cx="723" cy="525" r="6" fill="#D96B4F"/>
+  <rect x="777" y="562" width="160" height="52" rx="10" fill="#fff" fill-opacity=".92"/>
+  <text x="797" y="595" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="18" font-weight="700">Paper covered core</text>
+</svg>

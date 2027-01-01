@@ -13,6 +13,8 @@ import { ProductCard } from "@/components/product-card";
 import { ProductImageViewer } from "@/components/product-image-viewer";
 import { PscPoleProductPage } from "@/components/psc-pole-product-page";
 import { AbCableProductPage } from "@/components/ab-cable-product-page";
+import { DpcWireProductPage } from "@/components/dpc-wire-product-page";
+import { DpcStripProductPage } from "@/components/dpc-strip-product-page";
 import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
@@ -20,6 +22,28 @@ import {
 } from "@/data/products";
 
 export function getProductMetadata(product: ProductEntry): Metadata {
+  if (product.routeSlug === "dpc-strip") {
+    return {
+      title: "DPC Strip | Double Paper Covered Copper & Aluminium Strip | Clamshell",
+      description:
+        "Explore rectangular Double Paper Covered (DPC) Strip construction, illustrative engineering drawings and an instant bare-conductor requirement calculator. Product range and availability require technical confirmation.",
+      alternates: {
+        canonical: "https://clamshell-blue.vercel.app/product/dpc-strip",
+      },
+    };
+  }
+
+  if (product.routeSlug === "dpc-wire") {
+    return {
+      title: "DPC Wire | Double Paper Covered Copper & Aluminium Wire | Clamshell",
+      description:
+        "Learn about Double Paper Covered (DPC) Wire for transformer and reactor windings, review illustrative construction and calculate estimated bare-conductor requirements. Product range and availability require technical confirmation.",
+      alternates: {
+        canonical: "https://clamshell-blue.vercel.app/product/dpc-wire",
+      },
+    };
+  }
+
   if (product.routeSlug === "ab-cable") {
     return {
       title: "Aerial Bunched Cable (ABC) Technical Catalogue | Clamshell",
@@ -43,6 +67,14 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "dpc-strip") {
+    return <DpcStripProductPage />;
+  }
+
+  if (product.routeSlug === "dpc-wire") {
+    return <DpcWireProductPage product={product} />;
+  }
+
   if (product.routeSlug === "ab-cable") {
     return <AbCableProductPage />;
   }
