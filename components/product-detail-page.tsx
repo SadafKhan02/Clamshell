@@ -15,6 +15,7 @@ import { PscPoleProductPage } from "@/components/psc-pole-product-page";
 import { AbCableProductPage } from "@/components/ab-cable-product-page";
 import { DpcWireProductPage } from "@/components/dpc-wire-product-page";
 import { DpcStripProductPage } from "@/components/dpc-strip-product-page";
+import { SuperEnamelledWireProductPage } from "@/components/super-enamelled-wire-product-page";
 import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
@@ -22,6 +23,17 @@ import {
 } from "@/data/products";
 
 export function getProductMetadata(product: ProductEntry): Metadata {
+  if (product.routeSlug === "super-enamelled-wire") {
+    return {
+      title: "Super Enamelled Wire | Copper & Aluminium Winding Wire | Clamshell",
+      description:
+        "Explore Super Enamelled Wire construction, winding applications and an instant bare-conductor requirement calculator. Available diameters and insulation grades require technical confirmation.",
+      alternates: {
+        canonical: "https://clamshell-blue.vercel.app/product/super-enamelled-wire",
+      },
+    };
+  }
+
   if (product.routeSlug === "dpc-strip") {
     return {
       title: "DPC Strip | Double Paper Covered Copper & Aluminium Strip | Clamshell",
@@ -67,6 +79,10 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "super-enamelled-wire") {
+    return <SuperEnamelledWireProductPage />;
+  }
+
   if (product.routeSlug === "dpc-strip") {
     return <DpcStripProductPage />;
   }
