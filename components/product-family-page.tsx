@@ -243,11 +243,13 @@ export function ProductFamilyPage({ family }: { family: ProductFamily }) {
                 product={{
                   ...toProductCardProduct(product),
                   destinationUrl:
-                    product.routeSlug === "super-enamelled-wire"
+                    product.routeSlug === "super-enamelled-wire" ||
+                    product.routeSlug === "enamelled-flat-wire"
                       ? `/product/${product.routeSlug}`
                       : `/product/category/${product.routeSlug}`,
                   ctaLabel:
-                    product.routeSlug === "super-enamelled-wire"
+                    product.routeSlug === "super-enamelled-wire" ||
+                    product.routeSlug === "enamelled-flat-wire"
                       ? "View Product"
                       : "View Category",
                 }}

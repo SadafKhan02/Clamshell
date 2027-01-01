@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" fill="none">
+  <defs>
+    <linearGradient id="copper" x1="180" y1="190" x2="760" y2="570" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F0B487"/>
+      <stop offset=".48" stop-color="#B85C38"/>
+      <stop offset="1" stop-color="#71371F"/>
+    </linearGradient>
+    <linearGradient id="enamel" x1="140" y1="160" x2="820" y2="600" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B8E1D9"/>
+      <stop offset=".5" stop-color="#65A6A1"/>
+      <stop offset="1" stop-color="#315D5C"/>
+    </linearGradient>
+    <linearGradient id="background" x1="90" y1="75" x2="900" y2="700" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FBF7F2"/>
+      <stop offset="1" stop-color="#E9E3DD"/>
+    </linearGradient>
+    <filter id="shadow" x="90" y="106" width="840" height="590" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+  </defs>
+  <rect width="1000" height="760" rx="28" fill="url(#background)"/>
+  <circle cx="786" cy="174" r="118" fill="#fff" fill-opacity=".52"/>
+  <ellipse cx="517" cy="622" rx="332" ry="38" fill="#4A2D1A" fill-opacity=".16" filter="url(#shadow)"/>
+  <path d="m154 321 535-133 184 80-535 135-184-82Z" fill="url(#enamel)" stroke="#315D5C" stroke-width="7"/>
+  <path d="m338 403 535-135v95L338 499v-96Z" fill="url(#enamel)" stroke="#315D5C" stroke-width="7"/>
+  <path d="m154 321 184 82v96l-184-82v-96Z" fill="#4D8580" stroke="#315D5C" stroke-width="7"/>
+  <path d="m182 329 506-126 145 64-507 130-144-68Z" fill="url(#copper)" stroke="#4A2D1A" stroke-width="5"/>
+  <path d="m327 397 506-130v60L327 456v-59Z" fill="url(#copper)" stroke="#4A2D1A" stroke-width="5"/>
+  <path d="m182 329 145 68v59l-145-68v-59Z" fill="#8F4529" stroke="#4A2D1A" stroke-width="5"/>
+  <path d="m182 329 145 68m506-194 40 18m-506 130 40 18" stroke="#F6C9A6" stroke-opacity=".72" stroke-width="6"/>
+  <path d="m194 526 508-128" stroke="#785135" stroke-width="3" stroke-dasharray="10 10"/>
+  <path d="m194 510-18 77m526-194-18 77" stroke="#D96B4F" stroke-width="4"/>
+  <path d="m164 576 12 13 12-13m502-170 12-13 12 13" stroke="#D96B4F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="748" cy="171" r="76" fill="#fff" fill-opacity=".94" stroke="#D8CDBC" stroke-width="4"/>
+  <rect x="705" y="145" width="86" height="52" rx="5" fill="url(#enamel)" stroke="#315D5C" stroke-width="3"/>
+  <rect x="717" y="153" width="62" height="36" rx="3" fill="url(#copper)" stroke="#4A2D1A" stroke-width="3"/>
+  <path d="m793 144 74-46h78" stroke="#785135" stroke-width="3"/>
+  <circle cx="793" cy="144" r="5" fill="#D96B4F"/>
+  <rect x="835" y="52" width="144" height="55" rx="11" fill="#fff" fill-opacity=".96"/>
+  <text x="853" y="86" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="17" font-weight="700">Enamel coating</text>
+  <rect x="341" y="626" width="303" height="56" rx="12" fill="#fff" fill-opacity=".96"/>
+  <text x="371" y="662" fill="#4A2D1A" font-family="Arial,sans-serif" font-size="19" font-weight="700">Rectangular winding strip</text>
+  <text x="103" y="106" fill="#785135" font-family="Arial,sans-serif" font-size="15" font-weight="700" letter-spacing="2">SCHEMATIC · NOT A PRODUCT PHOTOGRAPH</text>
+</svg>

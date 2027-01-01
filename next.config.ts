@@ -37,6 +37,11 @@ const nextConfig: NextConfig = {
         destination: "/product/super-enamelled-wire",
         permanent: true,
       },
+      {
+        source: "/product/category/strip-wire",
+        destination: "/product/enamelled-flat-wire",
+        permanent: true,
+      },
     ];
   },
   /* config options here */

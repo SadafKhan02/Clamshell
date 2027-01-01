@@ -258,7 +258,7 @@ function createProposedWire(
   const imageAltBySlug: Record<string, string> = {
     "ab-cable": "Reference photograph of insulated multicolour cable cores with exposed copper conductors; not a product-specific AB Cable photograph.",
     conductor: "Reference photograph of insulated cable cores with exposed copper conductors; not a product-specific bare conductor photograph.",
-    "enamelled-flat-wire": "Reference photograph of coloured insulated electrical wire wound on a spool; not an enamelled flat wire photograph.",
+    "enamelled-flat-wire": "Schematic illustration of a copper rectangular conductor with enamel coating and a cross-section detail; not a product photograph.",
     "dpc-strip": "Reference photograph of coloured insulated electrical wire wound on a spool; not a paper-covered strip photograph.",
     "super-enamelled-wire": "Several spools of reddish-brown enamelled winding wire.",
     "dpc-wire": "Reference photograph of bundled copper cable ends; not a paper-covered wire photograph.",
@@ -389,7 +389,7 @@ const wireProducts: ProductEntry[] = [
   createProposedWire(
     "Enamelled Flat Wire",
     "enamelled-flat-wire",
-    "/strip-wire.jpg",
+    "/images/enamelled-strip-hero.svg",
     "Rectangular Winding Strip",
     "Enamelled flat wire is a rectangular copper/aluminium conductor coated with a thin, tough layer of enamel insulation. Its flat shape packs more conductor into a coil than round wire, so windings become smaller, more efficient and run cooler.",
     ["Rectangular cross-section gives a high space (fill) factor in the winding slot.", "Thin enamel film with good dielectric strength and heat resistance.", "Better heat dissipation and lower losses in compact coils.", "Smooth, flexible coating that resists cracking during winding."],
@@ -529,12 +529,6 @@ export const productCataloguePages: ProductCataloguePage[] = [
     "dpc-wire",
     "DPC Wire",
     wireProducts.filter((product) => product.routeSlug === "dpc-wire"),
-    "proposed",
-  ),
-  createCataloguePage(
-    "strip-wire",
-    "Enamelled Flat Wire",
-    wireProducts.filter((product) => product.routeSlug === "enamelled-flat-wire"),
     "proposed",
   ),
   {

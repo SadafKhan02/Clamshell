@@ -16,6 +16,7 @@ import { AbCableProductPage } from "@/components/ab-cable-product-page";
 import { DpcWireProductPage } from "@/components/dpc-wire-product-page";
 import { DpcStripProductPage } from "@/components/dpc-strip-product-page";
 import { SuperEnamelledWireProductPage } from "@/components/super-enamelled-wire-product-page";
+import { EnamelledStripProductPage } from "@/components/enamelled-strip-product-page";
 import { buildWhatsAppHref } from "@/components/whatsapp-share-button";
 import {
   getRelatedProductCards,
@@ -23,6 +24,17 @@ import {
 } from "@/data/products";
 
 export function getProductMetadata(product: ProductEntry): Metadata {
+  if (product.routeSlug === "enamelled-flat-wire") {
+    return {
+      title: "Enamelled Strip | Copper & Aluminium Rectangular Winding Strip | Clamshell",
+      description:
+        "Explore rectangular enamelled strip construction, technical illustrations and a bare-conductor requirement calculator. Approved dimensions and enamel specifications require technical confirmation.",
+      alternates: {
+        canonical: "https://clamshell-blue.vercel.app/product/enamelled-flat-wire",
+      },
+    };
+  }
+
   if (product.routeSlug === "super-enamelled-wire") {
     return {
       title: "Super Enamelled Wire | Copper & Aluminium Winding Wire | Clamshell",
@@ -79,6 +91,10 @@ export function getProductMetadata(product: ProductEntry): Metadata {
 }
 
 export function ProductDetailPage({ product }: { product: ProductEntry }) {
+  if (product.routeSlug === "enamelled-flat-wire") {
+    return <EnamelledStripProductPage />;
+  }
+
   if (product.routeSlug === "super-enamelled-wire") {
     return <SuperEnamelledWireProductPage />;
   }
