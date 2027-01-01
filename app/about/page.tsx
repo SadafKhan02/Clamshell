@@ -4,7 +4,7 @@ import { AboutPage } from "@/components/about-page";
 export const metadata: Metadata = {
   title: "About Us | Clamshell Infrastructure",
   description:
-    "Discover Clamshell Infrastructure's company overview, history, mission and vision.",
+    "Learn about Clamshell Infrastructure, its PSC pole manufacturing focus, product portfolio, process and commitment to quality.",
 };
 
 export default function Page() {

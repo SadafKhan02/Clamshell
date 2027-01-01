@@ -564,11 +564,17 @@ export function LogisticsPage() {
             title="A vehicle option for every kind of load."
             description="Compare example deck dimensions and payload figures, then enquire directly for the truck that suits your requirement."
           />
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
+          <p className="mt-6 rounded-xl border border-[#F2D1C5] bg-[#FFF5F0] px-4 py-3 text-xs leading-5 text-[#77422F]">
+            Illustrative specifications only. Fleet availability, actual deck
+            dimensions, legal payload, vehicle suitability, and product
+            quantities must be verified with the transport operator before
+            booking.
+          </p>
+          <div className="mt-8 grid items-stretch gap-5 sm:grid-cols-2 xl:grid-cols-4">
             {trucks.map((truck) => (
                 <article
                   key={truck.id}
-                  className="flex min-h-full flex-col overflow-hidden rounded-2xl border border-[#DFE5EA] bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition hover:border-[#D96B4F]/50"
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-[#DFE5EA] bg-white shadow-[0_8px_32px_rgba(12,25,38,0.05)] transition hover:border-[#D96B4F]/50"
                 >
                   <div className="relative aspect-[16/10] bg-[#F3F6F8]">
                     <Image
@@ -621,10 +627,11 @@ export function LogisticsPage() {
                       href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(`Hello, I am interested in the ${truck.name}.\nCategory: ${truck.category}\nDimensions: ${truck.lengthFt} ft deck\nPayload: Up to ${(truck.payloadKg / 1000).toLocaleString()} tonnes\nPlease help me with availability and booking details.`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] px-4 py-2.5 text-sm font-bold text-white transition hover:bg-[#1DA851] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#128C4A] focus-visible:ring-offset-2"
+                      aria-label={`Book ${truck.name} through WhatsApp`}
+                      className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full bg-[#D96B4F] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C4573B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D96B4F] focus-visible:ring-offset-2"
                     >
                       <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                      Enquire on WhatsApp
+                      Book Truck
                     </a>
                   </div>
                 </article>
